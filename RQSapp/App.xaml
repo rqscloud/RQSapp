@@ -1,0 +1,114 @@
+﻿<Application x:Class="RQSapp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RQSapp">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 1. Global Language Configuration -->
+                <ResourceDictionary Source="Resources/Languages/StringResources.en.xaml"/>
+                <ResourceDictionary Source="Resources/Languages/RecommendationsResources.en.xaml"/>
+
+                <!-- 2. Global Theme Configuration (Loads Light Theme by Default) -->
+                <ResourceDictionary Source="Resources/Themes/LightTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ======================================================================= -->
+            <!-- AGREGADO: Estilo Global de Pestañas Redondeadas (Theme Responsive)     -->
+            <!-- ======================================================================= -->
+            <Style x:Key="ChromeTabHeaderStyle" TargetType="TabItem">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabItem">
+                            <!-- El borde exterior con colores dinámicos -->
+                            <Border x:Name="TabBorder" 
+                                    Background="{DynamicResource WindowBackground}" 
+                                    BorderBrush="{DynamicResource AccentColor}" 
+                                    BorderThickness="1.5,1.5,1.5,0" 
+                                    CornerRadius="10,10,0,0" 
+                                    Margin="2,0" 
+                                    Padding="12,6,8,6"
+                                    VerticalAlignment="Bottom">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <!-- Nombre del Estudio -->
+                                        <ColumnDefinition Width="Auto" />
+                                        <!-- Botón Cerrar (x) -->
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- 1. NOMBRE DEL ESTUDIO -->
+                                    <ContentPresenter x:Name="ContentSite"
+                                                      ContentSource="Header"
+                                                      Grid.Column="0"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Left"
+                                                      Margin="0,0,10,0">
+                                        <ContentPresenter.Resources>
+                                            <Style TargetType="TextBlock">
+                                                <!-- Texto adaptativo al color de acento principal -->
+                                                <Setter Property="Foreground" Value="{DynamicResource AccentColor}"/>
+                                                <Setter Property="FontSize" Value="12"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                            </Style>
+                                        </ContentPresenter.Resources>
+                                    </ContentPresenter>
+
+                                    <!-- 2. BOTÓN DE CERRAR ('x') -->
+                                    <Button Grid.Column="1" 
+                                            x:Name="BtnClose"
+                                            Content="×" 
+                                            FontSize="14" 
+                                            FontWeight="Normal"
+                                            Foreground="{DynamicResource TextSecondary}"
+                                            Background="Transparent" 
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,-2,0,0"
+                                            Padding="0">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <TextBlock Text="{TemplateBinding Content}" 
+                                                                       Foreground="{TemplateBinding Foreground}"/>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Foreground" Value="#C0392B"/>
+                                                        <!-- Se queda rojo al hacer hover -->
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </Border>
+
+                            <!-- Triggers dinámicos para cambio de estado visual (Activa vs Inactiva) -->
+                            <ControlTemplate.Triggers>
+                                <!-- Pestaña NO seleccionada -->
+                                <Trigger Property="IsSelected" Value="False">
+                                    <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                                    <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                    <Setter TargetName="BtnClose" Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                                <!-- Mouse encima de la pestaña -->
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource CardBackground}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

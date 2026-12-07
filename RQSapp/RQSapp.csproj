@@ -1,0 +1,258 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+      <OutputType>WinExe</OutputType>
+      <TargetFramework>net8.0-windows</TargetFramework>
+      <Nullable>enable</Nullable>
+		<AssemblyName>RQSapp</AssemblyName> 
+      <RootNamespace>RQSapp</RootNamespace>       
+      <ImplicitUsings>enable</ImplicitUsings>
+      <UseWPF>true</UseWPF>
+      <SkipXamlCompilation>true</SkipXamlCompilation>
+      <SelfContained>true</SelfContained>
+      <ApplicationIcon>Media\RQS_Logo1.ico</ApplicationIcon>
+    </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Extractors\**" />
+    <Compile Remove="obj\**" />
+    <EmbeddedResource Remove="Extractors\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <None Remove="Extractors\**" />
+    <None Remove="obj\**" />
+    <Page Remove="Extractors\**" />
+    <Page Remove="obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Helpers\LanguageManager.cs" />
+    <Compile Remove="Helpers\PlotStylingEngine.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\pdfjs\build\pdf.js" />
+    <None Remove="Assets\pdfjs\build\pdf.js.map" />
+    <None Remove="Assets\pdfjs\build\pdf.sandbox.js" />
+    <None Remove="Assets\pdfjs\build\pdf.sandbox.js.map" />
+    <None Remove="Assets\pdfjs\build\pdf.worker.js" />
+    <None Remove="Assets\pdfjs\build\pdf.worker.js.map" />
+    <None Remove="Assets\pdfjs\web\compressed.tracemonkey-pldi-09.pdf" />
+    <None Remove="Assets\pdfjs\web\debugger.css" />
+    <None Remove="Assets\pdfjs\web\debugger.js" />
+    <None Remove="Assets\pdfjs\web\viewer.css" />
+    <None Remove="Assets\pdfjs\web\viewer.html" />
+    <None Remove="Assets\pdfjs\web\viewer.js" />
+    <None Remove="Assets\pdfjs\web\viewer.js.map" />
+    <None Remove="license.json" />
+    <None Remove="Media\CapabilityIndeces_Video.mp4" />
+    <None Remove="Media\DistributionShape_Video.mp4" />
+    <None Remove="Media\DrawLogo.mp4" />
+    <None Remove="Media\DrawLogo2.mp4" />
+    <None Remove="Media\DrawLogo3.mp4" />
+    <None Remove="Media\HelpVideos\BasicHelpVideo.mp4" />
+    <None Remove="Media\HelpVideos\CapabilityHelpVideo.mp4" />
+    <None Remove="Media\HelpVideos\RQSHelpVideo.mp4" />
+    <None Remove="Media\HelpVideos\RRHelpVideo.mp4" />
+    <None Remove="Media\RQSScore_Video.mp4" />
+    <None Remove="Media\RQS_Logo1.png" />
+    <None Remove="Media\SoundEffects\Error.wav" />
+    <None Remove="Media\SoundEffects\Notification.mp3" />
+    <None Remove="Media\SoundEffects\Warning.mp3" />
+    <None Remove="Media\StudyLogos\BasicStats.mp4" />
+    <None Remove="Media\StudyLogos\Capability.mp4" />
+    <None Remove="Media\StudyLogos\RQS.mp4" />
+    <None Remove="Media\StudyLogos\RQS_Logo1.ico" />
+    <None Remove="Media\StudyLogos\RR_Continious.mp4" />
+    <None Remove="Media\StudyLogos\SPCSuite.mp4" />
+    <None Remove="Media\StudyLogos\Trend.mp4" />
+    <None Remove="Media\WaitVideos\DrafterStage.mp4" />
+    <None Remove="Media\WaitVideos\ExtractingStage.mp4" />
+    <None Remove="Media\WaitVideos\NormEmbedder.mp4" />
+    <None Remove="Media\WaitVideos\UploadingStage.mp4" />
+    <None Remove="Resources\Icons\Balance.png" />
+    <None Remove="Resources\Icons\Caliper.png" />
+    <None Remove="Resources\Icons\Multimeter.png" />
+    <None Remove="Resources\Icons\Presion.png" />
+    <None Remove="Resources\Icons\Termometer.png" />
+    <None Remove="Resources\Quotes.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\pdfjs\build\pdf.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\build\pdf.js.map">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\build\pdf.sandbox.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\build\pdf.sandbox.js.map">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\build\pdf.worker.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\build\pdf.worker.js.map">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\compressed.tracemonkey-pldi-09.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\debugger.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\debugger.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\viewer.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\viewer.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\viewer.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\pdfjs\web\viewer.js.map">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\DrawLogo.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+    <Content Include="Media\DrawLogo2.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+    <Content Include="Media\DrawLogo3.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+    <Content Include="Media\HelpVideos\BasicHelpVideo.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\HelpVideos\CapabilityHelpVideo.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\HelpVideos\RQSHelpVideo.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\HelpVideos\RRHelpVideo.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\RQS_Logo1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\SoundEffects\Error.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\SoundEffects\Notification.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\SoundEffects\Warning.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\StudyLogos\Capability.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+    <Content Include="Media\StudyLogos\RQS.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+    <Content Include="Media\RQS_Logo1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\StudyLogos\RR_Continious.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\StudyLogos\SPCSuite.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\StudyLogos\Trend.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+    <Content Include="Media\WaitVideos\DrafterStage.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\WaitVideos\ExtractingStage.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\WaitVideos\NormEmbedder.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Media\WaitVideos\UploadingStage.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Icons\Multimeter.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Icons\Presion.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Icons\Termometer.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Languages\Quotes.es.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Languages\Quotes.en.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RQSapp.Core\RQSapp.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controls\" />
+    <Folder Include="ModelsViewModelsNewFolder\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView" Version="2.0.4" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.4" />
+    <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.9" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <PackageReference Include="NUnitTestAdapter.WithFramework" Version="2.0.0" />
+    <PackageReference Include="ScottPlot.WPF" Version="5.1.58" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Media\StudyLogos\BasicStats.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Icons\Balance.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Icons\Caliper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Resources\Languages\RecommendationsResources.es.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Resources\Languages\StringResources.en.xaml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Page>
+    <Page Update="Resources\Languages\StringResources.es.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Page>
+  </ItemGroup>
+
+</Project>

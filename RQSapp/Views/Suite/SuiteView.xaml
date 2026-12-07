@@ -1,0 +1,1246 @@
+﻿<Page x:Class="RQSapp.Views.SuiteView"
+      xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:views="clr-namespace:RQSapp.Views"
+      mc:Ignorable="d"
+      d:DesignHeight="950"
+      d:DesignWidth="1400"
+      Title="{DynamicResource Rqs_SuiteViewTitle}">
+
+    <Page.Resources>
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="10" ShadowDepth="1" Color="#BBBBBB" Opacity="0.3"/>
+
+        <Style x:Key="SectionPanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Effect" Value="{DynamicResource CardShadow}"/>
+        </Style>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource AccentColor}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource AccentHoverColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="ModernColumnHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="ModernDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource PageBackground}"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="ColumnHeaderStyle" Value="{StaticResource ModernColumnHeaderStyle}"/>
+            <Style.Resources>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Padding" Value="6,4"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="DataGridCell">
+                                <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource AccentColor}"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Background="{DynamicResource PageBackground}" Margin="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- HEADER PRINCIPAL -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Suite Title -->
+                        <TextBlock Text="{DynamicResource Rqs_SuiteTitle}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource AccentColor}" VerticalAlignment="Center"/>
+
+                        <!-- 2-Row Action Buttons Cluster -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <!-- Row 1: Document / Utility Actions -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,8,0" Command="ApplicationCommands.Copy">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="📋" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Main_BtnCopy}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,8,0" Command="ApplicationCommands.Save">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="💾" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Main_BtnSave}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Content="{DynamicResource Rqs_SuiteBtnReport}" Command="{Binding GenerateReportCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="32" Click="Report_Click"/>
+                            </StackPanel>
+
+                            <!-- Row 2: Configuration & Main Run Command -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="{DynamicResource Rqs_SuiteBtnConfig}" Click="Configuration_Click" Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,8,0"/>
+                                <Button Content="{DynamicResource Rqs_SuiteBtnRun}" Command="{Binding RunSuiteAnalysisCommand}" Height="32" Padding="20,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{DynamicResource Rqs_SuiteModulesTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,8"/>
+                    <Border Background="{DynamicResource CardBackground}" Padding="12" CornerRadius="8" Effect="{DynamicResource CardShadow}">
+                        <UniformGrid Columns="4">
+                            <CheckBox Content="{DynamicResource Rqs_SuiteModBasicStats}" IsChecked="{Binding IsBasicStatsEnabled, Mode=TwoWay}" Margin="5"/>
+                            <CheckBox Content="{DynamicResource Rqs_SuiteModCapability}" IsChecked="{Binding IsCapabilityEnabled, Mode=TwoWay}" Margin="5"/>
+                            <CheckBox Content="{DynamicResource Rqs_SuiteModRqs}" IsChecked="{Binding IsRqsEnabled, Mode=TwoWay}" Margin="5"/>
+                            <CheckBox Content="{DynamicResource Rqs_SuiteModTrend}" IsChecked="{Binding IsTrendEnabled, Mode=TwoWay}" Margin="5"/>
+                        </UniformGrid>
+                    </Border>
+                </StackPanel>
+
+                <!-- PARAMETROS Y ENCABEZADO DE ESTUDIO -->
+                <StackPanel Grid.Row="1" Margin="0,0,0,24">
+                    <Border Style="{StaticResource SectionPanelStyle}" Margin="0,0,0,16">
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="{DynamicResource Rqs_SuiteParamsTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,24,0">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCapabilityEnabled}" Value="True">
+                                                        <Setter Property="IsEnabled" Value="True"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsTrendEnabled}" Value="True">
+                                                        <Setter Property="IsEnabled" Value="True"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteLabelLsl}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBox Text="{Binding Lsl}" Width="90" Height="28" Margin="0,4,0,8"/>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteLabelUsl}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBox Text="{Binding Usl}" Width="90" Height="28" Margin="0,4,0,0"/>
+                                    </StackPanel>
+
+                                    
+
+                                    <StackPanel IsEnabled="{Binding IsTrendEnabled}" Margin="0,0,15,0">
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteLabelLoggingDate}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="SemiBold"/>
+                                        <DatePicker SelectedDate="{Binding SuiteSuiteRecordDate}" Width="130" Margin="0,4,0,8" Height="28">
+                                            <DatePicker.Resources>
+                                                <Style TargetType="DatePickerTextBox">
+                                                    <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                </Style>
+                                            </DatePicker.Resources>
+                                        </DatePicker>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteLabelPredDay}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBox Text="{Binding PredictionHorizon}" Width="130" Height="28" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <Border Grid.Column="1" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Width="550" VerticalAlignment="Top" Effect="{DynamicResource CardShadow}" Padding="4">
+                                <views:StudyInformationHeader/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- SECCIÓN DE ENTRADA DE DATOS (TABLAS) -->
+                    <Border Style="{StaticResource SectionPanelStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Rqs_SuiteInputsTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,12"/>
+
+                            <!-- UPPER TIER: SAMPLE DATA & RQS REFERENCE -->
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Tabla 1: Subgroups Capability Sample Data -->
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <DockPanel Margin="0,0,0,6" Height="24">
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteSampleDataTitle}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <!-- Subgroups k -->
+                                            <TextBlock Text="k:" Foreground="{DynamicResource TextPrimary}" FontSize="11" VerticalAlignment="Center" Margin="2,0,2,0"/>
+                                            <TextBox Width="38" Height="24" Text="{Binding NumSubgroups, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0" ToolTip="{DynamicResource Rqs_SuiteToolTipSubgroupsK}"/>
+
+                                            <!-- Subgroup Size n -->
+                                            <TextBlock Text="n:" Foreground="{DynamicResource TextPrimary}" FontSize="11" VerticalAlignment="Center" Margin="2,0,2,0"/>
+                                            <TextBox Width="38" Height="24" Text="{Binding SubgroupSize, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0" ToolTip="{DynamicResource Rqs_SuiteToolTipSubgroupSizeN}"/>
+
+                                            <!-- Generate Button -->
+                                            <Button Content="{DynamicResource Cap_BtnGenerate}" Command="{Binding GenerateDatasetCommand}" Padding="8,0" Height="24" FontSize="11" Style="{StaticResource SecondaryButtonStyle}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <!-- Pivoted Subgroup DataGrid Matrix -->
+                                    <Border CornerRadius="8" ClipToBounds="True" Effect="{DynamicResource CardShadow}">
+                                        <DataGrid x:Name="SampleDataGrid"
+                                                  ItemsSource="{Binding SubgroupTable}"
+                                                  CopyingRowClipboardContent="DatasetGrid_CopyingRowClipboardContent"
+                                                  CellEditEnding="DatasetGrid_CellEditEnding"
+                                                  CanUserAddRows="False"
+                                                  CanUserSortColumns="False"
+                                                  CanUserDeleteRows="False"
+                                                  AutoGenerateColumns="False"
+                                                  PreviewKeyDown="DatasetGrid_PreviewKeyDown"
+                                                  Height="220"
+                                                  HeadersVisibility="Column"
+                                                  Style="{StaticResource ModernDataGridStyle}">
+                                        </DataGrid>
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                        <Button Content="{DynamicResource Rqs_SuiteBtnImportData}" Click="BtnImportData_ClickSample" Padding="12,0" Height="24" FontSize="11" Style="{StaticResource SecondaryButtonStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Tabla 2: RQS Reference -->
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0" IsEnabled="{Binding IsRqsEnabled}">
+                                    <DockPanel Margin="0,0,0,6" Height="24">
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteRqsRefTitle}" DockPanel.Dock="Left" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                                            <TextBox Width="40" Height="24" Text="{Binding SuiteRqsReferenceDatasetSize, UpdateSourceTrigger=PropertyChanged}" LostFocus="DatasetSizeTextBox_LostFocus" Margin="0,0,4,0"/>
+                                            <Button Content="{DynamicResource Rqs_SuiteBtnSetRows}" Command="{Binding GenerateReferenceRowsCommand}" Padding="6,0" Height="24" FontSize="11" Style="{StaticResource SecondaryButtonStyle}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <Border CornerRadius="8" ClipToBounds="True" Effect="{DynamicResource CardShadow}">
+                                        <DataGrid x:Name="RqsReferenceDataGrid" 
+                                                  ItemsSource="{Binding RqsReferencePoints}" 
+                                                  CopyingRowClipboardContent="DatasetGrid_CopyingRowClipboardContent" 
+                                                  CellEditEnding="DatasetGrid_CellEditEnding" 
+                                                  PreviewKeyDown="DatasetGrid_PreviewKeyDown" 
+                                                  Height="220" 
+                                                  AutoGenerateColumns="False" 
+                                                  CanUserAddRows="False" 
+                                                  HeadersVisibility="Column"
+                                                  Style="{StaticResource ModernDataGridStyle}">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Binding="{Binding Index}" Width="60" IsReadOnly="True" CanUserSort="False">
+                                                    <DataGridTextColumn.HeaderTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{DynamicResource Rqs_SuiteGridHeaderIndex}"/>
+                                                        </DataTemplate>
+                                                    </DataGridTextColumn.HeaderTemplate>
+                                                </DataGridTextColumn>
+                                                <DataGridTextColumn Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*">
+                                                    <DataGridTextColumn.HeaderTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{DynamicResource Rqs_SuiteGridHeaderValue}"/>
+                                                        </DataTemplate>
+                                                    </DataGridTextColumn.HeaderTemplate>
+                                                </DataGridTextColumn>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                        <Button Content="{DynamicResource Rqs_SuiteBtnImportData}" Click="BtnImportData_RQSClick" Padding="12,0" Height="24" FontSize="11" Margin="0,0,6,0" Style="{StaticResource SecondaryButtonStyle}"/>
+                                        <Button Content="{DynamicResource Rqs_SuiteBtnLoad}" Command="{Binding ImportRqsReferenceCommand}" Padding="12,0" Height="24" FontSize="11" Margin="0,0,6,0" Style="{StaticResource SecondaryButtonStyle}"/>
+                                        <Button Content="{DynamicResource Rqs_SuiteBtnSave}" Command="{Binding SaveRqsReferenceCommand}" Padding="12,0" Height="24" FontSize="11" Style="{StaticResource SecondaryButtonStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- LOWER TIER: UNIFIED TREND HISTORY -->
+                            <StackPanel IsEnabled="{Binding IsTrendEnabled}" Margin="0,8,0,0">
+                                <DockPanel Margin="0,0,0,6" Height="24">
+                                    <TextBlock Text="{DynamicResource Rqs_SuiteHistTrendTitle}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+
+                                <Border CornerRadius="8" ClipToBounds="True" Effect="{DynamicResource CardShadow}">
+                                    <DataGrid x:Name="TrendDataGrid"
+                                              ItemsSource="{Binding UnifiedTrendHistory}"
+                                              SelectedItem="{Binding SelectedTrendRow, Mode=TwoWay}"
+                                              Height="200"
+                                              AutoGenerateColumns="False"
+                                              CanUserAddRows="False"
+                                              CanUserDeleteRows="False"
+                                              IsReadOnly="False"
+                                              CellEditEnding="TrendDataGrid_CellEditEnding"
+                                              HeadersVisibility="Column"
+                                              Style="{StaticResource ModernDataGridStyle}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="{DynamicResource Rqs_SuiteGridHeaderDate}" Binding="{Binding Date, StringFormat=\{0:yyyy-MM-dd\}, UpdateSourceTrigger=PropertyChanged}" Width="1.2*"/>
+                                            <DataGridTextColumn Header="{DynamicResource Rqs_SuiteGridHeaderMean}" Binding="{Binding Mean, StringFormat=\{0:F4\}, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                            <DataGridTextColumn Header="{DynamicResource Rqs_SuiteGridHeaderStDev}" Binding="{Binding StDev, StringFormat=\{0:F4\}, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                            <DataGridTextColumn Header="{DynamicResource Rqs_SuiteGridHeaderSize}" Binding="{Binding SampleSize, UpdateSourceTrigger=PropertyChanged}" Width="0.8*"/>
+                                            <DataGridTextColumn Header="{DynamicResource Rqs_SuiteGridHeaderRqs}" Binding="{Binding Rqs, StringFormat=\{0:F4\}, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+
+                                            <!-- DELETE BUTTON COLUMN WITH FIXED WIDTH & DIRECT PARAMETER -->
+                                            <DataGridTemplateColumn Width="70">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Command="{Binding DataContext.RemoveSelectedTrendRecordCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                                CommandParameter="{Binding}"
+                                                                Background="Transparent"
+                                                                Foreground="{DynamicResource RequiredColor}"
+                                                                FontWeight="SemiBold"
+                                                                Padding="4,2"
+                                                                Height="22"
+                                                                FontSize="11"
+                                                                HorizontalAlignment="Center">
+                                                            <TextBlock Text="{DynamicResource Rqs_SuiteBtnDelete}" 
+                                                                       ToolTip="{DynamicResource Rqs_SuiteToolTipDeleteRecord}"/>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <Button Content="{DynamicResource Rqs_SuiteBtnImportData}" Click="BtnImportData_TrendClick" Padding="12,0" Height="24" FontSize="11" Style="{StaticResource SecondaryButtonStyle}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- SECCIÓN DE RESUMEN DE MÉTRICAS -->
+                <StackPanel Grid.Row="2" Grid.RowSpan="2" Margin="0,0,0,16" Visibility="{Binding IsSummarySectionVisible, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{DynamicResource Rqs_SuiteSummaryTitle}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,12"/>
+
+                    <!-- BLOQUE 1: BASIC STATS -->
+                    <Border Style="{StaticResource SectionPanelStyle}" 
+                            Margin="0,0,0,16" 
+                            Visibility="{Binding IsBasicStatsEnabled, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Rqs_SuiteSectionBasicStats}" Foreground="{DynamicResource AccentColor}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                            <WrapPanel Orientation="Horizontal">
+                                <!-- Sample Info -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardSampleInfo}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelSize}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteSamplesize}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelMinimum}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteMinimum, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelMaximum}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteMaximum, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Central Tendency -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardCentralTendency}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelMean}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteMean, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelMedian}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteMedian, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Distribution Shape -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteCardDistShape}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                                            <Button Grid.Column="1" Command="{Binding PlayHelpVideoCommand}" ToolTip="{DynamicResource Rqs_SuiteToolTipDistShapeHelp}" Width="16" Height="16" Cursor="Hand" Background="Transparent" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                <Button.Resources>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="CornerRadius" Value="8"/>
+                                                    </Style>
+                                                </Button.Resources>
+                                                <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Button>
+                                        </Grid>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelSkewness}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteSkewness, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelKurtosis}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteKurtosis, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Dispersion -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardDispersion}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelVariance}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteVariance, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelStdDev}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteStandardDeviation, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelRange}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteRange, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Percentiles -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardPercentiles}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelP10}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteP5, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelP50}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteMedian, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelP90}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteP95, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BLOQUE 2: PROCESS CAPABILITY -->
+                    <Border Style="{StaticResource SectionPanelStyle}" 
+                            Margin="0,0,0,16" 
+                            Visibility="{Binding IsCapabilityEnabled, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Rqs_SuiteSectionProcessCap}" Foreground="{DynamicResource AccentColor}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                            <WrapPanel Orientation="Horizontal">
+                                <!-- Process Stats -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardProcStats}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelSampleSize}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteSampleSize}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelMean}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteMean, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelStDevWithin}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteStandardDeviationWithin, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="3" Text="{DynamicResource Rqs_SuiteLabelStDevOverall}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SuiteStandardDeviationOverall, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Observed Defects -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardDefects}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelObsDefects}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteObservedDefects}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelPpmWithin}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteExpectedPPMWithin, StringFormat=F0}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelPpmOverall}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteExpectedPPMOverall, StringFormat=F0}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Capability & Performance Indices -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteCardCapIndices}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                                            <Button Grid.Column="1" Command="{Binding PlayCapabilityHelpVideoCommand}" ToolTip="{DynamicResource Rqs_SuiteToolTipCapIndicesHelp}" Width="16" Height="16" Cursor="Hand" Background="Transparent" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                <Button.Resources>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="CornerRadius" Value="8"/>
+                                                    </Style>
+                                                </Button.Resources>
+                                                <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Button>
+                                        </Grid>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelCp}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteCp, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelCpk}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteCpk, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelPp}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuitePp, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="3" Text="{DynamicResource Rqs_SuiteLabelPpk}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SuitePpk, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BLOQUE 3: RQS METRICS -->
+                    <Border Style="{StaticResource SectionPanelStyle}" 
+                            Margin="0,0,0,16" 
+                            Visibility="{Binding IsRqsEnabled, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Rqs_SuiteSectionRqs}" Foreground="{DynamicResource AccentColor}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                            <WrapPanel Orientation="Horizontal">
+                                <!-- Card 1: Score & Shift -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="215" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardAnalysisStatus}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelResult}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteRqsResultText}" Foreground="{DynamicResource AccentColor}" FontWeight="Bold"/>
+
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelMedianShift}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteRqsMedianShiftText}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Card 2: Quantile Diagnostics -->
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="6" Padding="12" Margin="4" Width="230" Effect="{DynamicResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteCardQuantileDiagnostics}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteLabelTopContributor}" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SuiteRqsLargestContributorText}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+
+                                            <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelMaxError}" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,0"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteRqsMaximumQuantileErrorText}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BLOQUE 4: TREND FORECASTING & PROCESS BEHAVIOR -->
+                    <Border Style="{StaticResource SectionPanelStyle}" 
+                            Visibility="{Binding IsTrendEnabled, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <!-- Panel Title & Horizon Indicator -->
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Rqs_SuiteSectionTrendForecasting}" Foreground="{DynamicResource AccentColor}" FontSize="15" FontWeight="Bold" DockPanel.Dock="Left"/>
+                                <Border Background="{DynamicResource InnerCardBackground}" CornerRadius="4" Padding="8,3" HorizontalAlignment="Right">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteLabelPredictionHorizonPrefix}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding PredictionHorizon}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold"/>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteLabelPredictionHorizonSuffix}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Border>
+                            </DockPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- LEFT COLUMN: PROCESS CAPABILITY TREND (Mean & StDev Models) -->
+                                <Border Grid.Column="0" 
+                                        Background="{DynamicResource InnerCardBackground}" 
+                                        CornerRadius="8" 
+                                        Padding="14" >
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteHeaderProcessPerfTrend}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                                        <!-- KPI Highlight Row -->
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="6" Padding="10" Margin="0,0,4,0">
+                                                <StackPanel>
+                                                    <TextBlock Text="{DynamicResource Rqs_SuiteLabelPredictedPp}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding SuiteProcessTrend.PredictedPp, StringFormat=F4, TargetNullValue='N/A'}" 
+                                                               Foreground="{DynamicResource AccentColor}" FontSize="17" FontWeight="Bold" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="6" Padding="10" Margin="4,0,0,0">
+                                                <StackPanel>
+                                                    <TextBlock Text="{DynamicResource Rqs_SuiteLabelPredictedPpk}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding SuiteProcessTrend.PredictedPpk, StringFormat=F4, TargetNullValue='N/A'}" 
+                                                               Foreground="{DynamicResource AccentColor}" FontSize="17" FontWeight="Bold" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <!-- Ppk Interval Band -->
+                                        <Border Background="{DynamicResource CardBackground}" CornerRadius="6" Padding="8,6" Margin="0,0,0,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{DynamicResource Rqs_SuiteLabelPpkBand}" Foreground="{DynamicResource TextPrimary}" FontSize="11" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="[" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding SuiteProcessTrend.PredictedPpkLower, StringFormat=F3, TargetNullValue='N/A'}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text=", " Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding SuiteProcessTrend.PredictedPpkUpper, StringFormat=F3, TargetNullValue='N/A'}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text="]" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <Separator Background="{DynamicResource BorderBrush}" Margin="0,0,0,10"/>
+
+                                        <!-- Linear Regressions: Mean and StDev -->
+                                        <UniformGrid Columns="2">
+                                            <!-- Mean Model -->
+                                            <StackPanel Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Rqs_SuiteHeaderMeanModel}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock Grid.Row="0" Text="{DynamicResource Rqs_SuiteLabelPredictedMean}" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SuiteProcessTrend.PredictedMean, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold"/>
+
+                                                    <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelAlpha}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteProcessTrend.MeanTrend.Alpha, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                                    <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelSlope}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteProcessTrend.MeanTrend.Beta, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                                    <TextBlock Grid.Row="3" Text="{DynamicResource Rqs_SuiteLabelRSquared}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SuiteProcessTrend.MeanTrend.RSquared, StringFormat=P1}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- StDev Model -->
+                                            <StackPanel Margin="6,0,0,0">
+                                                <TextBlock Text="{DynamicResource Rqs_SuiteHeaderStDevModel}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                        <RowDefinition/>
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock Grid.Row="0" Text="{DynamicResource Rqs_SuiteLabelPredictedStDev}" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SuiteProcessTrend.PredictedStDev, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold"/>
+
+                                                    <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelAlphaLnS}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteProcessTrend.StDevTrend.Alpha, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                                    <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelSlopeLnS}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteProcessTrend.StDevTrend.Beta, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                                    <TextBlock Grid.Row="3" Text="{DynamicResource Rqs_SuiteLabelRSquared}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SuiteProcessTrend.StDevTrend.RSquared, StringFormat=P1}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                                                </Grid>
+                                            </StackPanel>
+                                        </UniformGrid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- RIGHT COLUMN: RQS QUALITY INDEX TREND & RQS MODEL -->
+                                <Border Grid.Column="2" 
+                                        Background="{DynamicResource InnerCardBackground}" 
+                                        CornerRadius="8" 
+                                        Padding="14" 
+                                        Visibility="{Binding IsRqsEnabled, Converter={StaticResource BoolToVis}}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Rqs_SuiteHeaderRqsQualityIndexTrend}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                                        <!-- KPI Card -->
+                                        <Border Background="{DynamicResource CardBackground}" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{DynamicResource Rqs_SuiteLabelPredictedRqs}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding SuiteRqsTrend.PredictedValue, StringFormat=F4, TargetNullValue='N/A'}" 
+                                                               Foreground="{DynamicResource AccentColor}" FontSize="17" FontWeight="Bold" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- RQS Interval Band -->
+                                        <Border Background="{DynamicResource CardBackground}" CornerRadius="6" Padding="8,6" Margin="0,0,0,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{DynamicResource Rqs_SuiteLabelRqsBand}" Foreground="{DynamicResource TextPrimary}" FontSize="11" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="[" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding SuiteRqsTrend.PredictionLower, StringFormat=F3, TargetNullValue='N/A'}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text=", " Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding SuiteRqsTrend.PredictionUpper, StringFormat=F3, TargetNullValue='N/A'}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold"/>
+                                                    <TextBlock Text="]" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <Separator Background="{DynamicResource BorderBrush}" Margin="0,0,0,10"/>
+
+                                        <!-- RQS Model Details -->
+                                        <StackPanel>
+                                            <TextBlock Text="{DynamicResource Rqs_SuiteHeaderRqsModel}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                </Grid.RowDefinitions>
+
+                                                <TextBlock Grid.Row="0" Text="{DynamicResource Rqs_SuiteLabelPredictedRqs}" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SuiteRqsTrend.PredictedValue, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold"/>
+
+                                                <TextBlock Grid.Row="1" Text="{DynamicResource Rqs_SuiteLabelAlpha}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SuiteRqsTrend.Alpha, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                                <TextBlock Grid.Row="2" Text="{DynamicResource Rqs_SuiteLabelSlope}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SuiteRqsTrend.Beta, StringFormat=F4}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                                <TextBlock Grid.Row="3" Text="{DynamicResource Rqs_SuiteLabelRSquared}" Foreground="{DynamicResource TextSecondary}" FontSize="11" Margin="0,3,0,0"/>
+                                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SuiteRqsTrend.RSquared, StringFormat=P1}" Foreground="{DynamicResource TextPrimary}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- RECOMENDACIONES DEL SISTEMA -->
+                <Border Grid.Row="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Effect="{DynamicResource CardShadow}" CornerRadius="8" Padding="16" Margin="0,10,0,0" MinHeight="200">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="{DynamicResource Rqs_SuiteSystemRecsTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <ListBox Grid.Row="1" 
+         ItemsSource="{Binding SuiteRecommendations}" 
+         Background="Transparent" 
+         BorderThickness="0" 
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         HorizontalContentAlignment="Stretch">
+
+                            <!-- 1. Override ListBoxItem to disable default WPF blue highlights -->
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Bd"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                SnapsToDevicePixels="true">
+                                                    <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <!-- Disable standard OS blue background on Hover & Selection -->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+
+                            <!-- 2. Card DataTemplate with custom hover & selection shadow -->
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid x:Name="CardWrapper" Margin="0,0,0,8">
+                                        <Border x:Name="CardBorder"
+                        Background="{DynamicResource InnerCardBackground}" 
+                        BorderBrush="{DynamicResource BorderBrush}" 
+                        BorderThickness="1" 
+                        CornerRadius="6" 
+                        ClipToBounds="True">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="5"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <Border x:Name="AccentStrip" Grid.Column="0" Background="{DynamicResource SuggestionColor}"/>
+
+                                                <StackPanel Grid.Column="1" Margin="12,8">
+                                                    <TextBlock x:Name="LevelText" 
+                                       Text="{Binding Level}" 
+                                       FontWeight="Bold" 
+                                       Foreground="{DynamicResource SuggestionColor}" 
+                                       FontSize="12"/>
+
+                                                    <!-- Render MainLine & SupportingLines via DisplayLines -->
+                                                    <ItemsControl ItemsSource="{Binding DisplayLines}" Margin="0,2,0,0">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding}" 
+                                                   TextWrapping="Wrap" 
+                                                   Foreground="{DynamicResource TextPrimary}" 
+                                                   FontSize="13" 
+                                                   Margin="0,2,0,0"/>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+
+                                    <DataTemplate.Triggers>
+                                        <!-- Recommendation Level Colors -->
+                                        <DataTrigger Binding="{Binding Level}" Value="Suggestion">
+                                            <Setter TargetName="AccentStrip" Property="Background" Value="{DynamicResource SuggestionColor}"/>
+                                            <Setter TargetName="LevelText" Property="Foreground" Value="{DynamicResource SuggestionColor}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Level}" Value="Required">
+                                            <Setter TargetName="AccentStrip" Property="Background" Value="{DynamicResource RequiredColor}"/>
+                                            <Setter TargetName="LevelText" Property="Foreground" Value="{DynamicResource RequiredColor}"/>
+                                        </DataTrigger>
+
+                                        <!-- Custom Card Hover & Selection Effects -->
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="CardWrapper" Property="Effect" Value="{DynamicResource CardShadow}"/>
+                                            <Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                        </Trigger>
+                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected}" Value="True">
+                                            <Setter TargetName="CardWrapper" Property="Effect" Value="{DynamicResource CardShadow}"/>
+                                            <Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource TextPrimary}"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- RIGHT PANEL: Visual Charts -->
+            <Border Grid.Column="1" Background="{DynamicResource SidePanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="{DynamicResource Rqs_SuiteChartsMainTitle}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentColor}" Margin="0,0,0,16"/>
+
+                    <!-- Chart 1: Histogram (Basic Stats & Capability) -->
+                    <Border Grid.Row="1" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsHistogramVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScottPlot:WpfPlot x:Name="SuiteHistogramPlot" Grid.Row="0" Height="280"/>
+                            <WrapPanel Grid.Row="1" Margin="4,8,4,0" HorizontalAlignment="Center">
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkMean}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowMean, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkMedian}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowMedian, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkLsl}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowLSL, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkUsl}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowUSL, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkKde}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowKDE, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkNormalDist}" IsChecked="{Binding SuiteShowNormalDistribution, Mode=TwoWay}" HorizontalAlignment="Center"/>
+                            </WrapPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chart 2: Position Indicator (Capability) -->
+                    <Border Grid.Row="2" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsPositionIndicatorVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScottPlot:WpfPlot x:Name="SuitePositionIndicatorPlot" Grid.Row="0" Height="280"/>
+                            <WrapPanel Grid.Row="1" Margin="4,8,4,0" HorizontalAlignment="Center">
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkShowQ1}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowQ1, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkShowMean}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowMean, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkShowMedian}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowMedian, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkShowQ3}" IsChecked="{Binding SuiteShowQ3, Mode=TwoWay}"/>
+                            </WrapPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chart 3: Quantile Comparison (RQS) -->
+                    <Border Grid.Row="3" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsRqsPlotsVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScottPlot:WpfPlot x:Name="SuiteQuantileComparisonPlot" Grid.Row="0" Height="280"/>
+                            <WrapPanel Grid.Row="1" Margin="4,8,4,0" HorizontalAlignment="Center">
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkRefDist}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowReferenceDistribution, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkCompDist}" Margin="0,0,12,0" IsChecked="{Binding SuiteShowComparisonDistribution, Mode=TwoWay}"/>
+                                <CheckBox Content="{DynamicResource Rqs_SuiteChkDiscrepancies}" IsChecked="{Binding SuiteShowDistributionsDiscrepancy, Mode=TwoWay}"/>
+                            </WrapPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chart 4: Quantile Contribution (RQS) -->
+                    <Border Grid.Row="4" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsRqsPlotsVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <ScottPlot:WpfPlot x:Name="SuiteQuantileContributionPlot" Height="280"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chart 5: Capability Trend Plot (Trend + Capability) -->
+                    <Border Grid.Row="5" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsCapabilityTrendPlotVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScottPlot:WpfPlot x:Name="SuiteCapabilityTrendPlot" Grid.Row="0" Height="280"/>
+                            <StackPanel Grid.Row="1" Margin="4,8,4,0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkViewCp}" Margin="8,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteVisualizePp, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkViewCpk}" Margin="8,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteVisualizePpk, Mode=TwoWay}"/>
+                                </StackPanel>
+                                <Separator Background="{DynamicResource BorderBrush}" Margin="0,4"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2">
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkLimitsFill}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowLimitsAndFill, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkHistRecords}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowRecords, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkRegLine}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowRegression, Mode=TwoWay}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2">
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkFutureProj}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowPrediction, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chart 6: Control Chart Plot (Trend + Capability) -->
+                    <Border Grid.Row="6" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsCapabilityTrendPlotVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScottPlot:WpfPlot x:Name="SuiteControlChartPlot" Grid.Row="0" Height="280"/>
+                            <StackPanel Grid.Row="1" Margin="4,8,4,0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2">
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkControlLimits}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding ShowControlLimits, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkProcessMean}" Margin="6,6,2,2" VerticalContentAlignment="Center" IsChecked="{Binding ShowProcessMean, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkSpecLimits}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding ShowSpecLimits, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkTarget}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding ShowTarget, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chart 7: RQS Trend Plot (Trend + RQS) -->
+                    <Border Grid.Row="7" 
+                            Background="{DynamicResource CardBackground}" 
+                            CornerRadius="8" 
+                            Margin="0,0,0,12" 
+                            Padding="10" 
+                            Effect="{DynamicResource CardShadow}"
+                            Visibility="{Binding IsRqsTrendPlotVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScottPlot:WpfPlot x:Name="SuiteRqsTrendPlot" Grid.Row="0" Height="280"/>
+                            <StackPanel Grid.Row="1" Margin="4,8,4,0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2">
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkLimitsFill}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowLimitsAndFill, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkHistRecords}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowRecords, Mode=TwoWay}"/>
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkRegLine}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowRegression, Mode=TwoWay}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2">
+                                    <CheckBox Content="{DynamicResource Rqs_SuiteChkFutureProj}" Margin="6,2" VerticalContentAlignment="Center" IsChecked="{Binding SuiteShowPrediction, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

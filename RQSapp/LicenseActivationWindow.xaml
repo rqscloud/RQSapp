@@ -1,0 +1,258 @@
+﻿<Window x:Class="RQSapp.LicenseActivationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Lic_WindowTitle}"
+        Width="500"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow"
+        FontFamily="Segoe UI, Arial"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextPrimary}">
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsReadOnly" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource AccentColor}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource AccentHoverColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Border Background="{DynamicResource CardBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Effect="{DynamicResource CardShadow}"
+                Padding="24">
+            <StackPanel>
+                <!-- Header -->
+                <TextBlock x:Name="TitleText"
+                           Text="{DynamicResource Lic_Title}"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimary}"/>
+
+                <TextBlock x:Name="SubtitleText"
+                           Text="{DynamicResource Lic_Subtitle}"
+                           Margin="0,6,0,16"
+                           TextWrapping="Wrap"
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondary}"/>
+
+                <!-- Contextual State Banner -->
+                <Border x:Name="StateBanner"
+                        Margin="0,0,0,16"
+                        Background="{DynamicResource InnerCardBackground}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        ClipToBounds="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="StateBannerStrip"
+                                Grid.Column="0"
+                                Background="{DynamicResource AccentColor}"/>
+
+                        <TextBlock x:Name="StateBannerText"
+                                   Grid.Column="1"
+                                   Margin="12,10"
+                                   TextWrapping="Wrap"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   Text="{DynamicResource Lic_StateRequired}"/>
+                    </Grid>
+                </Border>
+
+                <!-- License Key Input -->
+                <TextBlock x:Name="LicenseKeyLabel"
+                           Text="{DynamicResource Lic_KeyLabel}"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextSecondary}"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="LicenseKeyTextBox"
+                         Height="38"
+                         FontSize="14"
+                         FontFamily="Consolas, Segoe UI"
+                         CharacterCasing="Upper"
+                         Margin="0,0,0,14"/>
+
+                <!-- Workstation Machine ID -->
+                <TextBlock x:Name="MachineIdLabel"
+                           Text="{DynamicResource Lic_MachineIdLabel}"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextSecondary}"
+                           Margin="0,0,0,6"/>
+
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="MachineIdTextBox"
+                             Grid.Column="0"
+                             Height="36"
+                             FontSize="11.5"
+                             FontFamily="Consolas"
+                             IsReadOnly="True"
+                             Foreground="{DynamicResource TextSecondary}"/>
+
+                    <Button x:Name="CopyMachineIdButton"
+                            Grid.Column="1"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource Lic_BtnCopy}"
+                            Height="36"
+                            Padding="14,0"
+                            Margin="8,0,0,0"
+                            Click="CopyMachineIdButton_Click"/>
+                </Grid>
+
+                <!-- Progress Indicator -->
+                <ProgressBar x:Name="ActivationProgressBar"
+                             Height="4"
+                             IsIndeterminate="True"
+                             Visibility="Collapsed"
+                             Foreground="{DynamicResource AccentColor}"
+                             Background="{DynamicResource InnerCardBackground}"
+                             BorderThickness="0"
+                             Margin="0,0,0,12"/>
+
+                <!-- Error / Feedback Box -->
+                <Border x:Name="FeedbackBorder"
+                        Visibility="Collapsed"
+                        Margin="0,0,0,14"
+                        Background="{DynamicResource InnerCardBackground}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        ClipToBounds="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="FeedbackStrip"
+                                Grid.Column="0"
+                                Background="{DynamicResource RequiredColor}"/>
+
+                        <TextBlock x:Name="FeedbackText"
+                                   Grid.Column="1"
+                                   Margin="12,8"
+                                   TextWrapping="Wrap"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Action Buttons -->
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="ExitButton"
+                            Grid.Column="1"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource Lic_BtnExit}"
+                            Height="38"
+                            Margin="0,0,10,0"
+                            IsCancel="True"
+                            Click="ExitButton_Click"/>
+
+                    <Button x:Name="ActivateButton"
+                            Grid.Column="2"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="{DynamicResource Lic_BtnActivate}"
+                            Height="38"
+                            IsDefault="True"
+                            Click="ActivateButton_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

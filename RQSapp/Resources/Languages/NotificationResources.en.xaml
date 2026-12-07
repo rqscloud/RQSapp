@@ -1,0 +1,974 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ===================================================================== -->
+    <!-- SHARED DIALOG CHROME & BUTTONS                                        -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_DefaultTitle">Notification</sys:String>
+    <sys:String x:Key="Notif_Btn_OK">OK</sys:String>
+    <sys:String x:Key="Notif_Btn_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Notif_Btn_Continue">Continue</sys:String>
+    <sys:String x:Key="Notif_Btn_Delete">Delete</sys:String>
+    <sys:String x:Key="Notif_Btn_Close">Close</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- BASIC STATISTICS STUDY NOTIFICATIONS                                  -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_BasicStats_FeatureLocked_Title">Feature Locked</sys:String>
+    <sys:String x:Key="Notif_BasicStats_FeatureLocked_Msg1">Basic Statistics is not licensed on this installation.</sys:String>
+
+    <sys:String x:Key="Notif_BasicStats_InvalidDatasetSize_Title">Invalid Dataset Size</sys:String>
+    <sys:String x:Key="Notif_BasicStats_InvalidDatasetSize_Msg1">Dataset size must be between 1 and 10,000 samples.</sys:String>
+
+    <sys:String x:Key="Notif_BasicStats_InsufficientData_Title">Insufficient Data</sys:String>
+    <sys:String x:Key="Notif_BasicStats_InsufficientData_Msg1">At least 4 valid data points are required to compute Basic Statistics (including skewness and kurtosis).</sys:String>
+
+    <sys:String x:Key="Notif_BasicStats_InvalidNumeric_Title">Invalid Numeric Values</sys:String>
+    <sys:String x:Key="Notif_BasicStats_InvalidNumeric_Msg1">The dataset contains invalid entries (NaN or Infinity). Please verify all data points before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_BasicStats_AllZeros_Title">Invalid Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_BasicStats_AllZeros_Msg1">All recorded values are zero. Please enter valid measurements before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_BasicStats_ZeroVariation_Title">Zero Data Variation</sys:String>
+    <sys:String x:Key="Notif_BasicStats_ZeroVariation_Msg1">All data points have the exact same value. Distribution shape metrics (skewness, kurtosis, KDE) cannot be computed when variance is zero.</sys:String>
+
+    <sys:String x:Key="Notif_BasicStats_LowDataWarning_Title">Low Data Warning</sys:String>
+    <sys:String x:Key="Notif_BasicStats_LowDataWarning_Msg1">The analysis results may not be suitable due the low number of samples. Do you want to continue anyway?</sys:String>
+
+    <!-- Basic Statistics Exception Labels -->
+    <sys:String x:Key="Notif_BasicStats_Ex_RefreshFromStudy_Title">Basic Statistics when refresh from study executed</sys:String>
+    <sys:String x:Key="Notif_BasicStats_Ex_AnalyzeData_Title">Basic Statistics when analyze data executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- CAPABILITY STUDY NOTIFICATIONS                                        -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Cap_FeatureLocked_Title">Feature Locked</sys:String>
+    <sys:String x:Key="Notif_Cap_FeatureLocked_Msg1">Capability Analysis is not licensed on this installation.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_InvalidSubgroupDim_Title">Invalid Subgroup Dimensions</sys:String>
+    <sys:String x:Key="Notif_Cap_InvalidSubgroupDim_Msg1">Number of subgroups must be between 1 and 500, and subgroup size must be between 1 and 100.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_InvalidSubgroupConfig_Title">Invalid Subgroup Configuration</sys:String>
+    <sys:String x:Key="Notif_Cap_InvalidSubgroupConfig_Msg1">The number of subgroups must be between 1 and 500, and the subgroup size must be between 1 and 100.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_IncompleteTable_Title">Incomplete Data Table</sys:String>
+    <sys:String x:Key="Notif_Cap_IncompleteTable_Msg1">One or more cells in the measurement table are empty. Please fill in all values before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_InsufficientData_Title">Insufficient Data</sys:String>
+    <sys:String x:Key="Notif_Cap_InsufficientData_Msg1">The data is not enough to perform the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_AllZeros_Title">Invalid Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_Cap_AllZeros_Msg1">All recorded measurements are zero. Please enter valid process measurements before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_ZeroVariation_Title">Zero Process Variation</sys:String>
+    <sys:String x:Key="Notif_Cap_ZeroVariation_Msg1">All measurements have the exact same value. Capability indices cannot be calculated when standard deviation is zero.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_MissingSpecLimits_Title">Missing Specification Limits</sys:String>
+    <sys:String x:Key="Notif_Cap_MissingSpecLimits_Msg1">At least one specification limit (USL or LSL) must be specified.</sys:String>
+
+    <sys:String x:Key="Notif_Cap_WrongSpecLimits_Title">Wrong Specification Limits</sys:String>
+    <sys:String x:Key="Notif_Cap_WrongSpecLimits_Msg1">The Upper Specification Limit (USL) must be strictly greater than the Lower Specification Limit (LSL).</sys:String>
+
+    <sys:String x:Key="Notif_Cap_InvalidAlpha_Title">Invalid Alpha Level</sys:String>
+    <sys:String x:Key="Notif_Cap_InvalidAlpha_Msg1">The significance level (Alpha) must be strictly between 0 and 1 (e.g., 0.05).</sys:String>
+
+    <sys:String x:Key="Notif_Cap_LowDataWarning_Title">Low Data Warning</sys:String>
+    <sys:String x:Key="Notif_Cap_LowDataWarning_Msg1">The analysis results may not be suitable due the low number of samples. Do you want to continue anyway?</sys:String>
+
+    <!-- Capability Exception Labels -->
+    <sys:String x:Key="Notif_Cap_Ex_RefreshFromStudy_Title">Capability when refresh from study executed</sys:String>
+    <sys:String x:Key="Notif_Cap_Ex_AnalyzeCapability_Title">Capability when analyze capability executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- CAPABILITY CONFIGURATION NOTIFICATIONS                                -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_CapConfig_MissingStudy_Title">Missing Study Reference</sys:String>
+    <sys:String x:Key="Notif_CapConfig_MissingStudy_Msg1">Cannot save configuration because no active Capability Study is loaded.</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_InvalidNumeric_Title">Invalid Numeric Value</sys:String>
+    <sys:String x:Key="Notif_CapConfig_InvalidNumeric_Msg1">Threshold and PPM values must be valid finite numbers.</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_InvalidMinThreshold_Title">Invalid Minimum Threshold</sys:String>
+    <sys:String x:Key="Notif_CapConfig_InvalidMinThreshold_Msg1">Minimum Capability Threshold must be greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_InvalidTargetThreshold_Title">Invalid Target Threshold</sys:String>
+    <sys:String x:Key="Notif_CapConfig_InvalidTargetThreshold_Msg1">Target Capability Threshold must be strictly greater than the Minimum Capability Threshold.</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_InvalidMaxPpm_Title">Invalid Maximum PPM</sys:String>
+    <sys:String x:Key="Notif_CapConfig_InvalidMaxPpm_Msg1">Maximum Allowed PPM must be between 0 and 1,000,000.</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_InvalidNormalityTest_Title">Invalid Normality Test</sys:String>
+    <sys:String x:Key="Notif_CapConfig_InvalidNormalityTest_Msg1">Please select a valid Normality Test before saving with Automatic Normality Check enabled.</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_InvalidAlpha_Title">Invalid Alpha Level</sys:String>
+    <sys:String x:Key="Notif_CapConfig_InvalidAlpha_Msg1">Alpha (significance level) must be strictly between 0 and 1 (e.g., 0.05).</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_NonStandardAlpha_Title">Non-Standard Alpha Level</sys:String>
+    <sys:String x:Key="Notif_CapConfig_NonStandardAlpha_Msg1">The selected significance level (Alpha = {0}) is outside the standard range (0.001 to 0.10) and may distort normality test sensitivity. Do you want to save anyway?</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_DisableNormality_Title">Automatic Normality Check Disabled</sys:String>
+    <sys:String x:Key="Notif_CapConfig_DisableNormality_Msg1">Disabling the normality check may produce misleading capability indices (Cp, Cpk, Pp, Ppk) if the process data is non-normal. Do you want to continue?</sys:String>
+
+    <sys:String x:Key="Notif_CapConfig_RestoreDefaults_Title">Restore Default Settings</sys:String>
+    <sys:String x:Key="Notif_CapConfig_RestoreDefaults_Msg1">Are you sure you want to reset all capability thresholds and normality settings to their default values?</sys:String>
+
+    <!-- Capability Configuration Exception Labels -->
+    <sys:String x:Key="Notif_CapConfig_Ex_Save_Title">Capability Configuration when save executed</sys:String>
+    <sys:String x:Key="Notif_CapConfig_Ex_RestoreDefaults_Title">Capability Configuration when restore defaults executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- RQS STUDY NOTIFICATIONS                                               -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_RQS_FeatureLocked_Title">Feature Locked</sys:String>
+    <sys:String x:Key="Notif_RQS_FeatureLocked_Msg1">RQS Analysis is not licensed on this installation.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InvalidRefSize_Title">Invalid Reference Dataset Size</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidRefSize_Msg1">Reference dataset size must be between 1 and 10,000 samples.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InvalidCompSize_Title">Invalid Comparison Dataset Size</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidCompSize_Msg1">Comparison dataset size must be between 1 and 10,000 samples.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InsufficientData_Title">Insufficient Data</sys:String>
+    <sys:String x:Key="Notif_RQS_InsufficientData_Msg1">The data is not enough to perform the analysis.</sys:String>
+    <sys:String x:Key="Notif_RQS_InsufficientData_CompDetail">Use more than 2 samples for Comparison DataSet</sys:String>
+    <sys:String x:Key="Notif_RQS_InsufficientData_RefDetail">Use more than 2 samples for Reference DataSet</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InvalidNumeric_Title">Invalid Numeric Values</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidNumeric_Msg1">Datasets cannot contain NaN or Infinity values.</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidNumeric_RefDetail">Reference DataSet contains NaN or Infinity values.</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidNumeric_CompDetail">Comparison DataSet contains NaN or Infinity values.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_AllZeros_Title">Invalid Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_RQS_AllZeros_Msg1">Please enter valid measurements before running RQS analysis.</sys:String>
+    <sys:String x:Key="Notif_RQS_AllZeros_RefDetail">Reference DataSet contains only zeros.</sys:String>
+    <sys:String x:Key="Notif_RQS_AllZeros_CompDetail">Comparison DataSet contains only zeros.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_ZeroRefDispersion_Title">Zero Reference Dispersion</sys:String>
+    <sys:String x:Key="Notif_RQS_ZeroRefDispersion_Msg1">All values in the Reference DataSet are identical. RQS requires non-zero reference dispersion to scale quantile deviations.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_ZeroCompVariation_Title">Zero Comparison Variation</sys:String>
+    <sys:String x:Key="Notif_RQS_ZeroCompVariation_Msg1">All values in the Comparison DataSet are identical. Please verify the comparison sample measurements.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InvalidGamma_Title">Invalid Sensitivity Parameter (γ)</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidGamma_Msg1">The sensitivity parameter Gamma (γ) must be strictly greater than 0 (e.g., 1.0).</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InvalidQuantileLevels_Title">Invalid Quantile Levels</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidQuantileLevels_Msg1">At least one quantile level is required, and all quantile levels must be strictly between 0 and 1 (exclusive).</sys:String>
+
+    <sys:String x:Key="Notif_RQS_InvalidQuantileWeights_Title">Invalid Quantile Weights</sys:String>
+    <sys:String x:Key="Notif_RQS_InvalidQuantileWeights_Msg1">Quantile weights must be valid numbers with a total sum strictly greater than 0.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_LowDataWarning_Title">Low Data Warning</sys:String>
+    <sys:String x:Key="Notif_RQS_LowDataWarning_Msg1">The analysis results may not be suitable due to the low number of samples. Do you want to continue anyway?</sys:String>
+    <sys:String x:Key="Notif_RQS_LowDataWarning_CompDetail">Use more than 15 samples for Comparison DataSet</sys:String>
+    <sys:String x:Key="Notif_RQS_LowDataWarning_RefDetail">Use more than 15 samples for Reference DataSet</sys:String>
+
+    <sys:String x:Key="Notif_RQS_EmptyRef_Title">Empty Reference</sys:String>
+    <sys:String x:Key="Notif_RQS_EmptyRef_Msg1">There are no reference points to save. Add some rows or import data first.</sys:String>
+
+    <sys:String x:Key="Notif_RQS_SaveRefSuccess_Title">Success</sys:String>
+    <sys:String x:Key="Notif_RQS_SaveRefSuccess_Msg1">Reference template '{0}' saved successfully to the database!</sys:String>
+
+    <!-- RQS Exception Labels -->
+    <sys:String x:Key="Notif_RQS_Ex_RefreshFromRQSStudy_Title">RQS when refresh from RQS study executed</sys:String>
+    <sys:String x:Key="Notif_RQS_Ex_RunRQSAnalysis_Title">RQS when run RQS analysis executed</sys:String>
+    <sys:String x:Key="Notif_RQS_Ex_ImportRqsReference_Title">RQS when import RQS reference executed</sys:String>
+    <sys:String x:Key="Notif_RQS_Ex_SaveRqsReference_Title">RQS when save RQS reference executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- RQS CONFIGURATION NOTIFICATIONS                                       -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_RqsConfig_MissingStudy_Title">Missing Study Reference</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_MissingStudy_Msg1">Cannot save configuration because no active RQS Study is loaded.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_InvalidGamma_Title">Invalid Gamma Value</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_InvalidGammaFinite_Msg1">Gamma value must be a valid finite number.</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_InvalidGammaPositive_Msg1">Gamma value must be strictly greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_InvalidTableValues_Title">Invalid Table Values</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_InvalidTableValues_Msg1">All quantiles and weights must be valid finite numbers.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_InsufficientQuantiles_Title">Insufficient Quantiles</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_InsufficientQuantiles_Msg1">At least two quantiles are required to run an RQS analysis.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_QuantileOutOfRange_Title">Quantile Out of Range</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_QuantileOutOfRange_Msg1">
+        <![CDATA[All quantiles must satisfy 0 < q < 1.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_InvalidWeight_Title">Invalid Weight</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_InvalidWeight_Msg1">All weights must be strictly greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_DuplicateQuantiles_Title">Duplicate Quantiles</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_DuplicateQuantiles_Msg1">Duplicate quantiles are not allowed.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_NearDuplicateQuantiles_Title">Near-Duplicate Quantiles</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_NearDuplicateQuantiles_Msg1">Two or more quantiles are too close together (identical when rounded to 4 decimal places). Please use distinct quantile levels.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_AsymmetricQuantiles_Title">Asymmetric Quantile Distribution</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_AsymmetricQuantiles_Msg1">All configured quantiles are concentrated on a single side of the median (0.50), which may omit behavior in the opposite distribution tail. Do you want to save anyway?</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_NoRowSelected_Title">No Row Selected</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_NoRowSelected_Msg1">Please select a quantile row from the table before removing.</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_ClearAll_Title">Clear All Quantiles</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_ClearAll_Msg1">Are you sure you want to remove all quantile rows from the table?</sys:String>
+
+    <sys:String x:Key="Notif_RqsConfig_RestoreDefaults_Title">Restore Default Settings</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_RestoreDefaults_Msg1">Are you sure you want to reset Gamma and all quantile levels and weights to their default values?</sys:String>
+
+    <!-- RQS Configuration Exception Labels -->
+    <sys:String x:Key="Notif_RqsConfig_Ex_Save_Title">RQS Configuration when save executed</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_Ex_RemoveQuantile_Title">RQS Configuration when remove quantile executed</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_Ex_Clear_Title">RQS Configuration when clear executed</sys:String>
+    <sys:String x:Key="Notif_RqsConfig_Ex_RestoreDefaults_Title">RQS Configuration when restore defaults executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- GAGE R&R STUDY NOTIFICATIONS                                          -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_GageRR_FeatureLocked_Title">Feature Locked</sys:String>
+    <sys:String x:Key="Notif_GageRR_FeatureLocked_Msg1">
+        <![CDATA[Gage R&R Analysis is not licensed on this installation.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_GageRR_InvalidMatrixDim_Title">Invalid Matrix Dimensions</sys:String>
+    <sys:String x:Key="Notif_GageRR_InvalidMatrixDim_Msg1">Operators must be between 1 and 50, Parts between 1 and 500, and Repetitions between 1 and 50.</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_InvalidAnalysisDim_Title">Invalid Matrix Dimensions</sys:String>
+    <sys:String x:Key="Notif_GageRR_InvalidAnalysisDim_Msg1">
+        <![CDATA[A Gage R&R study requires at least 2 repetitions (trials) per part, 1–50 operators, and 1–500 parts.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_GageRR_InvalidOperatorNames_Title">Duplicate or Empty Operator Names</sys:String>
+    <sys:String x:Key="Notif_GageRR_InvalidOperatorNames_Msg1">Every operator sheet must have a unique, non-empty name before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_IncompleteData_Title">Incomplete or Unbalanced Data</sys:String>
+    <sys:String x:Key="Notif_GageRR_IncompleteData_Msg1">All operator sheets must be completely filled ({0} measurements expected, {1} found). Please ensure there are no empty or invalid cells.</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_InsufficientData_Title">Insufficient Data</sys:String>
+    <sys:String x:Key="Notif_GageRR_InsufficientData_Msg1">
+        <![CDATA[At least 4 measurements are required to perform a Gage R&R analysis.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_GageRR_AllZeros_Title">Invalid Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_GageRR_AllZeros_Msg1">All recorded measurements are zero. Please enter valid measurement data before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_ZeroTotalVariation_Title">Zero Total Variation</sys:String>
+    <sys:String x:Key="Notif_GageRR_ZeroTotalVariation_Msg1">All measurements across the study have the exact same value. Variance components cannot be calculated when total variation is zero.</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_WrongSpecLimits_Title">Wrong Specification Limits</sys:String>
+    <sys:String x:Key="Notif_GageRR_WrongSpecLimits_Msg1">The Upper Specification Limit (USL) must be strictly greater than the Lower Specification Limit (LSL).</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_InvalidAlphaPooling_Title">Invalid Alpha Pooling Level</sys:String>
+    <sys:String x:Key="Notif_GageRR_InvalidAlphaPooling_Msg1">The interaction pooling significance level (Alpha) must be strictly between 0 and 1 (e.g., 0.05 or 0.25).</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_InvalidThresholds_Title">Invalid Acceptance Thresholds</sys:String>
+    <sys:String x:Key="Notif_GageRR_InvalidThresholds_Msg1">Target threshold must be greater than 0%, Minimum threshold must be less than 100%, and Target must be strictly less than Minimum (e.g., 10% and 30%).</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_LimitedDesignWarning_Title">Limited Study Design Warning</sys:String>
+    <sys:String x:Key="Notif_GageRR_LimitedDesignWarning_Msg1">
+        <![CDATA[Standard Gage R&R studies require at least 2 operators and 2 parts to separate Repeatability, Reproducibility, and Part-to-Part variation. Continue anyway?]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_GageRR_ZeroRepeatabilityWarning_Title">Zero Repeatability Variation Warning</sys:String>
+    <sys:String x:Key="Notif_GageRR_ZeroRepeatabilityWarning_Msg1">All repeated trials for every operator and part are identical (Equipment Variation = 0), which may indicate insufficient gage measurement resolution. Do you want to continue anyway?</sys:String>
+
+    <sys:String x:Key="Notif_GageRR_IncompleteSpecLimits_Title">Incomplete Specification Limits</sys:String>
+    <sys:String x:Key="Notif_GageRR_IncompleteSpecLimits_Msg1">Both Upper (USL) and Lower (LSL) Specification Limits must be entered to calculate tolerance metrics, or leave both blank to evaluate Study Variation only.</sys:String>
+    <!-- Gage R&R Exception Labels -->
+    <sys:String x:Key="Notif_GageRR_Ex_RefreshFromStudy_Title">
+        <![CDATA[Gage R&R when refresh from study executed]]>
+    </sys:String>
+    <sys:String x:Key="Notif_GageRR_Ex_AnalyzeGageRR_Title">
+        <![CDATA[Gage R&R when analyze Gage R&R executed]]>
+    </sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- GAGE R&R CONFIGURATION NOTIFICATIONS                                  -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_GageConfig_MissingStudy_Title">Missing Study Reference</sys:String>
+    <sys:String x:Key="Notif_GageConfig_MissingStudy_Msg1">Cannot save configuration because no active Gage R&amp;R Study is loaded.</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_InvalidNumeric_Title">Invalid Numeric Value</sys:String>
+    <sys:String x:Key="Notif_GageConfig_InvalidNumeric_Msg1">All configuration parameters must be valid finite numbers.</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_InvalidAlphaPooling_Title">Invalid Alpha Pooling</sys:String>
+    <sys:String x:Key="Notif_GageConfig_InvalidAlphaPooling_Msg1">Alpha pooling threshold must be strictly between 0.0 and 1.0 (e.g., 0.05).</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_InvalidMultiplier_Title">Invalid Multiplier (k)</sys:String>
+    <sys:String x:Key="Notif_GageConfig_InvalidMultiplier_Msg1">Multiplier (k) must be strictly greater than zero (standard is 6.0 for 6-sigma).</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_InvalidTargetThreshold_Title">Invalid Target %GRR Threshold</sys:String>
+    <sys:String x:Key="Notif_GageConfig_InvalidTargetThreshold_Msg1">Target %GRR threshold must be strictly greater than 0% and no higher than 100%.</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_InvalidMinThreshold_Title">Invalid Minimum %GRR Threshold</sys:String>
+    <sys:String x:Key="Notif_GageConfig_InvalidMinThreshold_Msg1">Minimum/Acceptable %GRR threshold must be strictly greater than 0% and no higher than 100%.</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_ConflictingThresholds_Title">Conflicting %GRR Thresholds</sys:String>
+    <sys:String x:Key="Notif_GageConfig_ConflictingThresholds_Msg1">Minimum/Acceptable %GRR threshold must be strictly greater than the Target %GRR threshold.</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_NestedStudy_Title">Nested Gage R&amp;R Study</sys:String>
+    <sys:String x:Key="Notif_GageConfig_NestedStudy_Msg1">The active study is configured as Nested, where Operator × Part interaction does not apply. Interaction pooling settings will have no effect on the analysis. Do you want to save anyway?</sys:String>
+
+    <sys:String x:Key="Notif_GageConfig_RestoreDefaults_Title">Restore Default Settings</sys:String>
+    <sys:String x:Key="Notif_GageConfig_RestoreDefaults_Msg1">Are you sure you want to reset all Gage R&amp;R configuration parameters to their default values?</sys:String>
+
+    <!-- Gage R&amp;R Configuration Exception Labels -->
+    <sys:String x:Key="Notif_GageConfig_Ex_Save_Title">Gage R&amp;R Configuration when save executed</sys:String>
+    <sys:String x:Key="Notif_GageConfig_Ex_RestoreDefaults_Title">Gage R&amp;R Configuration when restore defaults executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- TREND STUDY NOTIFICATIONS                                             -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Trend_FeatureLocked_Title">Feature Locked</sys:String>
+    <sys:String x:Key="Notif_Trend_FeatureLocked_Msg1">Trend Analysis is not licensed on this installation.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidHorizon_Title">Invalid Horizon Range</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidHorizon_Msg1">The Prediction Horizon must be between 1 and 31 days.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidParam_Title">Invalid Model Parameter</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidHalfLife_Msg1">Half-Life must be strictly greater than zero.</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidConfidenceMult_Msg1">Confidence Multiplier (k) must be between 1.0 and 4.0.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_InsufficientData_Title">Insufficient Trend Data</sys:String>
+    <sys:String x:Key="Notif_Trend_InsufficientData_Msg1">At least 2 time-series records are required in either Process Capability or RQS to run Trend Analysis.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_IncompleteDataset_Title">Incomplete Trend Dataset</sys:String>
+    <sys:String x:Key="Notif_Trend_IncompleteDataset_Msg1">A dataset with only 1 record cannot be used for trend regression.</sys:String>
+    <sys:String x:Key="Notif_Trend_IncompleteDataset_CapDetail">
+        <![CDATA[Process Capability has only 1 record (requires 0 to skip, or >= 2 to analyze).]]>
+    </sys:String>
+    <sys:String x:Key="Notif_Trend_IncompleteDataset_RqsDetail">
+        <![CDATA[RQS has only 1 record (requires 0 to skip, or >= 2 to analyze).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidCapConfig_Title">Invalid Capability Configuration</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidCapConfig_Msg1">
+        <![CDATA[Invalid Capability trend thresholds. Ensure Minimum < Target, Effective Sample Size > 3, and Variance/Slope thresholds > 0.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_MissingSpecLimits_Title">Missing Specification Limits</sys:String>
+    <sys:String x:Key="Notif_Trend_MissingSpecLimits_Msg1">At least one specification limit (USL or LSL) is required to forecast Process Capability (Pp/Ppk).</sys:String>
+
+    <sys:String x:Key="Notif_Trend_WrongSpecLimits_Title">Wrong Specification Limits</sys:String>
+    <sys:String x:Key="Notif_Trend_WrongSpecLimits_Msg1">The Upper Specification Limit (USL) must be strictly greater than the Lower Specification Limit (LSL).</sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidTarget_Title">Invalid Target Value</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidTarget_Msg1">
+        <![CDATA[The Target value must lie within the specification limits (LSL <= Target <= USL).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidProcessValues_Title">Invalid Process Record Values</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidProcessValues_Msg1">
+        <![CDATA[Process Capability records contain invalid values (Standard Deviation must be > 0, Sample Size >= 1, and no NaN/Infinity).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_CapAllZeros_Title">Invalid Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_Trend_CapAllZeros_Msg1">All Process Capability mean values are zero. Please enter valid historical measurements.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_ZeroTimeSpan_Title">Zero Time Span (Duplicate Dates)</sys:String>
+    <sys:String x:Key="Notif_Trend_CapZeroTimeSpan_Msg1">All Process Capability records share the exact same timestamp. At least 2 distinct dates/times are required for trend regression.</sys:String>
+    <sys:String x:Key="Notif_Trend_RqsZeroTimeSpan_Msg1">All RQS records share the exact same timestamp. At least 2 distinct dates/times are required for trend regression.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidRqsConfig_Title">Invalid RQS Configuration</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidRqsConfig_Msg1">
+        <![CDATA[Invalid RQS trend thresholds. Ensure 0 < Minimum < Target <= 1.0, Effective Sample Size > 3, and Variance/Slope thresholds > 0.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_RqsAllZeros_Title">Invalid RQS Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_Trend_RqsAllZeros_Msg1">
+        <![CDATA[All RQS record values are zero. Please enter valid historical RQS scores (0 < RQS <= 1).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidRqsValues_Title">Invalid RQS Record Values</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidRqsValues_Msg1">
+        <![CDATA[All RQS record values must be strictly greater than 0 and less than or equal to 1 (0 < RQS <= 1).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_LowDataWarning_Title">Low Trend Data Warning</sys:String>
+    <sys:String x:Key="Notif_Trend_LowDataWarning_Msg1">Forecast accuracy may be reduced due to a low number of historical points. Do you want to continue anyway?</sys:String>
+    <sys:String x:Key="Notif_Trend_LowDataWarning_CapDetail">
+        <![CDATA[Process Capability has {0} records (recommended >= {1}).]]>
+    </sys:String>
+    <sys:String x:Key="Notif_Trend_LowDataWarning_RqsDetail">
+        <![CDATA[RQS has {0} records (recommended >= {1}).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidCapSize_Title">Invalid Dataset Size</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidCapSize_Msg1">Process Capability record count must be between 0 and 5,000.</sys:String>
+
+    <sys:String x:Key="Notif_Trend_InvalidRqsSize_Title">Invalid Dataset Size</sys:String>
+    <sys:String x:Key="Notif_Trend_InvalidRqsSize_Msg1">RQS record count must be between 0 and 5,000.</sys:String>
+
+    <!-- Trend Exception Labels -->
+    <sys:String x:Key="Notif_Trend_Ex_RefreshFromStudy_Title">Trend when refresh from study executed</sys:String>
+    <sys:String x:Key="Notif_Trend_Ex_RunTrendAnalysis_Title">Trend when run trend analysis executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- SUITE STUDIO NOTIFICATIONS                                            -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Suite_FeatureLocked_Title">Feature Locked</sys:String>
+    <sys:String x:Key="Notif_Suite_FeatureLocked_Msg1">Suite Analysis is not licensed on this installation.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidSubgroupDim_Title">Invalid Subgroup Dimensions</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidSubgroupDim_Msg1">Number of subgroups must be between 1 and 500, and subgroup size must be between 1 and 100.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidRefSize_Title">Invalid Reference Dataset Size</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidRefSize_Msg1">Reference dataset size must be between 1 and 10,000 samples.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_EmptyRef_Title">Empty Reference</sys:String>
+    <sys:String x:Key="Notif_Suite_EmptyRef_Msg1">There are no reference points to save.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_SaveRefSuccess_Title">Success</sys:String>
+    <sys:String x:Key="Notif_Suite_SaveRefSuccess_Msg1">Reference template '{0}' saved successfully!</sys:String>
+
+    <sys:String x:Key="Notif_Suite_NoModulesEnabled_Title">No Modules Enabled</sys:String>
+    <sys:String x:Key="Notif_Suite_NoModulesEnabled_Msg1">At least one analysis module (Basic Statistics, Capability, RQS, or Trend) must be enabled to run the Suite.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidSubgroupConfig_Title">Invalid Subgroup Configuration</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidSubgroupConfig_Msg1">Number of subgroups must be between 1 and 500, and subgroup size must be between 1 and 100.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_IncompleteTable_Title">Incomplete Data Table</sys:String>
+    <sys:String x:Key="Notif_Suite_IncompleteTable_Msg1">One or more cells in the measurement matrix are empty. Please fill in all values before running the Suite.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InsufficientData_Title">Insufficient Data</sys:String>
+    <sys:String x:Key="Notif_Suite_InsufficientData_Msg1">At least 4 valid measurements are required in the data matrix to perform Basic Statistics, Capability, or RQS analysis.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidNumeric_Title">Invalid Numeric Values</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidNumeric_Msg1">The measurement matrix contains invalid entries (NaN or Infinity).</sys:String>
+
+    <sys:String x:Key="Notif_Suite_AllZeros_Title">Invalid Dataset (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_Suite_AllZeros_Msg1">All measurements in the data matrix are zero. Please enter valid process measurements before running the analysis.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_ZeroVariation_Title">Zero Data Variation</sys:String>
+    <sys:String x:Key="Notif_Suite_ZeroVariation_Msg1">All measurements in the data matrix have the exact same value. Variance, capability indices, and distribution shape cannot be calculated when variation is zero.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_MissingSpecLimits_Title">Missing Specification Limits</sys:String>
+    <sys:String x:Key="Notif_Suite_MissingSpecLimits_Msg1">At least one specification limit (USL or LSL) is required when Capability Analysis is enabled.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_WrongSpecLimits_Title">Wrong Specification Limits</sys:String>
+    <sys:String x:Key="Notif_Suite_WrongSpecLimits_Msg1">The Upper Specification Limit (USL) must be strictly greater than the Lower Specification Limit (LSL).</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidTarget_Title">Invalid Target Value</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidTarget_Msg1">
+        <![CDATA[The Target value must lie within the specification limits (LSL <= Target <= USL).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Suite_InsufficientRqsRef_Title">Insufficient RQS Reference Data</sys:String>
+    <sys:String x:Key="Notif_Suite_InsufficientRqsRef_Msg1">At least 3 reference data points are required when RQS Analysis is enabled.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidRqsRefNumeric_Title">Invalid RQS Reference Values</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidRqsRefNumeric_Msg1">The RQS Reference dataset contains NaN or Infinity values.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_RqsRefAllZeros_Title">Invalid RQS Reference (All Zeros)</sys:String>
+    <sys:String x:Key="Notif_Suite_RqsRefAllZeros_Msg1">All RQS Reference values are zero. Please enter or import valid reference data.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_ZeroRqsRefDispersion_Title">Zero RQS Reference Dispersion</sys:String>
+    <sys:String x:Key="Notif_Suite_ZeroRqsRefDispersion_Msg1">All values in the RQS Reference dataset are identical. RQS requires non-zero reference dispersion.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidGamma_Title">Invalid Sensitivity Parameter (γ)</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidGamma_Msg1">The RQS sensitivity parameter Gamma (γ) must be strictly greater than 0 (e.g., 1.0).</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidHorizon_Title">Invalid Horizon Range</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidHorizon_Msg1">The Prediction Horizon must be between 1 and 31 days.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidTrendParam_Title">Invalid Trend Parameter</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidHalfLife_Msg1">Trend Half-Life must be strictly greater than zero.</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidConfidenceMult_Msg1">Trend Confidence Multiplier (k) must be between 1.0 and 4.0.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_InvalidTrendEntry_Title">Invalid Trend History Entry</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidTrendProcEntry_Msg1">Invalid process trend entry on {0:yyyy-MM-dd}: Mean and StDev are required, StDev must be > 0, and Sample Size >= 1.</sys:String>
+    <sys:String x:Key="Notif_Suite_InvalidTrendRqsEntry_Msg1">
+        <![CDATA[Invalid RQS trend entry on {0:yyyy-MM-dd}: RQS must be strictly between 0 and 1 (0 < RQS <= 1).]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_Suite_LowDataWarning_Title">Low Data Warning</sys:String>
+    <sys:String x:Key="Notif_Suite_LowDataWarning_Msg1">The analysis results may not be suitable due to the low number of samples. Do you want to continue anyway?</sys:String>
+    <sys:String x:Key="Notif_Suite_LowDataWarning_MatrixDetail">Measurement matrix has only {0} samples (recommended > 15).</sys:String>
+    <sys:String x:Key="Notif_Suite_LowDataWarning_RqsRefDetail">RQS Reference dataset has only {0} samples (recommended > 15).</sys:String>
+
+    <sys:String x:Key="Notif_Suite_RecordExists_Title">Record Already Exists</sys:String>
+    <sys:String x:Key="Notif_Suite_RecordExists_Msg1">An analysis record already exists for {0:yyyy-MM-dd}.
+Do you want to overwrite this date with the current overall results?</sys:String>
+
+    <sys:String x:Key="Notif_Suite_DupTrendDates_Title">Duplicate Trend Timestamps</sys:String>
+    <sys:String x:Key="Notif_Suite_DupTrendProcDates_Msg1">Process trend records share the exact same date. At least 2 distinct dates are required for trend regression.</sys:String>
+    <sys:String x:Key="Notif_Suite_DupTrendRqsDates_Msg1">RQS trend records share the exact same date. At least 2 distinct dates are required for trend regression.</sys:String>
+
+    <sys:String x:Key="Notif_Suite_ConfirmDeleteRecord_Title">Confirm Deletion</sys:String>
+    <sys:String x:Key="Notif_Suite_ConfirmDeleteRecord_Msg1">Are you sure you want to delete the historical record for {0:yyyy-MM-dd}?</sys:String>
+
+    <!-- Suite Exception Labels -->
+    <sys:String x:Key="Notif_Suite_Ex_ImportRqsReference_Title">Suite when import RQS reference executed</sys:String>
+    <sys:String x:Key="Notif_Suite_Ex_SaveRqsReference_Title">Suite when save RQS reference executed</sys:String>
+    <sys:String x:Key="Notif_Suite_Ex_RunSuiteAnalysis_Title">Suite when run suite analysis executed</sys:String>
+    <sys:String x:Key="Notif_Suite_Ex_OnStudyRefreshed_Title">Suite when on study refreshed executed</sys:String>
+    <sys:String x:Key="Notif_Suite_Ex_ExecuteAutoSaveToTrend_Title">Suite when execute auto save to trend executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- SUITE CONFIGURATION NOTIFICATIONS                                     -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_SuiteConfig_MissingStudy_Title">Missing Suite Study Reference</sys:String>
+    <sys:String x:Key="Notif_SuiteConfig_MissingStudySave_Msg1">Cannot save configuration because no active Suite Study is loaded.</sys:String>
+    <sys:String x:Key="Notif_SuiteConfig_MissingStudyRestore_Msg1">Cannot restore defaults because no active Suite Study is loaded.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteConfig_NoModulesEnabled_Title">No Configurable Modules Enabled</sys:String>
+    <sys:String x:Key="Notif_SuiteConfig_NoModulesEnabledSave_Msg1">None of the configurable modules (Capability, RQS, or Trend) are currently enabled in this Suite. Do you want to close anyway?</sys:String>
+    <sys:String x:Key="Notif_SuiteConfig_NoModulesEnabledRestore_Msg1">There are no enabled configurable modules (Capability, RQS, or Trend) to restore.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteConfig_RestoreDefaults_Title">Restore Default Settings</sys:String>
+    <sys:String x:Key="Notif_SuiteConfig_RestoreDefaults_Msg1">Are you sure you want to reset all enabled Suite module configurations to their default values?</sys:String>
+
+    <!-- Suite Child Capability Configuration -->
+    <sys:String x:Key="Notif_SuiteCapConfig_MissingStudy_Title">Missing Capability Reference</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_MissingStudy_Msg1">Cannot save Capability configuration because the child study is missing.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidNumeric_Title">Invalid Capability Numeric Value</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidNumeric_Msg1">Capability threshold and PPM values must be valid finite numbers.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidMinThreshold_Title">Invalid Minimum Capability Threshold</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidMinThreshold_Msg1">Minimum Capability Threshold must be greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidTargetThreshold_Title">Invalid Target Capability Threshold</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidTargetThreshold_Msg1">Target Capability Threshold must be strictly greater than the Minimum Capability Threshold.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidMaxPpm_Title">Invalid Maximum PPM</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidMaxPpm_Msg1">Maximum Allowed PPM must be between 0 and 1,000,000.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidNormalityTest_Title">Invalid Normality Test</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidNormalityTest_Msg1">Please select a valid Normality Test for Capability when Automatic Normality Check is enabled.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidAlpha_Title">Invalid Capability Alpha Level</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_InvalidAlpha_Msg1">Alpha (significance level) must be strictly between 0 and 1 (e.g., 0.05).</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_NonStandardAlpha_Title">Non-Standard Capability Alpha Level</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_NonStandardAlpha_Msg1">The selected Capability significance level (Alpha = {0}) is outside the standard range (0.001 to 0.10) and may distort normality test sensitivity. Do you want to save anyway?</sys:String>
+
+    <sys:String x:Key="Notif_SuiteCapConfig_DisableNormality_Title">Automatic Normality Check Disabled</sys:String>
+    <sys:String x:Key="Notif_SuiteCapConfig_DisableNormality_Msg1">Disabling the Capability normality check may produce misleading capability indices (Cp, Cpk, Pp, Ppk) if the process data is non-normal. Do you want to continue?</sys:String>
+
+    <!-- Suite Child RQS Configuration -->
+    <sys:String x:Key="Notif_SuiteRqsConfig_MissingStudy_Title">Missing RQS Reference</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_MissingStudy_Msg1">Cannot save RQS configuration because the child study is missing.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidGamma_Title">Invalid RQS Gamma Value</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidGammaFinite_Msg1">RQS Gamma value must be a valid finite number.</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidGammaPositive_Msg1">RQS Gamma value must be strictly greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidTableValues_Title">Invalid RQS Table Values</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidTableValues_Msg1">All RQS quantiles and weights must be valid finite numbers.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_InsufficientQuantiles_Title">Insufficient RQS Quantiles</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_InsufficientQuantiles_Msg1">At least two quantiles are required to run an RQS analysis.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_QuantileOutOfRange_Title">RQS Quantile Out of Range</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_QuantileOutOfRange_Msg1">
+        <![CDATA[All RQS quantiles must satisfy 0 < q < 1.]]>
+    </sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidWeight_Title">Invalid RQS Weight</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_InvalidWeight_Msg1">All RQS weights must be strictly greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_DuplicateQuantiles_Title">Duplicate RQS Quantiles</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_DuplicateQuantiles_Msg1">Duplicate quantiles are not allowed in RQS configuration.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_NearDuplicateQuantiles_Title">Near-Duplicate RQS Quantiles</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_NearDuplicateQuantiles_Msg1">Two or more RQS quantiles are too close together (identical when rounded to 4 decimal places). Please use distinct quantile levels.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_AsymmetricQuantiles_Title">Asymmetric RQS Quantile Distribution</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_AsymmetricQuantiles_Msg1">All configured RQS quantiles are concentrated on a single side of the median (0.50), which may omit behavior in the opposite distribution tail. Do you want to save anyway?</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_NoRowSelected_Title">No Row Selected</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_NoRowSelected_Msg1">Please select a quantile row from the table before removing.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteRqsConfig_ClearAll_Title">Clear All RQS Quantiles</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_ClearAll_Msg1">Are you sure you want to remove all quantile rows from the RQS table?</sys:String>
+
+    <!-- Suite Child Trend Configuration -->
+    <sys:String x:Key="Notif_SuiteTrendConfig_MissingStudy_Title">Missing Trend Reference</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_MissingStudy_Msg1">Cannot save Trend configuration because the child study is missing.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidNumeric_Title">Invalid Trend Numeric Value</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidNumeric_Msg1">All Trend configuration parameters must be valid finite numbers.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidHalfLife_Title">Invalid Trend Half-Life</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidHalfLife_Msg1">Trend Half-Life must be strictly greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidConfidenceMult_Title">Invalid Trend Confidence Multiplier</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidConfidenceMult_Msg1">Trend Confidence Multiplier (k) must be between 1.0 and 4.0.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidSampleSize_Title">Invalid Minimum Effective Sample Size</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidSampleSize_Msg1">Trend Minimum Effective Sample Size must be strictly greater than 3 for both Capability and RQS.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidCapThresholds_Title">Invalid Trend Capability Thresholds</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidCapThresholds_Msg1">Trend Capability Minimum Threshold must be greater than 0 and strictly less than Target Threshold.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidRqsThresholds_Title">Invalid Trend RQS Thresholds</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidRqsThresholds_Msg1">Trend RQS Minimum Threshold must be greater than 0 and strictly less than Target Threshold (maximum 1.0).</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidVarSlope_Title">Invalid Trend Variance or Slope Threshold</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_InvalidVarSlope_Msg1">All Trend Variance and Slope thresholds must be strictly greater than zero.</sys:String>
+
+    <sys:String x:Key="Notif_SuiteTrendConfig_ShortHalfLife_Title">Very Short Trend Half-Life</sys:String>
+    <sys:String x:Key="Notif_SuiteTrendConfig_ShortHalfLife_Msg1">A Trend Half-Life of {0} causes exponential weights to decay very rapidly, making trend estimates highly sensitive to the most recent observations. Do you want to save anyway?</sys:String>
+
+    <!-- Suite Configuration Exception Labels -->
+    <sys:String x:Key="Notif_SuiteConfig_Ex_Save_Title">Suite Configuration when save executed</sys:String>
+    <sys:String x:Key="Notif_SuiteConfig_Ex_RestoreDefaults_Title">Suite Configuration when restore defaults executed</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_Ex_RemoveQuantile_Title">Suite RQS Configuration when remove quantile executed</sys:String>
+    <sys:String x:Key="Notif_SuiteRqsConfig_Ex_Clear_Title">Suite RQS Configuration when clear executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- REPORT VIEWMODEL NOTIFICATIONS                                        -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Rep_CorrectiveCreated_Title">Corrective Action Created</sys:String>
+    <sys:String x:Key="Notif_Rep_CorrectiveCreated_Msg1">Corrective action '{0}' has been created and linked to this report.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_PreventiveCreated_Title">Preventive Action Created</sys:String>
+    <sys:String x:Key="Notif_Rep_PreventiveCreated_Msg1">Preventive action '{0}' has been created and linked to this report.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_ActionExists_Title">Action Already Exists</sys:String>
+    <sys:String x:Key="Notif_Rep_ActionExists_Msg1">An action ('{0}') is already linked to this study.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_UnsupportedImage_Title">Unsupported Image Format</sys:String>
+    <sys:String x:Key="Notif_Rep_UnsupportedImage_Msg1">Please select a valid image file (.png, .jpg, .jpeg, .bmp, .gif, .tif, .tiff, or .webp).</sys:String>
+
+    <sys:String x:Key="Notif_Rep_LogoNotFound_Title">Logo File Not Found</sys:String>
+    <sys:String x:Key="Notif_Rep_LogoNotFound_Msg1">The selected image file could not be found on disk.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_InvalidLogoDim_Title">Invalid Logo Image</sys:String>
+    <sys:String x:Key="Notif_Rep_InvalidLogoDim_Msg1">The selected file does not contain valid image dimensions.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_EmptyReport_Title">Empty Report</sys:String>
+    <sys:String x:Key="Notif_Rep_EmptyReport_Msg1">There are no visible sections available to export in this report.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_AuditorMode_Title">Auditor Mode</sys:String>
+    <sys:String x:Key="Notif_Rep_AuditorModeNoContext_Msg1">No study context is attached to this report.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_AnalysisRequired_Title">Analysis Required</sys:String>
+
+    <sys:String x:Key="Notif_Rep_EmptyPlotImage_Title">Empty Plot Image</sys:String>
+    <sys:String x:Key="Notif_Rep_EmptyPlotImage_Msg1">Cannot export the plot because no image data was generated.</sys:String>
+
+    <sys:String x:Key="Notif_Rep_ExportComplete_Title">Export Complete</sys:String>
+    <sys:String x:Key="Notif_Rep_PlotExported_Msg1">Plot image exported successfully.</sys:String>
+
+    <!-- Report ViewModel Exception Labels -->
+    <sys:String x:Key="Notif_Rep_Ex_CreateAction_Title">Report when create action executed</sys:String>
+    <sys:String x:Key="Notif_Rep_Ex_ImportLogo_Title">Report when import logo executed</sys:String>
+    <sys:String x:Key="Notif_Rep_Ex_ExportReport_Title">Report when export report executed</sys:String>
+    <sys:String x:Key="Notif_Rep_Ex_GenerateDefense_Title">Report when generate defense executed</sys:String>
+    <sys:String x:Key="Notif_Rep_Ex_SavePlotToPng_Title">Report when save plot to PNG executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- AUDITOR MODE NOTIFICATIONS                                            -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Aud_Warning_Title">Warning</sys:String>
+    <sys:String x:Key="Notif_Aud_ValidationWarning_Title">Validation Warning</sys:String>
+
+    <sys:String x:Key="Notif_Aud_InvalidPdf_Title">Invalid PDF File</sys:String>
+    <sys:String x:Key="Notif_Aud_InvalidPdf_Msg1">No file path was provided. Please select a valid PDF document.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_UnsupportedFormat_Title">Unsupported File Format</sys:String>
+    <sys:String x:Key="Notif_Aud_UnsupportedFormat_Msg1">Only PDF documents (.pdf) can be loaded into Auditor Mode.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_PdfNotFound_Title">PDF File Not Found</sys:String>
+    <sys:String x:Key="Notif_Aud_PdfNotFound_Msg1">The selected PDF document could not be found on disk.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_EmptyPdf_Title">Empty PDF File</sys:String>
+    <sys:String x:Key="Notif_Aud_EmptyPdf_Msg1">The selected PDF file is empty (0 bytes) and cannot be processed.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_DiscardSession_Title">Discard Unsaved Session</sys:String>
+    <sys:String x:Key="Notif_Aud_DiscardSession_Msg1">You have an active extracted or tagged norm session that has not been saved yet. Loading a new PDF will discard your current progress. Do you want to continue?</sys:String>
+
+    <sys:String x:Key="Notif_Aud_UnsupportedSigFormat_Title">Unsupported Signature Format</sys:String>
+    <sys:String x:Key="Notif_Aud_UnsupportedSigFormat_Msg1">Please select a valid image file (.png, .jpg, .jpeg, .bmp, .gif, .tif, .tiff, or .webp) for the signature.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_SigNotFound_Title">Signature File Not Found</sys:String>
+    <sys:String x:Key="Notif_Aud_SigNotFound_Msg1">The selected signature image file could not be found on disk.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_EmptySigFile_Title">Invalid Signature File</sys:String>
+    <sys:String x:Key="Notif_Aud_EmptySigFile_Msg1">The selected signature image file is empty.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_LoadPdfFirst_Msg1">Please load a valid PDF document first.</sys:String>
+    <sys:String x:Key="Notif_Aud_EnterIsoCode_Msg1">Please enter the ISO / Norm Code (e.g., ISO 9001 or IATF 16949).</sys:String>
+    <sys:String x:Key="Notif_Aud_EnterEditionYear_Msg1">Please enter a valid 4-digit Edition Year (e.g., 2015).</sys:String>
+
+    <sys:String x:Key="Notif_Aud_InvalidNormLang_Title">Invalid Norm Language</sys:String>
+    <sys:String x:Key="Notif_Aud_InvalidNormLang_Msg1">Please select a supported norm language ({0}).</sys:String>
+
+    <sys:String x:Key="Notif_Aud_QuotaExhausted_Title">Norm Quota Exhausted</sys:String>
+    <sys:String x:Key="Notif_Aud_QuotaExhausted_Msg1">You have no standard or courtesy norms remaining in your quota to extract a new document.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_CloudExtractError_Title">Cloud Extraction Error</sys:String>
+
+    <sys:String x:Key="Notif_Aud_ExtractWarning_Title">Extraction Warning</sys:String>
+    <sys:String x:Key="Notif_Aud_NoClausesReturned_Msg1">The server returned no structured clauses for this PDF.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_ExtractComplete_Title">Extraction Complete</sys:String>
+    <sys:String x:Key="Notif_Aud_ExtractComplete_Msg1">Extracted {0} ({1}) in {2:F0} ms.
+Generated {3} random inspection points — review all points to unlock 'Tag'.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_NoExtractedDoc_Msg1">No extracted document is loaded.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_InspectionIncomplete_Title">Inspection Incomplete</sys:String>
+    <sys:String x:Key="Notif_Aud_InspectionIncomplete_Msg1">Please review all 10 inspection points before embedding into .isovault.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_CloudEmbedError_Title">Cloud Embedder Error</sys:String>
+
+    <sys:String x:Key="Notif_Aud_VaultBuilt_Title">Vault Built Successfully</sys:String>
+    <sys:String x:Key="Notif_Aud_VaultBuilt_Msg1">Embedded {0} clauses ({1:F1} KB).
+SHA-256 verified: {2}...
+
+Enter Approver Name and attach Signature to Save.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_CompleteExtractionTagging_Msg1">Please complete Extraction and Tagging (.isovault embedding) before saving.</sys:String>
+    <sys:String x:Key="Notif_Aud_EnterApprover_Msg1">Please enter the Approver Name before saving.</sys:String>
+    <sys:String x:Key="Notif_Aud_UploadSignature_Msg1">Please upload a valid signature image before saving.</sys:String>
+
+    <sys:String x:Key="Notif_Aud_OverwriteVault_Title">Overwrite Existing Vault</sys:String>
+    <sys:String x:Key="Notif_Aud_OverwriteVault_Msg1">A saved vault named '{0}' already exists. Do you want to overwrite it?</sys:String>
+
+    <sys:String x:Key="Notif_Aud_SaveComplete_Title">Save Complete</sys:String>
+    <sys:String x:Key="Notif_Aud_SaveComplete_Msg1">Signed .isovault saved to:
+{0}
+SHA-256: {1}</sys:String>
+
+    <!-- Auditor Mode Exception Labels -->
+    <sys:String x:Key="Notif_Aud_Ex_LoadSavedPdfs_Title">Auditor Mode when load saved PDFs executed</sys:String>
+    <sys:String x:Key="Notif_Aud_Ex_DeleteSavedNorm_Title">Auditor Mode when delete saved norm executed</sys:String>
+    <sys:String x:Key="Notif_Aud_Ex_LoadPdf_Title">Auditor Mode when load PDF executed</sys:String>
+    <sys:String x:Key="Notif_Aud_Ex_SetSignature_Title">Auditor Mode when set signature file executed</sys:String>
+    <sys:String x:Key="Notif_Aud_Ex_CloudExtraction_Title">Auditor Mode when cloud extraction executed</sys:String>
+    <sys:String x:Key="Notif_Aud_Ex_CloudVaultBuild_Title">Auditor Mode when cloud vault build executed</sys:String>
+    <sys:String x:Key="Notif_Aud_Ex_Save_Title">Auditor Mode when save executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- EQUIPMENT & METHODS NOTIFICATIONS                                     -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Equip_MissingInfo_Title">Missing Information</sys:String>
+    <sys:String x:Key="Notif_Equip_InstMissingFields_Msg1">Equipment ID and Instrument Name are required.</sys:String>
+    <sys:String x:Key="Notif_Equip_InstMissingFields_Msg2">Please fill in all mandatory fields before saving.</sys:String>
+
+    <sys:String x:Key="Notif_Equip_DuplicateId_Title">Duplicate Equipment ID</sys:String>
+    <sys:String x:Key="Notif_Equip_DuplicateId_Msg1">An instrument with Equipment ID '{0}' already exists in the catalog.</sys:String>
+    <sys:String x:Key="Notif_Equip_DuplicateId_Msg2">Please enter a unique Equipment ID before saving.</sys:String>
+
+    <sys:String x:Key="Notif_Equip_ExpiredCal_Title">Expired Calibration Date</sys:String>
+    <sys:String x:Key="Notif_Equip_ExpiredCal_Msg1">The Next Calibration Date ({0:yyyy-MM-dd}) has already passed while the status is set to '{1}'.</sys:String>
+    <sys:String x:Key="Notif_Equip_ExpiredCal_Msg2">Do you want to save anyway?</sys:String>
+
+    <sys:String x:Key="Notif_Equip_CustomMethMissing_Msg1">Custom Root Cause Methodology is required when 'Other' is selected.</sys:String>
+    <sys:String x:Key="Notif_Equip_CustomMethMissing_Msg2">Please specify the root cause methodology before saving.</sys:String>
+
+    <sys:String x:Key="Notif_Equip_TriggerMissing_Msg1">Trigger Event description is required for new manual actions.</sys:String>
+    <sys:String x:Key="Notif_Equip_TriggerMissing_Msg2">Please describe the event or reason initiating this action.</sys:String>
+
+    <sys:String x:Key="Notif_Equip_ItemSaved_Title">Item Saved</sys:String>
+    <sys:String x:Key="Notif_Equip_InstSaved_Msg1">Instrument saved successfully.</sys:String>
+    <sys:String x:Key="Notif_Equip_CapaSaved_Msg1">Corrective Action saved successfully.</sys:String>
+
+    <sys:String x:Key="Notif_Equip_ConfirmDelete_Title">Confirm Deletion</sys:String>
+    <sys:String x:Key="Notif_Equip_ConfirmDelete_Msg1">Are you sure you want to delete '{0}'?</sys:String>
+    <sys:String x:Key="Notif_Equip_ConfirmDelete_Msg2">This operation cannot be undone.</sys:String>
+
+    <!-- Equipment & Methods Exception Labels -->
+    <sys:String x:Key="Notif_Equip_Ex_LoadCatalog_Title">
+        <![CDATA[Equipment & Methods when load catalog data executed]]>
+    </sys:String>
+    <sys:String x:Key="Notif_Equip_Ex_SaveItem_Title">
+        <![CDATA[Equipment & Methods when save item executed]]>
+    </sys:String>
+    <sys:String x:Key="Notif_Equip_Ex_DeleteItem_Title">
+        <![CDATA[Equipment & Methods when delete item executed]]>
+    </sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- CORRECTIVE ACTION SELECTION WINDOW NOTIFICATIONS                      -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_CapaSel_NoSelection_Title">No Selection</sys:String>
+    <sys:String x:Key="Notif_CapaSel_NoSelection_Msg1">Please select an action from the list.</sys:String>
+
+    <!-- Corrective Action Selection Exception Labels -->
+    <sys:String x:Key="Notif_CapaSel_Ex_LoadData_Title">Corrective Action Selection when load data executed</sys:String>
+    <sys:String x:Key="Notif_CapaSel_Ex_OpenCatalog_Title">Corrective Action Selection when open catalog management executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- DATA IMPORT WINDOW NOTIFICATIONS                                      -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_DataImp_EmptyDataset_Title">Empty Dataset</sys:String>
+    <sys:String x:Key="Notif_DataImp_EmptyDataset_Msg1">The selected file does not contain any data rows.</sys:String>
+    <sys:String x:Key="Notif_DataImp_EmptyDataset_Msg2">Please verify that the file is not blank or uncheck 'First row has headers' if the file only has one row.</sys:String>
+
+    <sys:String x:Key="Notif_DataImp_UnsupportedFormat_Title">Unsupported File Format</sys:String>
+    <sys:String x:Key="Notif_DataImp_UnsupportedFormat_Msg1">The file extension '{0}' is not supported.</sys:String>
+    <sys:String x:Key="Notif_DataImp_UnsupportedFormat_Msg2">Please upload a valid CSV (.csv) or Excel (.xlsx) file.</sys:String>
+
+    <sys:String x:Key="Notif_DataImp_NoData_Title">No Data</sys:String>
+    <sys:String x:Key="Notif_DataImp_NoData_Msg1">Please load a valid dataset with at least one data row before accepting.</sys:String>
+
+    <sys:String x:Key="Notif_DataImp_DuplicateMapping_Title">Duplicate Column Mapping</sys:String>
+    <sys:String x:Key="Notif_DataImp_DuplicateMapping_Msg1">The same source column ({0}) is assigned to multiple factor slots.</sys:String>
+    <sys:String x:Key="Notif_DataImp_DuplicateMapping_Msg2">Do you want to import with duplicate factor columns anyway?</sys:String>
+
+    <!-- Data Import Exception Labels -->
+    <sys:String x:Key="Notif_DataImp_Ex_ProcessData_Title">Data Import when process and display data executed</sys:String>
+    <sys:String x:Key="Notif_DataImp_Ex_AcceptData_Title">Data Import when accept data executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- INSTRUMENT SELECTION WINDOW NOTIFICATIONS                             -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_InstSel_NoSelection_Title">No Selection</sys:String>
+    <sys:String x:Key="Notif_InstSel_NoSelection_Msg1">Please select an instrument from the list.</sys:String>
+
+    <sys:String x:Key="Notif_InstSel_OutOfCal_Title">Out-of-Calibration Instrument</sys:String>
+    <sys:String x:Key="Notif_InstSel_OutOfCalStatusAndDate_Msg1">Instrument '{0}' may be out of calibration because its calibration status is '{1}' and its next calibration date ({2:yyyy-MM-dd}) has passed.</sys:String>
+    <sys:String x:Key="Notif_InstSel_OutOfCalDateOnly_Msg1">Instrument '{0}' may be out of calibration because its next calibration date ({1:yyyy-MM-dd}) has already passed.</sys:String>
+    <sys:String x:Key="Notif_InstSel_OutOfCalStatusOnly_Msg1">Instrument '{0}' may be out of calibration because its calibration status is '{1}'.</sys:String>
+    <sys:String x:Key="Notif_InstSel_OutOfCal_Msg2">Do you want to select this instrument anyway?</sys:String>
+
+    <!-- Instrument Selection Exception Labels -->
+    <sys:String x:Key="Notif_InstSel_Ex_LoadData_Title">Instrument Selection when load data executed</sys:String>
+    <sys:String x:Key="Notif_InstSel_Ex_OpenCatalog_Title">Instrument Selection when open catalog management executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- OPEN STUDY WINDOW NOTIFICATIONS                                       -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_OpenStudy_SelRequired_Title">Selection Required</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_SelectToDelete_Msg1">Please select a study from the list to delete.</sys:String>
+
+    <sys:String x:Key="Notif_OpenStudy_ConfirmDelete_Title">Confirm Permanent Deletion</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_ConfirmDelete_Msg1">Are you sure you want to permanently delete '{0}' (ID: {1})?</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_ConfirmDelete_Msg2">This action cannot be undone.</sys:String>
+
+    <sys:String x:Key="Notif_OpenStudy_Deleted_Title">Study Deleted</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_Deleted_Msg1">The selected study has been permanently deleted.</sys:String>
+
+    <sys:String x:Key="Notif_OpenStudy_NoSelection_Title">No Selection</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_SelectTemplate_Msg1">Please select a valid reference template from the list.</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_SelectStudy_Msg1">Please select a study from the list to open.</sys:String>
+
+    <sys:String x:Key="Notif_OpenStudy_DbReadError_Title">Database Read Error</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_TemplateNotFound_Msg1">Could not retrieve the selected reference template from the database.</sys:String>
+
+    <sys:String x:Key="Notif_OpenStudy_NotFound_Title">Study Not Found</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_NotFound_Msg1">The selected study could not be loaded from the database.</sys:String>
+
+    <!-- Open Study Exception Labels -->
+    <sys:String x:Key="Notif_OpenStudy_Ex_Refresh_Title">Open Study when refresh studies executed</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_Ex_Delete_Title">Open Study when delete study executed</sys:String>
+    <sys:String x:Key="Notif_OpenStudy_Ex_Open_Title">Open Study when open study executed</sys:String>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WINDOW NOTIFICATIONS                                             -->
+    <!-- ===================================================================== -->
+    <sys:String x:Key="Notif_Main_LicenseError_Title">License Error</sys:String>
+    <sys:String x:Key="Notif_Main_LicenseExpired_Msg1">License expired</sys:String>
+    <sys:String x:Key="Notif_Main_LicenseInvalidSig_Msg1">License tampered</sys:String>
+    <sys:String x:Key="Notif_Main_LicenseMissing_Msg1">License missing</sys:String>
+    <sys:String x:Key="Notif_Main_LicenseMissingSig_Msg1">Signature missing</sys:String>
+    <sys:String x:Key="Notif_Main_LicenseInvalidMachine_Msg1">License belongs to another machine</sys:String>
+    <sys:String x:Key="Notif_Main_LicenseInvalid_Msg1">License invalid</sys:String>
+
+    <sys:String x:Key="Notif_Main_UnsavedChanges_Title">Unsaved Changes</sys:String>
+    <sys:String x:Key="Notif_Main_OpenOverwrite_Msg1">The current study has unsaved changes. Erase changes and open another study?</sys:String>
+    <sys:String x:Key="Notif_Main_CloseTabDirty_Msg1">The study '{0}' has unsaved changes. Are you sure you want to close it and discard changes?</sys:String>
+
+    <sys:String x:Key="Notif_Main_Notice_Title">Notice</sys:String>
+    <sys:String x:Key="Notif_Main_NoActiveStudyCopy_Msg1">No active study to copy.</sys:String>
+    <sys:String x:Key="Notif_Main_SaveBeforeCopy_Msg1">Please save the study first before creating a copy.</sys:String>
+
+    <sys:String x:Key="Notif_Main_ConfirmCopy_Title">Confirm Copy</sys:String>
+    <sys:String x:Key="Notif_Main_ConfirmCopy_Msg1">Are you sure you want to create a copy of '{0}'?</sys:String>
+
+    <sys:String x:Key="Notif_Main_Success_Title">Success</sys:String>
+    <sys:String x:Key="Notif_Main_CopySuccess_Msg1">Study copied successfully as '{0}'.</sys:String>
+    <sys:String x:Key="Notif_Main_SaveSuccess_Msg1">Study changes updated successfully.</sys:String>
+
+    <sys:String x:Key="Notif_Main_Warning_Title">Warning</sys:String>
+    <sys:String x:Key="Notif_Main_NoActiveStudySave_Msg1">No active study to save.</sys:String>
+
+    <sys:String x:Key="Notif_Main_NavError_Title">Navigation Error</sys:String>
+    <sys:String x:Key="Notif_Main_NoViewRegistered_Msg1">No view registered for study type: {0}.</sys:String>
+
+    <!-- Main Window Exception Labels -->
+    <sys:String x:Key="Notif_Main_Ex_LoadDashboard_Title">Main Window when load initial dashboard executed</sys:String>
+    <sys:String x:Key="Notif_Main_Ex_CopyStudy_Title">Main Window when copy study executed</sys:String>
+    <sys:String x:Key="Notif_Main_Ex_SaveStudy_Title">Main Window when save study executed</sys:String>
+
+    <!-- Extraction window -->
+    <sys:String x:Key="Notif_DataImp_FileInUse_Title">File Currently in Use</sys:String>
+    <sys:String x:Key="Notif_DataImp_FileInUse_Msg1">The file '{0}' is currently open in another application (such as Excel).</sys:String>
+    <sys:String x:Key="Notif_DataImp_FileInUse_Msg2">Please close the file and click Accept to retry, or Cancel to abort.</sys:String>
+
+    <!-- Defense Mode Notifications -->
+    <sys:String x:Key="Notif_Def_ValidationWarning_Title">Validation Warning</sys:String>
+
+    <sys:String x:Key="Notif_Def_UnsupportedSigFormat_Title">Unsupported Signature Format</sys:String>
+    <sys:String x:Key="Notif_Def_UnsupportedSigFormat_Msg1">Please select a valid image file (.png, .jpg, .jpeg, .bmp, .gif, .tif, .tiff, or .webp) for the signature.</sys:String>
+
+    <sys:String x:Key="Notif_Def_SigNotFound_Title">Signature File Not Found</sys:String>
+    <sys:String x:Key="Notif_Def_SigNotFound_Msg1">The selected signature image file could not be found on disk.</sys:String>
+
+    <sys:String x:Key="Notif_Def_EmptySigFile_Title">Invalid Signature File</sys:String>
+    <sys:String x:Key="Notif_Def_EmptySigFile_Msg1">The selected signature image file is empty.</sys:String>
+
+    <sys:String x:Key="Notif_Def_UnreadableSigFile_Title">Unreadable Signature File</sys:String>
+    <sys:String x:Key="Notif_Def_UnreadableSigFile_Msg1">Unable to read the selected signature image file: {0}</sys:String>
+
+    <sys:String x:Key="Notif_Def_SelectNorm_Msg1">Please select at least one .isovault norm from the Norm Selection panel.</sys:String>
+
+    <sys:String x:Key="Notif_Def_MissingNormFile_Title">Missing Norm File</sys:String>
+    <sys:String x:Key="Notif_Def_MissingNormFile_Msg1">One or more selected .isovault files could not be found on disk: {0}</sys:String>
+
+    <sys:String x:Key="Notif_Def_InvalidSentences_Title">Invalid Relevant Sentences</sys:String>
+    <sys:String x:Key="Notif_Def_InvalidSentences_Msg1">Relevant sentences must be a whole number between 1 and 20.</sys:String>
+
+    <sys:String x:Key="Notif_Def_QuotaExhausted_Title">Sentence Quota Exhausted</sys:String>
+    <sys:String x:Key="Notif_Def_QuotaExhausted_Msg1">You have no standard or courtesy sentences remaining in your quota to generate a new draft.</sys:String>
+
+    <sys:String x:Key="Notif_Def_AuditFailed_Title">Audit Request Failed</sys:String>
+    <sys:String x:Key="Notif_Def_AuditFailed_Msg1">Failed to generate audit draft.</sys:String>
+
+    <sys:String x:Key="Notif_Def_Ex_GenerateDraft_Title">Audit Request Error</sys:String>
+    <sys:String x:Key="Notif_Def_Ex_GenerateDraft_Msg1">An unexpected error occurred while generating the audit draft: {0}</sys:String>
+
+    <sys:String x:Key="Notif_Def_SelectAnyNorm_Msg1">Please select at least one norm from the Norm Selection panel.</sys:String>
+    <sys:String x:Key="Notif_Def_NoDefenseContent_Msg1">There is no defense content to include. Generate or enter a defense first.</sys:String>
+    <sys:String x:Key="Notif_Def_MissingApproverOrSig_Msg1">Please enter an Approver Name or attach a Signature image.</sys:String>
+
+    <sys:String x:Key="Notif_Def_AttachedSigMissing_Title">Signature File Missing</sys:String>
+    <sys:String x:Key="Notif_Def_AttachedSigMissing_Msg1">The attached signature image file no longer exists on disk. Please re-attach a valid signature image.</sys:String>
+
+    <sys:String x:Key="Notif_Def_AttachedSigEmpty_Msg1">The attached signature image file is empty.</sys:String>
+    <sys:String x:Key="Notif_Def_AttachedSigUnreadable_Msg1">Unable to read the attached signature image file: {0}</sys:String>
+
+    <sys:String x:Key="Notif_Def_ReportSigMissing_Msg1">The attached signature image file could not be found and was omitted from the report block.</sys:String>
+    <sys:String x:Key="Notif_Def_ReportSigUnreadable_Msg1">Unable to read the signature image file for the report block: {0}</sys:String>
+
+    <sys:String x:Key="Notif_Def_DefenseIncluded_Title">Defense Included</sys:String>
+    <sys:String x:Key="Notif_Def_DefenseIncluded_Msg1">Defense included successfully with {0} norm(s) selected!</sys:String>
+
+    <sys:String x:Key="Notif_Def_DraftGenerated_Title">Draft Generated</sys:String>
+    <sys:String x:Key="Notif_Def_DraftGenerated_Msg1">The Auditor Defense draft was generated successfully.</sys:String>
+    <sys:String x:Key="Notif_Def_DraftGenerated_Msg2">Processing time: {0:F2} s ({1:F0} ms)</sys:String>
+
+    <sys:String x:Key="Notif_Def_PayloadPreview_Title">Audit Payload Verification</sys:String>
+
+    <sys:String x:Key="Notif_Def_RemoveNorm_Title">Remove Norm</sys:String>
+    <sys:String x:Key="Notif_Def_RemoveNorm_Msg1">Are you sure you want to remove '{0}'?</sys:String>
+
+
+    <!-- AuditorModeView.xaml.cs Card & Viewer Notifications -->
+    <sys:String x:Key="Notif_Aud_IsoVaultReady_Title">ISO Vault</sys:String>
+    <sys:String x:Key="Notif_Aud_IsoVaultReady_Msg1">Verified ISO Vault ready for Audit:&#x0a;{0}</sys:String>
+
+    <sys:String x:Key="Notif_Aud_SavedJson_Title">Saved Norm JSON</sys:String>
+    <sys:String x:Key="Notif_Aud_SavedJson_Msg1">Opening saved JSON document:&#x0a;{0}</sys:String>
+
+    <sys:String x:Key="Notif_Aud_RemoveNorm_Title">Remove Norm</sys:String>
+    <sys:String x:Key="Notif_Aud_RemoveNorm_Msg1">Are you sure you want to remove '{0}' from the saved list?</sys:String>
+
+    <sys:String x:Key="Notif_Aud_LoadPdfWebView_Msg1">Failed to load PDF: {0}</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,417 @@
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!--=========================================-->
+    <!-- Process Capability Recommendations      -->
+    <!--=========================================-->
+
+    <!-- 1. Normality & Method Calculation -->
+    <sys:String x:Key="Rec_Cap_AutoNormDisabled_Main">Automatic normality check was disabled.</sys:String>
+    <sys:String x:Key="Rec_Cap_AutoNormDisabled_Supp1">Capability indices (Cpk, Ppk) were calculated assuming normal distribution.</sys:String>
+    <sys:String x:Key="Rec_Cap_AutoNormDisabled_Supp2">Manual verification of the distribution shape is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_NormConfirmed_Main">Normality test ({0}, α = {1}) confirmed a normal distribution.</sys:String>
+    <sys:String x:Key="Rec_Cap_NormConfirmed_Supp1">Overall data: p = {0} | Within-subgroup residuals: p = {1}.</sys:String>
+    <sys:String x:Key="Rec_Cap_NormConfirmed_Supp2">Standard 6σ parametric formulas were applied.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_Scope_Both">in both overall data and within-subgroup residuals</sys:String>
+    <sys:String x:Key="Rec_Cap_Scope_Overall">in overall data</sys:String>
+    <sys:String x:Key="Rec_Cap_Scope_Within">in within-subgroup residuals</sys:String>
+
+    <sys:String x:Key="Rec_Cap_NonParametric_Main">Normality test ({0}, α = {1}) detected significant non-normality.</sys:String>
+    <sys:String x:Key="Rec_Cap_NonParametric_Supp1">Non-normality detected {0} (Overall p = {1}, Within p = {2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_NonParametric_Supp2">Non-parametric percentiles (P0.00135, P0.99865) were used to avoid index bias.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_SubgroupAutoMR_Main">Within-subgroup calculation automatically adjusted to Moving Range (d2).</sys:String>
+    <sys:String x:Key="Rec_Cap_SubgroupAutoMR_Supp1">Dataset contains individual measurements or a single subgroup.</sys:String>
+    <sys:String x:Key="Rec_Cap_SubgroupAutoMR_Supp2">The requested method ({0}) requires multiple subgroups.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_SubgroupAutoPooled_Main">Within-subgroup calculation automatically changed to Pooled method.</sys:String>
+    <sys:String x:Key="Rec_Cap_SubgroupAutoPooled_Supp1">Method {0} was initially requested.</sys:String>
+    <sys:String x:Key="Rec_Cap_SubgroupAutoPooled_Supp2">Adjustment responds to unbalanced subgroup sizes or size constraints.</sys:String>
+
+    <!-- 2. Data Integrity & Sample Size -->
+    <sys:String x:Key="Rec_Cap_ZeroVar_Main">Zero process variation detected in measurements.</sys:String>
+    <sys:String x:Key="Rec_Cap_ZeroVar_Supp1">Verify measurement system resolution (possible lack of discrimination).</sys:String>
+    <sys:String x:Key="Rec_Cap_ZeroVar_Supp2">Check data input integrity before proceeding.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_SampleInsufficient_Main">
+        <![CDATA[Insufficient sample size for a reliable evaluation (N = {0} < 20).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Cap_SampleInsufficient_Supp1">Small sample sizes carry high sampling uncertainty.</sys:String>
+    <sys:String x:Key="Rec_Cap_SampleInsufficient_Supp2">Collecting additional subgroup data is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_SampleSmall_Main">Relatively small total sample size (N = {0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_SampleSmall_Supp1">Consider collecting additional data to improve index precision.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_NonParametricSmallN_Main">High sampling variance in non-parametric percentile estimation (N = {0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_NonParametricSmallN_Supp1">Extreme tail estimation (P0.00135, P0.99865) requires higher data volume.</sys:String>
+    <sys:String x:Key="Rec_Cap_NonParametricSmallN_Supp2">A sample size N >= 100 is recommended to improve percentile precision.</sys:String>
+
+    <!-- 3. Capability Level & Defect Rates -->
+    <sys:String x:Key="Rec_Cap_CpkInsufficient_Main">
+        <![CDATA[Insufficient process capability (Cpk = {0:F2} < {1:F2}).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Cap_CpkInsufficient_Supp1">Estimated yield: ~{0:N0} defective PPM.</sys:String>
+    <sys:String x:Key="Rec_Cap_CpkInsufficient_Supp2">Priority process intervention is required.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_CpkMarginal_Main">Marginal process capability (Cpk = {0:F2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_CpkMarginal_Supp1">Meets minimum ({0:F2}), but is below target ({1:F2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_CpkMarginal_Supp2">Estimated yield: ~{0:N0} defective PPM.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_PpmLessThanOne">
+        <![CDATA[< 1]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Cap_HighPpm_Main">High expected defect rate ({0} PPM >= threshold of {1:N0} PPM).</sys:String>
+    <sys:String x:Key="Rec_Cap_HighPpm_Supp1">Calculated defect level exceeds configured quality tolerance.</sys:String>
+    <sys:String x:Key="Rec_Cap_HighPpm_Supp2">Reviewing process centering or specification limits is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_ObservedDefects_Main">{0} non-conforming sample(s) detected in measurements.</sys:String>
+    <sys:String x:Key="Rec_Cap_ObservedDefects_Supp1">Physical measured values exist outside specification limits.</sys:String>
+    <sys:String x:Key="Rec_Cap_ObservedDefects_Supp2">Verification of affected lot containment is recommended.</sys:String>
+
+    <!-- 4. Centering & Process Stability -->
+    <sys:String x:Key="Rec_Cap_CenteringCpk_Main">Off-centering drift reduces Cpk to {0:F2}.</sys:String>
+    <sys:String x:Key="Rec_Cap_CenteringCpk_Supp1">Potential spread capability is sufficient (Cp = {0:F2} >= {1:F2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_CenteringCpk_Supp2">Re-centering the mean toward target will restore required capability.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_CenteringGap_Main">Significant shift in process centering (Cp = {0:F2} vs Cpk = {1:F2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_CenteringGap_Supp1">A notable gap exists between potential and actual capability.</sys:String>
+    <sys:String x:Key="Rec_Cap_CenteringGap_Supp2">Re-centering process mean toward target will improve Cpk.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_Asymmetric_Main">Asymmetric capability relative to specifications (Cpu = {0:F2} vs Cpl = {1:F2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_Asymmetric_Supp1">Process mean is located closer to one of the specification limits.</sys:String>
+    <sys:String x:Key="Rec_Cap_Asymmetric_Supp2">Reviewing mean alignment relative to the midpoint is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_InstabilityGap_Main">Difference between short-term potential (Cpk = {0:F2}) and overall performance (Ppk = {1:F2}).</sys:String>
+    <sys:String x:Key="Rec_Cap_InstabilityGap_Supp1">A gap over 15% exists between potential and overall performance.</sys:String>
+    <sys:String x:Key="Rec_Cap_InstabilityGap_Supp2">Indicates between-subgroup variation or process shifts over time.</sys:String>
+
+    <!-- 5. Default State -->
+    <sys:String x:Key="Rec_Cap_Default_Main">No process capability issues were detected.</sys:String>
+    <sys:String x:Key="Rec_Cap_Default_Supp1">Process operates within configured criteria and limits.</sys:String>
+
+    <!--=========================================-->
+    <!-- RQS Recommendations                     -->
+    <!--=========================================-->
+
+    <sys:String x:Key="Rec_Rqs_CompSampleInsufficient_Main">Comparison sample size ({0}) is insufficient for a reliable capability evaluation.</sys:String>
+    <sys:String x:Key="Rec_Rqs_CompSampleInsufficient_Supp1">Fewer than 20 observations significantly reduces statistical confidence.</sys:String>
+    <sys:String x:Key="Rec_Rqs_CompSampleInsufficient_Supp2">Consider collecting additional comparison data before drawing conclusions.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_CompSampleSmall_Main">Comparison sample size ({0}) is relatively small.</sys:String>
+    <sys:String x:Key="Rec_Rqs_CompSampleSmall_Supp1">A larger dataset will improve the statistical reliability of the evaluation.</sys:String>
+    <sys:String x:Key="Rec_Rqs_CompSampleSmall_Supp2">Consider expanding the comparison sample set.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_RefSampleInsufficient_Main">Reference sample size ({0}) is insufficient for a reliable baseline evaluation.</sys:String>
+    <sys:String x:Key="Rec_Rqs_RefSampleInsufficient_Supp1">Fewer than 30 reference points limits the precision of the baseline distribution.</sys:String>
+    <sys:String x:Key="Rec_Rqs_RefSampleInsufficient_Supp2">Consider collecting additional reference data to establish a solid baseline.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_RefSampleSmall_Main">Reference sample size ({0}) is relatively small.</sys:String>
+    <sys:String x:Key="Rec_Rqs_RefSampleSmall_Supp1">A solid reference baseline typically benefits from 50 or more observations.</sys:String>
+    <sys:String x:Key="Rec_Rqs_RefSampleSmall_Supp2">Consider expanding the reference dataset for future evaluations.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_ValueSubstantial_Main">The comparison dataset differs substantially from the reference distribution (RQS = {0}).</sys:String>
+    <sys:String x:Key="Rec_Rqs_ValueSubstantial_Supp1">A significant shift in the overall distribution has occurred relative to the baseline.</sys:String>
+    <sys:String x:Key="Rec_Rqs_ValueSubstantial_Supp2">A detailed investigation of recent process changes is strongly recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_ValueModerate_Main">Moderate differences were detected relative to the reference distribution (RQS = {0}).</sys:String>
+    <sys:String x:Key="Rec_Rqs_ValueModerate_Supp1">The process shows early signs of a slight shift or distributional changes.</sys:String>
+    <sys:String x:Key="Rec_Rqs_ValueModerate_Supp2">Review recent changes in process parameters, materials, equipment, or measurement.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_AsymmetryHigh_Main">Distribution changes are heavily concentrated on one side of the process.</sys:String>
+    <sys:String x:Key="Rec_Rqs_AsymmetryHigh_Supp1">A high asymmetry ratio indicates non-uniform process variation.</sys:String>
+    <sys:String x:Key="Rec_Rqs_AsymmetryHigh_Supp2">Investigate asymmetric process behavior or localized directional shifts.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_AsymmetryModerate_Main">Differences are moderately concentrated on one side of the distribution.</sys:String>
+    <sys:String x:Key="Rec_Rqs_AsymmetryModerate_Supp1">Variation is not evenly balanced across both sides of the process.</sys:String>
+    <sys:String x:Key="Rec_Rqs_AsymmetryModerate_Supp2">Monitor for early signs of a unilateral process shift.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_DominanceHigh_Main">A specific percentile zone accounts for the majority of the observed process variation.</sys:String>
+    <sys:String x:Key="Rec_Rqs_DominanceHigh_Supp1">The dominant discrepancy is localized around P{0}.</sys:String>
+    <sys:String x:Key="Rec_Rqs_DominanceHigh_Supp2">Investigate specific process conditions affecting this localized percentile range.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_DominanceModerate_Main">Differences are concentrated around P{0}.</sys:String>
+    <sys:String x:Key="Rec_Rqs_DominanceModerate_Supp1">Discrepancies are distributed non-uniformly across the entire process range.</sys:String>
+    <sys:String x:Key="Rec_Rqs_DominanceModerate_Supp2">Focus root cause analysis primarily on this specific percentile range.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_MaxErrorSevere_Main">Severe local deviation detected around P{0}.</sys:String>
+    <sys:String x:Key="Rec_Rqs_MaxErrorSevere_Supp1">The maximum local deviation exceeds twice the scale reference threshold.</sys:String>
+    <sys:String x:Key="Rec_Rqs_MaxErrorSevere_Supp2">This specific region differs substantially from baseline conditions.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_MaxErrorNoticeable_Main">Noticeable local deviation detected around P{0}.</sys:String>
+    <sys:String x:Key="Rec_Rqs_MaxErrorNoticeable_Supp1">The local deviation exceeds the baseline scale reference.</sys:String>
+    <sys:String x:Key="Rec_Rqs_MaxErrorNoticeable_Supp2">Monitor this region to prevent further deviation.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_UpperTail_Main">Most of the distribution discrepancy originates in the upper tail.</sys:String>
+    <sys:String x:Key="Rec_Rqs_UpperTail_Supp1">Investigate unusually high values or shifts at the upper end of the process.</sys:String>
+    <sys:String x:Key="Rec_Rqs_UpperTail_Supp2">Check for missing extreme observations in the reference baseline data.</sys:String>
+    <sys:String x:Key="Rec_Rqs_UpperTail_Supp3">Verify measurement issues or sensor calibration at upper operating values.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_LowerTail_Main">Most of the distribution discrepancy originates in the lower tail.</sys:String>
+    <sys:String x:Key="Rec_Rqs_LowerTail_Supp1">Investigate unusually low values or degradation at the lower end of the process.</sys:String>
+    <sys:String x:Key="Rec_Rqs_LowerTail_Supp2">Check for missing lower-end observations in the reference baseline data.</sys:String>
+    <sys:String x:Key="Rec_Rqs_LowerTail_Supp3">Verify sensor accuracy and measurement stability near lower operating limits.</sys:String>
+
+    <sys:String x:Key="Rec_Rqs_UniformDegradation_Main">Differences are evenly distributed across the entire process range.</sys:String>
+    <sys:String x:Key="Rec_Rqs_UniformDegradation_Supp1">Discrepancies span the full range of the distribution rather than concentrating in a single region.</sys:String>
+    <sys:String x:Key="Rec_Rqs_UniformDegradation_Supp2">This indicates a general process change affecting overall system behavior.</sys:String>
+    <sys:String x:Key="Rec_Rqs_UniformDegradation_Supp3">Investigate global process parameters rather than localized anomalies.</sys:String>
+
+    <!--=========================================-->
+    <!-- Trend Analysis Recommendations          -->
+    <!--=========================================-->
+
+    <!--======= RQS Trend =======-->
+    <sys:String x:Key="Rec_RqsTrend_LimitedData_Main">
+        <![CDATA[RQS forecast is based on limited recent data (Neff = {0} < {1}).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_RqsTrend_LimitedData_Supp1">The available effective sample size reduces the statistical precision of the model.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_LimitedData_Supp2">Consider collecting additional subgroup sample data or increasing the half-life parameter.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_HorizonExceeded_Main">RQS prediction horizon ({0} days) exceeds data half-life ({1} days).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_HorizonExceeded_Supp1">Extrapolating beyond twice the half-life increases prediction uncertainty.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_HorizonExceeded_Supp2">Shortening the forecast horizon will provide higher statistical confidence.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_HighResidualVar_Main">High residual scatter detected around the RQS trendline.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_HighResidualVar_Supp1">Residual variation exceeds the configured variance threshold.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_HighResidualVar_Supp2">Review process stability and check for shifts in subgroup distributions.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_HighResidualVar_Supp3">Avoid relying on linear forecasts without first addressing this process instability.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_LowR2ActiveSlope_Main">Low linear correlation (R² = {0}) despite a calculated downward slope.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_LowR2ActiveSlope_Supp1">Short-term process noise dominates the RQS conformity trend.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_LowR2ActiveSlope_Supp2">Long-term linear extrapolation is unreliable under these conditions.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_NoLinearTrend_Main">No clear linear trend detected in RQS conformity (R² = {0}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_NoLinearTrend_Supp1">Conformity index values fluctuate randomly around the historical mean.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_LowLinearity_Main">Low linearity in RQS trend (R² = {0}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_LowLinearity_Supp1">Short-term distribution noise accounts for most of the observed variance.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_LowLinearity_Supp2">Treat long-term forecast target dates with caution.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_ModLinearity_Main">Moderate trend linearity in RQS (R² = {0}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_ModLinearity_Supp1">The linear model captures the overall directional trend of the process.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_ModLinearity_Supp2">Appreciable short-term scatter remains present across sub-groups.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_Degrading_Main">RQS indicates steady process degradation over time (Slope = {0}/day).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_Degrading_Supp1">The observed process distribution is drifting away from the reference baseline profile.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_Degrading_Supp2">Investigate progressive process drift or measurement tool wear/calibration.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_Improving_Main">RQS indicates steady process improvement over time (Slope = +{0}/day).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_Improving_Supp1">The observed process distribution is converging toward the baseline profile.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_CurrentDeficit_Main">Current RQS ({0}) is below the minimum threshold ({1}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_CurrentDeficit_Supp1">Process distribution is operating outside minimum quality conformity limits.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_CurrentDeficit_Supp2">Review process parameter alignment against baseline reference limits.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_PredBreachMin_Main">Projected RQS ({0}) is expected to breach the minimum threshold ({1}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_PredBreachMin_Supp1">Estimated out-of-spec date: {0}.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_PredBreachMin_Supp2">Preventive action is required before reaching the projected threshold limit.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_PredBelowTarget_Main">Projected RQS ({0}) falls below target quality level ({1}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_PredBelowTarget_Supp1">Projected value remains above the minimum threshold ({0}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_PredBelowTarget_Supp2">Process optimization is recommended to maintain desired quality standards.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_ConfidenceBandRisk_Main">Risk of RQS dropping below the minimum threshold ({0}).</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_ConfidenceBandRisk_Supp1">Lower Confidence Limit (LCL): {0}.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_ConfidenceBandRisk_Supp2">Prediction uncertainty indicates potential process drift or high variance.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_ConfidenceBandRisk_Supp3">Increasing subgroup sampling frequency is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_RqsTrend_Stable_Main">Relative Quality Score (RQS) trend remains stable.</sys:String>
+    <sys:String x:Key="Rec_RqsTrend_Stable_Supp1">The process is operating predictably within configured conformity limits.</sys:String>
+
+    <!--======= Capability Trend =======-->
+    <sys:String x:Key="Rec_Cap_LimitedData_Main">
+        <![CDATA[Model based on limited recent data (Neff = {0} < {1}).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Cap_LimitedData_Supp1">The available effective sample reduces the statistical precision of the forecast.</sys:String>
+    <sys:String x:Key="Rec_Cap_LimitedData_Supp2">Collecting more subgroups or increasing the half-life parameter is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_HorizonExceeded_Main">Prediction horizon ({0} days) exceeds configured half-life ({1} days).</sys:String>
+    <sys:String x:Key="Rec_Cap_HorizonExceeded_Supp1">Long-term projection increases forecast uncertainty.</sys:String>
+    <sys:String x:Key="Rec_Cap_HorizonExceeded_Supp2">Shortening the prediction horizon will provide more reliable estimates.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_HighResidualVar_Main">High residual scatter detected around the regression model.</sys:String>
+    <sys:String x:Key="Rec_Cap_HighResidualVar_Supp1">Unexplained variability exists outside the current trend model.</sys:String>
+    <sys:String x:Key="Rec_Cap_HighResidualVar_Supp2">Review SPC charts for special causes or step changes.</sys:String>
+    <sys:String x:Key="Rec_Cap_HighResidualVar_Supp3">Avoid extrapolating linear estimates without first resolving the instability.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_LowR2ActiveSlope_Main">Low linear correlation (R² = {0}) despite an active slope.</sys:String>
+    <sys:String x:Key="Rec_Cap_LowR2ActiveSlope_Supp1">Short-term scatter dominates the time trend.</sys:String>
+    <sys:String x:Key="Rec_Cap_LowR2ActiveSlope_Supp2">Long-term linear extrapolation is unreliable under these conditions.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_NoLinearTrend_Main">No linear trend detected in the process mean (R² = {0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_NoLinearTrend_Supp1">Data fluctuates randomly around the process average.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_LowLinearity_Main">Low trend linearity (R² = {0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_LowLinearity_Supp1">Short-term process noise accounts for most of the variation.</sys:String>
+    <sys:String x:Key="Rec_Cap_LowLinearity_Supp2">Forecast confidence degrades rapidly at extended dates.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_ModLinearity_Main">Moderate trend linearity (R² = {0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_ModLinearity_Supp1">The linear model captures the overall direction of the process.</sys:String>
+    <sys:String x:Key="Rec_Cap_ModLinearity_Supp2">Appreciable short-term scatter remains present.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_MeanDrifting_Main">Process mean shows steady drift toward {0}.</sys:String>
+    <sys:String x:Key="Rec_Cap_MeanDrifting_Supp1">Overall process variability remains stable.</sys:String>
+    <sys:String x:Key="Rec_Cap_MeanDrifting_Supp2">Monitoring and readjusting process centering is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_VarianceExpanding_Main">Process variability is expanding over time.</sys:String>
+    <sys:String x:Key="Rec_Cap_VarianceExpanding_Supp1">Process mean remains centered.</sys:String>
+    <sys:String x:Key="Rec_Cap_VarianceExpanding_Supp2">Investigate sources of variation; mean adjustments will not restore capability.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_CompoundDrift_Main">Compound drift detected in the process.</sys:String>
+    <sys:String x:Key="Rec_Cap_CompoundDrift_Supp1">Process mean is drifting toward {0}.</sys:String>
+    <sys:String x:Key="Rec_Cap_CompoundDrift_Supp2">Overall process variability is expanding simultaneously.</sys:String>
+    <sys:String x:Key="Rec_Cap_CompoundDrift_Supp3">Comprehensive corrective action is required (centering + variability reduction).</sys:String>
+
+    <sys:String x:Key="Rec_Cap_CurrentPpkBelowMin_Main">
+        <![CDATA[Current capability is below threshold (Ppk = {0} < {1}).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Cap_CurrentPpkBelowMin_Supp1">The process does not meet the configured minimum capability level.</sys:String>
+    <sys:String x:Key="Rec_Cap_CurrentPpkBelowMin_Supp2">Immediate process review and intervention is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_PredPpkBreachMin_Main">Projected capability (Ppk = {0}) is estimated to fall below threshold ({1}).</sys:String>
+    <sys:String x:Key="Rec_Cap_PredPpkBreachMin_Supp1">Estimated breach date: {0}.</sys:String>
+    <sys:String x:Key="Rec_Cap_PredPpkBreachMin_Supp2">Preventive action is recommended before the deadline expires.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_PredPpkBelowTarget_Main">Projected capability (Ppk = {0}) falls below target ({1}).</sys:String>
+    <sys:String x:Key="Rec_Cap_PredPpkBelowTarget_Supp1">Capability remains above the minimum threshold ({0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_PredPpkBelowTarget_Supp2">Optimizing the process is suggested to restore the target level.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_ConfidenceBandRisk_Main">Risk of projected Ppk falling below {0}.</sys:String>
+    <sys:String x:Key="Rec_Cap_ConfidenceBandRisk_Supp1">Lower confidence limit: {0}.</sys:String>
+    <sys:String x:Key="Rec_Cap_ConfidenceBandRisk_Supp2">Model uncertainty indicates potential risk of non-compliance.</sys:String>
+    <sys:String x:Key="Rec_Cap_ConfidenceBandRisk_Supp3">Increasing subgroup sampling frequency is recommended.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_CenteringDeficit_Main">Centering offset reduces projected Ppk to {0}.</sys:String>
+    <sys:String x:Key="Rec_Cap_CenteringDeficit_Supp1">Potential spread capability is sufficient (Pp = {0}).</sys:String>
+    <sys:String x:Key="Rec_Cap_CenteringDeficit_Supp2">Re-centering adjustment will correct the deficit without structural changes.</sys:String>
+
+    <sys:String x:Key="Rec_Cap_TrendStable_Main">Process capability trend appears stable.</sys:String>
+    <sys:String x:Key="Rec_Cap_TrendStable_Supp1">The process operates within configured limits.</sys:String>
+
+    <!--=========================================-->
+    <!-- RR Analysis Recommendations             -->
+    <!--=========================================-->
+
+    <sys:String x:Key="Rec_Gage_Acceptable_Main">Acceptable measurement system (%GRR = {0}% ≤ {1}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_Acceptable_Supp1">The variation introduced by the gage is within the ideal range of the study.</sys:String>
+    <sys:String x:Key="Rec_Gage_Acceptable_Supp2">The measurement system is reliable for statistical process control and product release.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_Marginal_Main">Marginal measurement system (%GRR = {0}%, between {1}% and {2}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_Marginal_Supp1">Gage variation consumes {0}% of total study variation.</sys:String>
+    <sys:String x:Key="Rec_Gage_Marginal_Supp2">Evaluating variation reductions is recommended before using the system in critical or high-precision applications.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_Unacceptable_Main">Unacceptable measurement system (%GRR = {0}% > {1}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_Unacceptable_Supp1">The gage introduces excessive variability ({0}% of study variation).</sys:String>
+    <sys:String x:Key="Rec_Gage_Unacceptable_Supp2">Corrective actions on the equipment or measurement technique are required prior to approval.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_DualityStudyBadSpecGood_Main">Duality detected: Inadequate for study (%GRR Var = {0}%), but acceptable for specification (%GRR Tol = {1}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_DualityStudyBadSpecGood_Supp1">The high study %GRR is due to a homogeneous part sample rather than an instrument failure.</sys:String>
+    <sys:String x:Key="Rec_Gage_DualityStudyBadSpecGood_Supp2">Replacing the equipment is not recommended; it is fully capable of classifying compliant vs. non-compliant parts.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_DualityStudyGoodSpecBad_Main">Elevated risk at specification limits (%GRR Tolerance = {0}% > {1}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_DualityStudyGoodSpecBad_Supp1">The system appears adequate for current process variation, but consumes {0}% of allowed tolerance.</sys:String>
+    <sys:String x:Key="Rec_Gage_DualityStudyGoodSpecBad_Supp2">High risk of false rejections or improper acceptances near USL/LSL limits.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_NoSpecLimits_Main">Specification limits (USL/LSL) not defined in the study.</sys:String>
+    <sys:String x:Key="Rec_Gage_NoSpecLimits_Supp1">The measurement system was evaluated solely against current process variation.</sys:String>
+    <sys:String x:Key="Rec_Gage_NoSpecLimits_Supp2">Define USL and LSL to verify whether the gage is suitable for customer tolerance release.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_EvDominated_Main">Variability dominated by equipment / repeatability (EV represents {0}% of error).</sys:String>
+    <sys:String x:Key="Rec_Gage_EvDominated_Supp1">Operator technique is uniform, but hardware or fixtures present mechanical instability.</sys:String>
+    <sys:String x:Key="Rec_Gage_EvDominated_Supp2">Recommended action: Inspect fixture wear, clamping force, probe cleanliness, or resolution.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_AvDominated_Main">Variability dominated by operators / reproducibility (AV represents {0}% of error).</sys:String>
+    <sys:String x:Key="Rec_Gage_AvDominated_Supp1">The measurement instrument is precise, but technical execution varies significantly among personnel.</sys:String>
+    <sys:String x:Key="Rec_Gage_AvDominated_Supp2">Recommended action: Standardize standard operating procedure (SOP), align reference points, and train personnel.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_CoDominant_Main">Co-dominant variability between equipment (EV) and operators (AV).</sys:String>
+    <sys:String x:Key="Rec_Gage_CoDominant_Supp1">Both repeatability ({0}%) and reproducibility ({1}%) contribute in similar proportion to error.</sys:String>
+    <sys:String x:Key="Rec_Gage_CoDominant_Supp2">A combined action plan is recommended: mechanical maintenance of fixtures and standardization of procedures.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_Interaction_Main">Significant interaction between operators and parts (represents {0}% of reproducibility).</sys:String>
+    <sys:String x:Key="Rec_Gage_Interaction_Supp1">Certain operators obtain erratic measurements only on specific part geometries or characteristics.</sys:String>
+    <sys:String x:Key="Rec_Gage_Interaction_Supp2">Recommended action: Evaluate clamping ergonomics and maneuverability during measurement of complex parts.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_OpBias_Main">Systematic shift (bias) detected in operator '{0}'.</sys:String>
+    <sys:String x:Key="Rec_Gage_OpBias_Supp1">The operator measures on average {0} units {1} the overall study mean.</sys:String>
+    <sys:String x:Key="Rec_Gage_OpBias_Supp2">Shows internal consistency but a shifted zero point or visual reference compared to peers.</sys:String>
+    <sys:String x:Key="Rec_Gage_OpBias_Supp3">Recommended action: Adjust zero calibration technique or visual indicator alignment position.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_OpInconsistency_Main">Trial inconsistency detected in operator '{0}'.</sys:String>
+    <sys:String x:Key="Rec_Gage_OpInconsistency_Supp1">The operator exhibits trial-to-trial variance {0} times higher than the group average.</sys:String>
+    <sys:String x:Key="Rec_Gage_OpInconsistency_Supp2">This operator accounts for a disproportionate portion of the repeatability error recorded in the study.</sys:String>
+    <sys:String x:Key="Rec_Gage_OpInconsistency_Supp3">Recommended action: Prioritize practical, individualized training on clamping and reading technique.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_TrialDrift_Main">Systematic {0} drift detected across measurement trials.</sys:String>
+    <sys:String x:Key="Rec_Gage_TrialDrift_Supp1">Measurement average shifted {0} units from Trial {1} to Trial {2}.</sys:String>
+    <sys:String x:Key="Rec_Gage_TrialDrift_Supp2">Suggests thermal expansion of part/equipment, lack of sensor warm-up time, or progressive wear.</sys:String>
+    <sys:String x:Key="Rec_Gage_TrialDrift_Supp3">Recommended action: Verify thermal stabilization requirements prior to taking readings.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_TrialVarInflation_Main">Variance expansion across consecutive trials ({0}x higher in last trial).</sys:String>
+    <sys:String x:Key="Rec_Gage_TrialVarInflation_Supp1">Data dispersion increased significantly in Trial {0} compared to Trial {1}.</sys:String>
+    <sys:String x:Key="Rec_Gage_TrialVarInflation_Supp2">Indicates degradation in measurement stability as continuous repetitions are performed.</sys:String>
+    <sys:String x:Key="Rec_Gage_TrialVarInflation_Supp3">Recommended action: Check for loosening of mechanical fixtures or operator fatigue during long sessions.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_PoorProcessNdc_Main">
+        <![CDATA[Poor process number of distinct categories (ndc = {0} < 5).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Gage_PoorProcessNdc_Supp1">The gage cannot divide process variation due to an excessively homogeneous part sample.</sys:String>
+    <sys:String x:Key="Rec_Gage_PoorProcessNdc_Supp2">The parts selected for the study did not cover the actual range of process variation.</sys:String>
+    <sys:String x:Key="Rec_Gage_PoorProcessNdc_Supp3">Recommended action: Repeat the study selecting 10 parts that span the full process distribution (±3σ).</sys:String>
+
+    <sys:String x:Key="Rec_Gage_SevereResolutionDeficit_Main">Severe physical resolution deficit in instrument (ndc = {0}, Tolerance ndc = {1}).</sys:String>
+    <sys:String x:Key="Rec_Gage_SevereResolutionDeficit_Supp1">Indicator resolution is insufficient for both process control and tolerance release.</sys:String>
+    <sys:String x:Key="Rec_Gage_SevereResolutionDeficit_Supp2">Digital rounding of data is masking actual part variation.</sys:String>
+    <sys:String x:Key="Rec_Gage_SevereResolutionDeficit_Supp3">Recommended action: Increase decimal places on digital display or replace with higher resolution gage.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_LowXBarSensitivity_Main">Low sensitivity on X-Bar chart ({0}% out of control, target: ≥ 50%).</sys:String>
+    <sys:String x:Key="Rec_Gage_LowXBarSensitivity_Supp1">Less than 50% of subgroup averages exceed control limits.</sys:String>
+    <sys:String x:Key="Rec_Gage_LowXBarSensitivity_Supp2">Measurement noise conceals actual part-to-part variation on the shop floor.</sys:String>
+    <sys:String x:Key="Rec_Gage_LowXBarSensitivity_Supp3">Recommended action: Do not use this system for Statistical Process Control (SPC) until repeatability is reduced.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_ROutOfControl_Main">Out of control points detected on R Range chart ({0} subgroup(s)).</sys:String>
+    <sys:String x:Key="Rec_Gage_ROutOfControl_Supp1">Unusually high trial-to-trial differences were recorded for specific Operator/Part combinations.</sys:String>
+    <sys:String x:Key="Rec_Gage_ROutOfControl_Supp2">Recommended action: Inspect whether affected parts have burrs, dirt, or surface damage.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_LowDegreesOfFreedom_Main">
+        <![CDATA[Low statistical power warning (degrees of freedom df = {0} < 15).]]>
+    </sys:String>
+    <sys:String x:Key="Rec_Gage_LowDegreesOfFreedom_Supp1">Study sample size generates relatively wide confidence intervals around %GRR.</sys:String>
+    <sys:String x:Key="Rec_Gage_LowDegreesOfFreedom_Supp2">Recommended action: Increase the number of trials or parts in future studies to reduce uncertainty.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_InteractionPooled_Main">Operator * Part interaction not significant (p ≥ α = {0}) and was pooled.</sys:String>
+    <sys:String x:Key="Rec_Gage_InteractionPooled_Supp1">The interaction was automatically combined with the repeatability term (random error).</sys:String>
+    <sys:String x:Key="Rec_Gage_InteractionPooled_Supp2">The resulting model provides a more statistically precise estimate of equipment variance.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_FalseApprovalRisk_Main">False approval risk: The actual %GRR could exceed the {0}% limit (95% CI: {1}% to {2}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_FalseApprovalRisk_Supp1">Although the point estimate ({0}%) appears acceptable/marginal, uncertainty exists due to sampling variability.</sys:String>
+    <sys:String x:Key="Rec_Gage_FalseApprovalRisk_Supp2">There is a >5% risk that the actual measurement system is unacceptable for production.</sys:String>
+    <sys:String x:Key="Rec_Gage_FalseApprovalRisk_Supp3">Recommended action: Increase the sample size (trials or parts) to narrow the interval before final approval.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_ImpreciseStudy_Main">Statistically imprecise study: Wide margin of error of ±{0}% (95% CI: {1}% to {2}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_ImpreciseStudy_Supp1">The current sample size or structure does not allow for a high-certainty diagnosis.</sys:String>
+    <sys:String x:Key="Rec_Gage_ImpreciseStudy_Supp2">Recommended action: Increase the sample size to 4 trials per operator or 12 parts to reduce the standard error of the estimate.</sys:String>
+
+    <sys:String x:Key="Rec_Gage_HighConfidenceClearance_Main">High statistical certainty approval: %GRR ≤ {0}% confirmed with 95% confidence (Range: {1}% to {2}%).</sys:String>
+    <sys:String x:Key="Rec_Gage_HighConfidenceClearance_Supp1">Even in the worst-case scenario of sampling variation, the system remains within the ideal range.</sys:String>
+    <sys:String x:Key="Rec_Gage_HighConfidenceClearance_Supp2">The executed sample size is statistically sound for this level of variability.</sys:String>
+
+    <!--=========================================-->
+    <!-- Licensing UI                            -->
+    <!--=========================================-->
+
+    <sys:String x:Key="Lic_WindowTitle">License Activation - RQS</sys:String>
+    <sys:String x:Key="Lic_Title">License Activation</sys:String>
+    <sys:String x:Key="Lic_Subtitle">Enter your license key to activate this device and sync your 30-day offline pass.</sys:String>
+    <sys:String x:Key="Lic_StateRequired">Current status: License required.</sys:String>
+    <sys:String x:Key="Lic_KeyLabel">License Key</sys:String>
+    <sys:String x:Key="Lic_MachineIdLabel">Device ID (Hardware Fingerprint)</sys:String>
+    <sys:String x:Key="Lic_BtnCopy">Copy</sys:String>
+    <sys:String x:Key="Lic_BtnExit">Exit application</sys:String>
+    <sys:String x:Key="Lic_BtnActivate">Activate License</sys:String>
+
+</ResourceDictionary>

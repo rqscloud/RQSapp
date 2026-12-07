@@ -1,0 +1,863 @@
+﻿<Window x:Class="RQSapp.Views.EquipmentMethodsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:studies="clr-namespace:RQSapp.Core.Studies;assembly=RQSapp.Core"
+        xmlns:views="clr-namespace:RQSapp.Views"
+        mc:Ignorable="d"
+        Title="{DynamicResource Catalog_WindowTitle}" Height="700" Width="1100"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI, Arial"
+        Background="{DynamicResource WindowBackground}">
+
+    <Window.Resources>
+        <!-- Converters y Selectors -->
+        <views:InstrumentTypeToIconConverter x:Key="IconConverter" />
+        <views:CalibrationStatusToColorConverter x:Key="StatusColorConverter" />
+        <views:CapaActionTypeToDisplayConverter x:Key="ActionTypeDisplayConverter" />
+        <views:CapaActionTypeToColorConverter x:Key="ActionTypeColorConverter" />
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+
+        <!-- Modern Accent Button Style -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource AccentColor}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource AccentHoverColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Button Style -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Modern Tile Selector RadioButton Style -->
+        <Style x:Key="TileSelectorStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource AccentColor}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                                <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dynamic ComboBox Style -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid x:Name="MainGrid" SnapsToDevicePixels="true">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Popup x:Name="PART_Popup"
+                                   AllowsTransparency="true"
+                                   Grid.ColumnSpan="2"
+                                   Placement="Bottom"
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                   PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+                                <Border x:Name="dropDownBorder"
+                                        Background="{DynamicResource CardBackground}"
+                                        BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        MinWidth="{Binding ActualWidth, ElementName=MainGrid}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Margin="0,2,0,0"
+                                        Effect="{DynamicResource CardShadow}">
+                                    <ScrollViewer x:Name="DropDownScrollViewer">
+                                        <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                                            <Canvas x:Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
+                                                <Rectangle x:Name="opaqueRect" 
+                                                           Fill="{Binding Background, ElementName=dropDownBorder}" 
+                                                           Height="{Binding ActualHeight, ElementName=dropDownBorder}" 
+                                                           Width="{Binding ActualWidth, ElementName=dropDownBorder}"/>
+                                            </Canvas>
+                                            <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+
+                            <Border x:Name="templateRoot"
+                                    Grid.ColumnSpan="2"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6"/>
+
+                            <ContentPresenter x:Name="contentPresenter"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              Margin="{TemplateBinding Padding}"
+                                              IsHitTestVisible="false"/>
+
+                            <Border Grid.Column="1" Width="30" Background="Transparent" IsHitTestVisible="False">
+                                <Path x:Name="arrow"
+                                      Data="M 0,0 L 4,4 L 8,0"
+                                      Stroke="{DynamicResource TextSecondary}"
+                                      StrokeThickness="2"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+
+                            <ToggleButton Grid.ColumnSpan="2"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          Cursor="Hand"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Style>
+                                    <Style TargetType="ToggleButton">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ToggleButton">
+                                                    <Border Background="Transparent"/>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ToggleButton.Style>
+                            </ToggleButton>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="templateRoot" Property="BorderBrush" Value="{DynamicResource AccentHoverColor}"/>
+                                <Setter TargetName="arrow" Property="Stroke" Value="{DynamicResource TextPrimary}"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="templateRoot" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                <Setter TargetName="arrow" Property="Stroke" Value="{DynamicResource AccentColor}"/>
+                                <Setter TargetName="arrow" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <RotateTransform Angle="180" CenterX="4" CenterY="2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ComboBoxItem Style -->
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="itemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                CornerRadius="4"
+                                Margin="2,1">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="itemBorder" Property="Background" Value="{DynamicResource AccentColor}"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern TextBox Style -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Focusable="false" 
+                                          HorizontalScrollBarVisibility="Hidden" 
+                                          VerticalScrollBarVisibility="Hidden"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentHoverColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dynamic DatePicker Style -->
+        <Style TargetType="DatePicker">
+            <Setter Property="Background" Value="{DynamicResource InnerCardBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4,2"/>
+        </Style>
+
+        <!-- ListBox & Item Styles -->
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- CARD TEMPLATE: INSTRUMENTS -->
+        <DataTemplate x:Key="InstrumentCardTemplate" DataType="{x:Type studies:InstrumentStudy}">
+            <Border Margin="0,0,0,8" Padding="16" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" CornerRadius="8" Background="{DynamicResource CardBackground}" Effect="{DynamicResource CardShadow}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- HERO ICON -->
+                    <Border Grid.Column="0" 
+                            Width="100" 
+                            Height="100" 
+                            CornerRadius="8"
+                            Background="{DynamicResource InnerCardBackground}"
+                            VerticalAlignment="Center" 
+                            HorizontalAlignment="Center"
+                            Margin="0,0,16,0"
+                            ClipToBounds="True">
+                        <Image Source="{Binding InstrumentType, Converter={StaticResource IconConverter}}" 
+                               Stretch="UniformToFill" 
+                               Margin="0" 
+                               VerticalAlignment="Center" 
+                               HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- RIGHT DETAILS CONTAINER -->
+                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- TOP ROW: OVERALL INFO & STATE/NEXT CAL -->
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- STATS INFO -->
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{Binding EquipmentId}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="{Binding StudyName}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,2,0,0"/>
+                                <TextBlock Text="{Binding InstrumentType}" FontSize="13" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <TextBlock Text="{DynamicResource Catalog_LblResolution}" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
+                                    <TextBlock Text="{Binding Resolution}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text=" " />
+                                    <TextBlock Text="{Binding Units}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- STATE & NEXT CAL -->
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Border Padding="14,6" CornerRadius="6" HorizontalAlignment="Right"
+                                        Background="{Binding CalibrationStatus, Converter={StaticResource StatusColorConverter}}">
+                                    <TextBlock Text="{Binding CalibrationStatus}" Foreground="#FFFFFF" FontSize="13" FontWeight="Bold"/>
+                                </Border>
+                                <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                    <Run Text="{DynamicResource Catalog_LblNextCal}" FontWeight="Bold"/><Run Text="{Binding NextCalibrationDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- SEPARATOR -->
+                        <Separator Grid.Row="1" Background="{DynamicResource BorderBrush}" Margin="0,10"/>
+
+                        <!-- BOTTOM BAR (CERT & BODY) -->
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" FontSize="12" Foreground="{DynamicResource TextSecondary}">
+                                <Run Text="{DynamicResource Catalog_LblCert}" FontWeight="Bold"/><Run Text="{Binding CalibrationCertificate}"/>
+                            </TextBlock>
+
+                            <TextBlock Grid.Column="1" FontSize="12" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Right">
+                                <Run Text="{DynamicResource Catalog_LblBody}" FontWeight="Bold"/><Run Text="{Binding AccreditationBody}"/>
+                            </TextBlock>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- CARD TEMPLATE: CORRECTIVE & PREVENTIVE ACTIONS -->
+        <DataTemplate x:Key="CorrectiveActionCardTemplate" DataType="{x:Type studies:CorrectiveActionStudy}">
+            <Border Margin="0,0,0,8" Padding="14" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" CornerRadius="8" Background="{DynamicResource CardBackground}" Effect="{DynamicResource CardShadow}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Top Row: CapaId, StudyOriginId, ActionType Pill & Status Badge -->
+                    <DockPanel Grid.Row="0" LastChildFill="False">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding CapaId}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{Binding StudyOriginId, StringFormat='  •  {0}'}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <!-- Action Type Badge (Corrective / Preventive) -->
+                            <Border Padding="10,4" CornerRadius="6" Margin="0,0,6,0"
+                                    Background="{Binding ActionType, Converter={StaticResource ActionTypeColorConverter}}">
+                                <TextBlock Text="{Binding ActionType, Converter={StaticResource ActionTypeDisplayConverter}}"
+                                           FontSize="11.5" FontWeight="Bold" Foreground="#FFFFFF"/>
+                            </Border>
+
+                            <!-- Open / Completed Status Badge -->
+                            <Border Padding="10,4" CornerRadius="6">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#D97706"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                <Setter Property="Background" Value="#16A34A"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#FFFFFF">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{DynamicResource Catalog_StatusOpen}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                    <Setter Property="Text" Value="{DynamicResource Catalog_StatusCompleted}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Instrument ID & Activation Date -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="{DynamicResource Catalog_LblInstrumentId}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding InstrumentId}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,14,0"/>
+                        <TextBlock Text="{DynamicResource Catalog_LblActivationDate}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding ActivationDateDisplay}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+
+                    <!-- Auto-Generated Trigger Event Placeholder -->
+                    <TextBlock Grid.Row="2" Text="{Binding TriggerEvent}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis" Margin="0,5,0,0"/>
+
+                    <!-- Bottom Row: Root Cause Methodology & CutOff Date -->
+                    <DockPanel Grid.Row="3" LastChildFill="False" Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                            <TextBlock Text="{DynamicResource Catalog_LblMethodology}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock Text="{Binding RootCauseMethodology}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <TextBlock Text="{DynamicResource Catalog_LblCutOffDate}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock Text="{Binding CutOffDateDisplay}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- TEMPLATE SELECTOR -->
+        <views:CatalogTemplateSelector x:Key="CatalogSelector"
+                                       InstrumentTemplate="{StaticResource InstrumentCardTemplate}"
+                                       CorrectiveActionTemplate="{StaticResource CorrectiveActionCardTemplate}" />
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP FILTER & ACTION BAR -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource CardBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,16"
+                Effect="{DynamicResource CardShadow}">
+            <StackPanel>
+                <!-- Row 1: Category Tabs, Search Bar, Reset & Add New -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <RadioButton Content="{DynamicResource Catalog_TabInstruments}"
+                                     GroupName="Category"
+                                     IsChecked="{Binding IsInstrumentsSelected}"
+                                     Style="{StaticResource TileSelectorStyle}"
+                                     Height="34"
+                                     Padding="12,0"
+                                     Margin="0,0,6,0"/>
+                        <RadioButton Content="{DynamicResource Catalog_TabCorrectiveActions}"
+                                     GroupName="Category"
+                                     IsChecked="{Binding IsCorrectiveActionsSelected}"
+                                     Style="{StaticResource TileSelectorStyle}"
+                                     Height="34"
+                                     Padding="12,0"/>
+                    </StackPanel>
+
+                    <TextBox Grid.Column="1"
+                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="{DynamicResource Catalog_WatermarkSearch}"
+                             Margin="12,0,0,0"
+                             VerticalAlignment="Center"
+                             Height="34"/>
+
+                    <Button Grid.Column="2"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource Btn_Reset}"
+                            Command="{Binding ClearFiltersCommand}"
+                            ToolTip="{DynamicResource ToolTip_ClearFilters}"
+                            Height="34"
+                            Margin="8,0,0,0"/>
+
+                    <Button Grid.Column="3"
+                            Content="{DynamicResource Catalog_BtnAddNew}"
+                            Command="{Binding OpenCreateFlyoutCommand}"
+                            Height="34"
+                            Padding="16,0"
+                            Margin="8,0,0,0"
+                            FontWeight="Bold"/>
+                </Grid>
+
+                <!-- Row 2A: Dynamic Filter Dropdowns for Instruments -->
+                <Grid Visibility="{Binding IsInstrumentsSelected, Converter={StaticResource BoolToVisConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                        <TextBlock Text="{DynamicResource Lbl_Type}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,4"/>
+                        <ComboBox Height="32"
+                                  ItemsSource="{Binding AvailableInstrumentTypes}"
+                                  SelectedItem="{Binding SelectedInstrumentType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="6,0,6,0">
+                        <TextBlock Text="{DynamicResource Lbl_CalibrationStatus}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,4"/>
+                        <ComboBox Height="32"
+                                  ItemsSource="{Binding AvailableCalibrationStatuses}"
+                                  SelectedItem="{Binding SelectedCalibrationStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="6,0,0,0">
+                        <TextBlock Text="{DynamicResource Lbl_Units}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,4"/>
+                        <ComboBox Height="32"
+                                  ItemsSource="{Binding AvailableUnits}"
+                                  SelectedItem="{Binding SelectedUnits, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Row 2B: Dynamic Filter Dropdowns for Corrective & Preventive Actions -->
+                <Grid Visibility="{Binding IsCorrectiveActionsSelected, Converter={StaticResource BoolToVisConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                        <TextBlock Text="{DynamicResource Catalog_LblActionTypeFilter}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,4"/>
+                        <ComboBox Height="32"
+                                  ItemsSource="{Binding AvailableActionTypes}"
+                                  SelectedItem="{Binding SelectedActionType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource ActionTypeDisplayConverter}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="6,0,6,0">
+                        <TextBlock Text="{DynamicResource Catalog_LblCapaStatusFilter}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,4"/>
+                        <ComboBox Height="32"
+                                  ItemsSource="{Binding AvailableCapaStatuses}"
+                                  SelectedItem="{Binding SelectedCapaStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="6,0,0,0">
+                        <TextBlock Text="{DynamicResource Catalog_LblMethodologyFilter}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,0,0,4"/>
+                        <ComboBox Height="32"
+                                  ItemsSource="{Binding AvailableMethodologies}"
+                                  SelectedItem="{Binding SelectedMethodology, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ListBox Grid.Column="0" 
+                     ItemsSource="{Binding FilteredItems}" 
+                     SelectedItem="{Binding SelectedItem}"
+                     ItemTemplateSelector="{StaticResource CatalogSelector}"
+                     HorizontalContentAlignment="Stretch" 
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+
+            <!-- FLYOUT PANEL -->
+            <Border Grid.Column="1" 
+                    Width="380" 
+                    Margin="12,0,0,0" 
+                    BorderThickness="1" 
+                    BorderBrush="{DynamicResource BorderBrush}" 
+                    Background="{DynamicResource CardBackground}"
+                    CornerRadius="8"
+                    Effect="{DynamicResource CardShadow}"
+                    Visibility="{Binding IsFlyoutOpen, Converter={StaticResource BoolToVisConverter}}">
+
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="{Binding FlyoutTitle}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                        <Button Content="✕" Command="{Binding CloseFlyoutCommand}" Width="28" Height="28" Style="{StaticResource SecondaryButtonStyle}" Padding="0" DockPanel.Dock="Right"/>
+                    </DockPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="FormContainer">
+
+                            <!-- FORMULARIO INSTRUMENTOS -->
+                            <StackPanel Visibility="{Binding IsEditingInstrument, Converter={StaticResource BoolToVisConverter}}">
+                                <TextBlock Text="{DynamicResource Catalog_FormEquipmentId}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,4"/>
+                                <TextBox Text="{Binding EditingInstrument.EquipmentId}"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormInstrumentName}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingInstrument.StudyName}"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormInstrumentType}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <ComboBox Text="{Binding EditingInstrument.InstrumentType, UpdateSourceTrigger=PropertyChanged}">
+                                    <ComboBoxItem Content="{DynamicResource Catalog_TypeCaliper}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_TypeManometer}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_TypeBalance}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_TypeThermometer}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_TypeMultimeter}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_TypeOtherCustom}"/>
+                                </ComboBox>
+
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                                        <TextBlock Text="{DynamicResource Catalog_FormResolution}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                                        <TextBox Text="{Binding EditingInstrument.Resolution}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                                        <TextBlock Text="{DynamicResource Catalog_FormUnits}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                                        <TextBox Text="{Binding EditingInstrument.Units}"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- NEW FIELD: Measurement Procedure -->
+                                <TextBlock Text="{DynamicResource Catalog_FormMeasurementProcedure}"
+               FontSize="11"
+               Foreground="{DynamicResource TextSecondary}"
+               Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingInstrument.MeasurementProcedure, UpdateSourceTrigger=PropertyChanged}"
+             TextWrapping="Wrap"
+             AcceptsReturn="True"
+             VerticalContentAlignment="Top"
+             VerticalScrollBarVisibility="Auto"
+             Height="60"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormCalibrationCertificate}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingInstrument.CalibrationCertificate}"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormCalibrationStatus}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <ComboBox SelectedValue="{Binding EditingInstrument.CalibrationStatus}" SelectedValuePath="Content">
+                                    <ComboBoxItem Content="{DynamicResource Catalog_StatusValid}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_StatusDueSoon}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_StatusExpired}"/>
+                                    <ComboBoxItem Content="{DynamicResource Catalog_StatusMaintenance}"/>
+                                </ComboBox>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormAccreditationBody}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingInstrument.AccreditationBody}"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormNextCalibrationDate}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <DatePicker SelectedDate="{Binding EditingInstrument.NextCalibrationDate}"/>
+                            </StackPanel>
+
+                            <!-- FORMULARIO ACCIONES CORRECTIVAS Y PREVENTIVAS -->
+                            <StackPanel Visibility="{Binding IsEditingCorrectiveAction, Converter={StaticResource BoolToVisConverter}}">
+
+                                <!-- Auto-Generated System Metadata (Read-Only) -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                        <TextBlock Text="{DynamicResource Catalog_FormFixedId}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,4"/>
+                                        <TextBox Text="{Binding EditingCorrectiveAction.Id, Mode=OneWay}" IsReadOnly="True" Opacity="0.8"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{DynamicResource Catalog_FormCapaId}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,4"/>
+                                        <TextBox Text="{Binding EditingCorrectiveAction.CapaId, Mode=OneWay}" IsReadOnly="True" FontWeight="Bold" Opacity="0.85"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormActionType}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <ComboBox ItemsSource="{Binding AvailableEditableActionTypes}"
+                                          SelectedItem="{Binding EditingCorrectiveAction.ActionType, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource ActionTypeDisplayConverter}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormExternalId}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingCorrectiveAction.ExternalId, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormStudyOriginId}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingCorrectiveAction.StudyOriginId, Mode=OneWay}" IsReadOnly="True" Opacity="0.8"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormInstrumentId}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <!-- Read-only TextBox when inspecting an existing CAPA -->
+                                <TextBox Text="{Binding EditingCorrectiveAction.InstrumentId, Mode=OneWay}"
+                                         IsReadOnly="True"
+                                         Opacity="0.8"
+                                         Visibility="{Binding IsEditingExistingItem, Converter={StaticResource BoolToVisConverter}}"/>
+
+                                <!-- Selectable ComboBox when creating a new manual action -->
+                               <ComboBox ItemsSource="{Binding AvailableSavedInstrumentIds}"
+                                          SelectedItem="{Binding EditingCorrectiveAction.InstrumentId, Mode=TwoWay}"
+                                          Visibility="{Binding IsNewManualCorrectiveAction, Converter={StaticResource BoolToVisConverter}}"/>
+
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                                        <TextBlock Text="{DynamicResource Catalog_FormActivationDate}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                                        <TextBox Text="{Binding EditingCorrectiveAction.ActivationDateDisplay, Mode=OneWay}" IsReadOnly="True" Opacity="0.8"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                                        <TextBlock Text="{DynamicResource Catalog_FormCutOffDate}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                                        <TextBox Text="{Binding EditingCorrectiveAction.CutOffDateDisplay, Mode=OneWay}" IsReadOnly="True" Opacity="0.8"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormTriggerEvent}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingCorrectiveAction.TriggerEvent, UpdateSourceTrigger=PropertyChanged}"
+                                         IsReadOnly="{Binding IsEditingExistingItem}"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         Height="64"
+                                         VerticalContentAlignment="Top"/>
+
+                                <Separator Background="{DynamicResource BorderBrush}" Margin="0,12,0,8"/>
+
+                                <!-- Manual User Completion Fields -->
+                                <ComboBox ItemsSource="{Binding AvailableMethodologyOptions}"
+          SelectedItem="{Binding SelectedMethodologyOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <!-- Custom Methodology Input (Visible only when "Other" is selected) -->
+                                <StackPanel Visibility="{Binding IsOtherMethodologySelected, Converter={StaticResource BoolToVisConverter}}"
+            Margin="0,6,0,0">
+                                    <TextBlock Text="{DynamicResource Catalog_FormCustomMethodology}"
+               FontSize="11"
+               Foreground="{DynamicResource TextSecondary}"
+               Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding CustomRootCauseMethodology, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormActionTaken}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingCorrectiveAction.ActionTaken, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Height="70"/>
+
+                                <TextBlock Text="{DynamicResource Catalog_FormEffectivenessVerification}" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,4"/>
+                                <TextBox Text="{Binding EditingCorrectiveAction.EffectivenessVerification, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Height="70"/>
+                            </StackPanel>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <DockPanel Grid.Row="2" Margin="0,12,0,0">
+                        <!-- Delete Button (Only visible when editing an existing item) -->
+                        <Button Content="{DynamicResource Catalog_BtnDelete}" 
+                                Command="{Binding DeleteItemCommand}" 
+                                Visibility="{Binding IsEditingExistingItem, Converter={StaticResource BoolToVisConverter}}"
+                                Background="#D9534F" Foreground="White" FontWeight="Bold" Height="32" Padding="12,0" 
+                                DockPanel.Dock="Left"/>
+
+                        <!-- Cancel & Save Buttons -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                            <Button Content="{DynamicResource Catalog_BtnCancel}" Command="{Binding CloseFlyoutCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,6,0" Padding="12,0"/>
+                            <Button Content="{DynamicResource Catalog_BtnSaveItem}" Command="{Binding SaveItemCommand}" Height="32" Padding="16,0" FontWeight="Bold"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

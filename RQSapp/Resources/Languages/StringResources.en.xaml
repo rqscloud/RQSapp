@@ -1,0 +1,1034 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    
+    <!--=========================-->
+    <!-- Main Page -->
+    <!--=========================-->
+    
+    <sys:String x:Key="Main_Title">RQS Suite</sys:String>
+    <sys:String x:Key="Main_BtnNewStudy">New Study</sys:String>
+    <sys:String x:Key="Main_BtnOpenStudy">Open Study</sys:String>
+    <sys:String x:Key="Main_BtnCopy">Copy Study</sys:String>
+    <sys:String x:Key="Main_BtnSave">Save Study</sys:String>
+    <sys:String x:Key="Btn_Configuration">Configuration</sys:String>
+    <sys:String x:Key="Main_TipConfig">Open Configuration Settings</sys:String>
+    <sys:String x:Key="Main_BtnAuditorMode">Auditor Mode</sys:String>
+    <sys:String x:Key="Main_BtnEquipment">Equipment</sys:String>
+
+    <!--=========================-->
+    <!-- Study Selection Page -->
+    <!--=========================-->
+
+    <sys:String x:Key="Main_Individual">Individual Analysis</sys:String>
+    <sys:String x:Key="Main_Suite">Analysis Suite</sys:String>
+ 
+    <sys:String x:Key="Main_NavBasicStats">Basic Statistics</sys:String>
+    <sys:String x:Key="Main_NavCapability">Capability</sys:String>
+    <sys:String x:Key="Main_NavRqsAnalysis">RQS Analysis</sys:String>
+    <sys:String x:Key="Main_NavTrendMon">Trend Monitoring</sys:String>
+    <sys:String x:Key="Main_NavSuite">Suite</sys:String>
+    <sys:String x:Key="Main_NavRr">Gage R&amp;R</sys:String>
+
+    <!-- Group Headers -->
+    <sys:String x:Key="Group_GeneralStudies">General Studies</sys:String>
+    <sys:String x:Key="Group_SPC">SPC</sys:String>
+    <sys:String x:Key="Group_MSA">MSA</sys:String>
+
+    <!-- Placeholders -->
+    <sys:String x:Key="Main_Placeholder">Coming Soon</sys:String>
+
+    <!--=========================-->
+    <!-- Notification Window -->
+    <!--=========================-->
+
+    <sys:String x:Key="Notify_InvalidStudyTitle">Invalid Study</sys:String>
+    <sys:String x:Key="Notify_InvalidStudyMessage">The study type is invalid or not selected.</sys:String>
+    <sys:String x:Key="Notify_NoResultTitle">No Results</sys:String>
+    <sys:String x:Key="Notify_NoResultMessage">The study has no computed results to generate a report.</sys:String>
+    <sys:String x:Key="Notify_BtnAccept">OK</sys:String>
+
+    <!--=========================-->
+    <!-- Shared Report Translations -->
+    <!--=========================-->
+    <sys:String x:Key="Rep_Title_RawDataRecords">Raw Data Records</sys:String>
+    <sys:String x:Key="Rep_Title_DatasetObservations">Dataset Observations</sys:String>
+    <sys:String x:Key="Rep_Title_ExecutiveSummary">Executive Summary</sys:String>
+    <sys:String x:Key="Rep_Title_OverallAssessment">Overall Assessment</sys:String>
+    <sys:String x:Key="Col_SampleValue">Sample Value</sys:String>
+    <sys:String x:Key="Lbl_SampleSizeN">Sample Size (N)</sys:String>
+    <sys:String x:Key="Lbl_Min">Min</sys:String>
+    <sys:String x:Key="Lbl_Max">Max</sys:String>
+    <sys:String x:Key="Rep_Val_NA">N/A</sys:String>
+
+    <sys:String x:Key="RepWin_Title">Industrial Analysis Report Visualizer</sys:String>
+    <sys:String x:Key="RepWin_ControlActions">CONTROL ACTIONS</sys:String>
+    <sys:String x:Key="RepWin_BtnLoadLogo">Load Corporate Logo</sys:String>
+    <sys:String x:Key="RepWin_BtnExportReport">Export Analytics Report</sys:String>
+    <sys:String x:Key="RepWin_AuditorMode">AUDITOR MODE</sys:String>
+    <sys:String x:Key="RepWin_BtnGenerateDefense">Generate Defense</sys:String>
+    <sys:String x:Key="RepWin_BtnGenerate">Generate</sys:String>
+    <sys:String x:Key="RepWin_BtnDelete">Delete</sys:String>
+    <sys:String x:Key="RepWin_TipSettings">Settings</sys:String>
+    <sys:String x:Key="RepWin_FooterSubtitle">Industrial Quality Management</sys:String>
+
+    <sys:String x:Key="Rep_Hdr_Page" xml:space="preserve">Page </sys:String>
+    <sys:String x:Key="Rep_Hdr_Of" xml:space="preserve"> of </sys:String>
+    <sys:String x:Key="Rep_Fmt_Continuation">{0} - Continuation</sys:String>
+
+    <sys:String x:Key="Rep_Sec_GeneralDetails">GENERAL DETAILS</sys:String>
+    <sys:String x:Key="Rep_Meta_Organization">Organization</sys:String>
+    <sys:String x:Key="Rep_Meta_Project">Project</sys:String>
+    <sys:String x:Key="Rep_Meta_Department">Department</sys:String>
+    <sys:String x:Key="Rep_Meta_StudyDate">Study Date</sys:String>
+    <sys:String x:Key="Rep_Meta_StudyName">Study Name</sys:String>
+    <sys:String x:Key="Rep_Meta_StudyType">Study Type</sys:String>
+    <sys:String x:Key="Rep_Meta_Responsible">Responsible</sys:String>
+    <sys:String x:Key="Rep_Meta_State">State</sys:String>
+    <sys:String x:Key="Rep_Meta_StateCompleted">Completed</sys:String>
+
+    <sys:String x:Key="Rep_Sec_TechnicalParams">TECHNICAL PARAMETERS</sys:String>
+    <sys:String x:Key="Rep_Meta_PrimaryInstrument">Primary Instrument</sys:String>
+    <sys:String x:Key="Rep_Meta_Units">Units</sys:String>
+    <sys:String x:Key="Rep_Meta_Resolution">Resolution</sys:String>
+    <sys:String x:Key="Rep_Meta_Characteristic">Characteristic</sys:String>
+    <sys:String x:Key="Rep_Fmt_StudyNotes">Study Notes: {0}</sys:String>
+
+    <sys:String x:Key="Rep_Badge_Info">INFO</sys:String>
+    <sys:String x:Key="Rep_Badge_Required">REQUIRED ACTION</sys:String>
+    <sys:String x:Key="Rep_Badge_Suggestion">SUGGESTION</sys:String>
+    <sys:String x:Key="Rep_Btn_SavePng">📷 Save PNG</sys:String>
+
+    <sys:String x:Key="Rep_Dlg_ExportPlotTitle">Export Plot Image</sys:String>
+    <sys:String x:Key="Rep_Dlg_ExportPlotFilter">PNG Image (*.png)|*.png</sys:String>
+    <sys:String x:Key="Rep_Msg_PlotExported">Plot exported successfully!</sys:String>
+    <sys:String x:Key="Rep_Msg_ExportCompleteTitle">Export Complete</sys:String>
+    <sys:String x:Key="Rep_Dlg_SelectLogoTitle">Select Corporate Logo</sys:String>
+    <sys:String x:Key="Rep_Dlg_SelectLogoFilter">Image Files (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp</sys:String>
+    <sys:String x:Key="Rep_Print_DocumentName">Industrial Analysis Paginated Report</sys:String>
+
+    <!--=========================-->
+    <!-- Basic Statistics translations -->
+    <!--=========================-->
+
+    <sys:String x:Key="Title_BasicStats">Basic Statistics</sys:String>
+    <sys:String x:Key="Btn_Report">Report</sys:String>
+    <sys:String x:Key="Header_DatasetConfig">Dataset Configuration</sys:String>
+    <sys:String x:Key="Btn_GenerateDataset">Generate Dataset</sys:String>
+    <sys:String x:Key="Btn_AnalyzeDataset">Analyze Dataset</sys:String>
+
+    <sys:String x:Key="Col_Index">Index</sys:String>
+    <sys:String x:Key="Col_Value">Value</sys:String>
+
+    <sys:String x:Key="Check_Mean">Mean</sys:String>
+    <sys:String x:Key="Check_Median">Median</sys:String>
+    <sys:String x:Key="Check_P05">P05</sys:String>
+    <sys:String x:Key="Check_P95">P95</sys:String>
+    <sys:String x:Key="Check_KDE">KDE</sys:String>
+
+    <sys:String x:Key="Panel_SampleInfo">Sample Information</sys:String>
+    <sys:String x:Key="Lbl_Size">Size</sys:String>
+    <sys:String x:Key="Lbl_Minimum">Minimum</sys:String>
+    <sys:String x:Key="Lbl_Maximum">Maximum</sys:String>
+
+    <sys:String x:Key="Panel_CentralTendency">Central Tendency</sys:String>
+    <sys:String x:Key="Panel_DistributionShape">Distribution Shape</sys:String>
+    <sys:String x:Key="Tip_HelpVideo">Watch tutorial video</sys:String>
+    <sys:String x:Key="Lbl_Skewness">Skewness</sys:String>
+    <sys:String x:Key="Lbl_Kurtosis">Kurtosis</sys:String>
+
+    <sys:String x:Key="Panel_Dispersion">Dispersion</sys:String>
+    <sys:String x:Key="Lbl_StdDev">Std Dev</sys:String>
+    <sys:String x:Key="Lbl_Variance">Variance</sys:String>
+    <sys:String x:Key="Lbl_Range">Range</sys:String>
+    <sys:String x:Key="Lbl_MAD">MAD</sys:String>
+    <sys:String x:Key="Lbl_IQR">IQR</sys:String>
+
+    <sys:String x:Key="Panel_Percentiles">Percentiles</sys:String>
+    <sys:String x:Key="Lbl_Q1">Q1</sys:String>
+    <sys:String x:Key="Lbl_Q3">Q3</sys:String>
+    <sys:String x:Key="Lbl_P5">P5</sys:String>
+    <sys:String x:Key="Lbl_P95">P95</sys:String>
+
+    <sys:String x:Key="Win_ConfigTitle">General Configuration</sys:String>
+    <sys:String x:Key="Nav_DisplaySettings">Display Settings</sys:String>
+    <sys:String x:Key="Nav_CalcOptions">Calculation Options</sys:String>
+    <sys:String x:Key="Nav_Advanced">Advanced</sys:String>
+
+    <sys:String x:Key="Lbl_DecimalFormatting">Decimal Formatting:</sys:String>
+    <sys:String x:Key="Lbl_DefaultVariance">Default Variance:</sys:String>
+    <sys:String x:Key="Rad_Sample">Sample (n-1)</sys:String>
+    <sys:String x:Key="Rad_Population">Population (n)</sys:String>
+    <sys:String x:Key="Check_HighPrecision">Enable High Precision Mode</sys:String>
+    <sys:String x:Key="Lbl_AppLanguage">App Language:</sys:String>
+
+    <sys:String x:Key="Btn_Save">Save</sys:String>
+    <sys:String x:Key="Btn_Cancel">Cancel</sys:String>
+
+    <sys:String x:Key="Rep_Title_DescriptiveStatistics">Descriptive Statistics</sys:String>
+    <sys:String x:Key="Rep_Msg_BasicStatsCompleted">Descriptive statistical analysis completed.</sys:String>
+    <sys:String x:Key="Lbl_MeanSymbol">Mean (μ)</sys:String>
+    <sys:String x:Key="Lbl_StdDevSymbol">Standard Deviation (σ)</sys:String>
+    <sys:String x:Key="Rep_Title_DistributionPlots">Distribution Plots</sys:String>
+    <sys:String x:Key="Rep_Plot_Histogram">Histogram</sys:String>
+
+    <!--=========================-->
+    <!-- Capability View -->
+    <!--=========================-->
+    
+    <sys:String x:Key="Cap_ViewTitle">CapabilityView</sys:String>
+    <sys:String x:Key="Cap_Title">Capability Analysis</sys:String>
+    <sys:String x:Key="Cap_Configuration">Configuration</sys:String>
+    <sys:String x:Key="Cap_BtnReport">Report</sys:String>
+    <sys:String x:Key="Cap_SpecLimits">Specification Limits &amp; Within Method</sys:String>
+    <sys:String x:Key="Cap_LSL">LSL</sys:String>
+    <sys:String x:Key="Cap_USL">USL</sys:String>
+    <sys:String x:Key="Cap_WithinVariationMethod">Within Variation Method</sys:String>
+    <sys:String x:Key="Cap_Method_Pooled">Pooled Standard Deviation</sys:String>
+    <sys:String x:Key="Cap_Method_RBar">R-Bar (Average Range / d2)</sys:String>
+    <sys:String x:Key="Cap_Method_SBar">S-Bar (Average StDev / c4)</sys:String>
+    <sys:String x:Key="Cap_Dataset">Dataset Controls</sys:String>
+    <sys:String x:Key="Cap_SubgroupsK">Subgroups (k)</sys:String>
+    <sys:String x:Key="Cap_SubgroupSizeN">Subgroup Size (n)</sys:String>
+    <sys:String x:Key="Cap_BtnGenerate">Generate</sys:String>
+    <sys:String x:Key="Cap_BtnImportData">Import Data</sys:String>
+    <sys:String x:Key="Cap_BtnRunAnalysis">Run Analysis</sys:String>
+    <sys:String x:Key="Cap_ProcStats">Process Statistics</sys:String>
+    <sys:String x:Key="Cap_TotalSamplesN">Total Samples (N)</sys:String>
+    <sys:String x:Key="Cap_Mean">Mean</sys:String>
+    <sys:String x:Key="Cap_StDevWithin">StDev (Within / σ)</sys:String>
+    <sys:String x:Key="Cap_StDevOverall">StDev (Overall / s)</sys:String>
+    <sys:String x:Key="Cap_Defects">Defect Rates</sys:String>
+    <sys:String x:Key="Cap_ObservedDefects">Observed Defects</sys:String>
+    <sys:String x:Key="Cap_ExpectedPPMWithin">Expected PPM (Within)</sys:String>
+    <sys:String x:Key="Cap_ExpectedPPMOverall">Expected PPM (Overall)</sys:String>
+    <sys:String x:Key="Cap_CapabilityWithin">Capability (Within)</sys:String>
+    <sys:String x:Key="Cap_IndicesTooltip">Capability indices help quantify process performance against specification limits.</sys:String>
+    <sys:String x:Key="Cap_PerformanceOverall">Performance (Overall)</sys:String>
+    <sys:String x:Key="Cap_Cp">Cp</sys:String>
+    <sys:String x:Key="Cap_Cpk">Cpk</sys:String>
+    <sys:String x:Key="Cap_Cpu">Cpu</sys:String>
+    <sys:String x:Key="Cap_Cpl">Cpl</sys:String>
+    <sys:String x:Key="Cap_Pp">Pp</sys:String>
+    <sys:String x:Key="Cap_Ppk">Ppk</sys:String>
+    <sys:String x:Key="Cap_Ppu">Ppu</sys:String>
+    <sys:String x:Key="Cap_Ppl">Ppl</sys:String>
+    <sys:String x:Key="Cap_ChkNormalDist">Normal Fit</sys:String>
+    <sys:String x:Key="Cap_ProcPosition">Process Location / Position</sys:String>
+    <sys:String x:Key="Cap_Q1">Q1</sys:String>
+    <sys:String x:Key="Cap_Median">Median</sys:String>
+    <sys:String x:Key="Cap_Q3">Q3</sys:String>
+    <sys:String x:Key="Cap_ProcScale">Process Variation / Scale</sys:String>
+    <sys:String x:Key="Cap_Recommendations">Recommendations</sys:String>
+
+        <!-- Configuration -->
+
+        <sys:String x:Key="CapabilityConfig_Title">Capability Configuration Settings</sys:String>
+        <sys:String x:Key="CapabilityConfig_GrpThresholds">Capability Threshold Configurations</sys:String>
+        <sys:String x:Key="CapabilityConfig_LblMinCapability">Minimum Capability Threshold</sys:String>
+        <sys:String x:Key="CapabilityConfig_LblTargetCapability">Expected / Target Capability</sys:String>
+        <sys:String x:Key="CapabilityConfig_LblMaxPpm">Maximum Allowed PPM</sys:String>
+        <sys:String x:Key="CapabilityConfig_GrpNormalitySettings">Normality Check Settings</sys:String>
+        <sys:String x:Key="CapabilityConfig_ChkAutoNormality">Perform Automatic Normality Check</sys:String>
+        <sys:String x:Key="CapabilityConfig_LblNormalityTest">Normality Test</sys:String>
+        <sys:String x:Key="CapabilityConfig_LblAlphaLevel">Alpha Level ( Significance α )</sys:String>
+        <sys:String x:Key="CapabilityConfig_GrpDefaults">Industry Default Reference Notes</sys:String>
+        <sys:String x:Key="CapabilityConfig_DefMinCap">• Minimum Capability (Cpk) = 1.33</sys:String>
+        <sys:String x:Key="CapabilityConfig_DefTargetCap">• Target Capability (Cpk) = 1.67</sys:String>
+        <sys:String x:Key="CapabilityConfig_DefMaxPpm">• Max Allowed PPM = 63.4</sys:String>
+        <sys:String x:Key="CapabilityConfig_DefAlpha">• Default Significance Alpha (α) = 0.05</sys:String>
+        <sys:String x:Key="CapabilityConfig_DescThresholds">Threshold values are used across analysis reports to generate suggestions, warning alerts, and process evaluation criteria.</sys:String>
+        <sys:String x:Key="CapabilityConfig_BtnRestore">Restore Defaults</sys:String>
+        <sys:String x:Key="CapabilityConfig_BtnOk">OK</sys:String>
+
+        <sys:String x:Key="Rep_Cap_DefaultStudyName">Process Capability Analysis</sys:String>
+        <sys:String x:Key="Rep_Title_ExecSummaryRecommendations">Executive Summary &amp; Recommendations</sys:String>
+        <sys:String x:Key="Rep_Msg_CapNoWarnings">[INFO] Process capability parameters evaluated successfully with no active performance warnings.</sys:String>
+        <sys:String x:Key="Rep_Fmt_SubgroupFallback">Subgroup {0}</sys:String>
+        <sys:String x:Key="Rep_Fmt_SubgroupTitle">Subgroup: {0}</sys:String>
+        <sys:String x:Key="Rep_Title_SubgroupRawData">Subgroup Raw Data Records</sys:String>
+
+        <sys:String x:Key="Rep_Title_CapIndices">Process Capability &amp; Performance Indices</sys:String>
+        <sys:String x:Key="Cap_Lbl_CpWithin">Cp Index (Within)</sys:String>
+        <sys:String x:Key="Cap_Lbl_PpOverall">Pp Index (Overall)</sys:String>
+        <sys:String x:Key="Cap_Lbl_CpkWithin">Cpk Index (Within)</sys:String>
+        <sys:String x:Key="Cap_Lbl_PpkOverall">Ppk Index (Overall)</sys:String>
+        <sys:String x:Key="Cap_Lbl_CpuUpper">Cpu Index (Upper)</sys:String>
+        <sys:String x:Key="Cap_Lbl_PpuUpper">Ppu Index (Upper)</sys:String>
+        <sys:String x:Key="Cap_Lbl_CplLower">Cpl Index (Lower)</sys:String>
+        <sys:String x:Key="Cap_Lbl_PplLower">Ppl Index (Lower)</sys:String>
+        <sys:String x:Key="Cap_Lbl_LowerSpecLimit">Lower Spec Limit (LSL)</sys:String>
+        <sys:String x:Key="Cap_Lbl_UpperSpecLimit">Upper Spec Limit (USL)</sys:String>
+
+        <sys:String x:Key="Rep_Title_CapDistribution">Process Distribution &amp; Defect Estimates</sys:String>
+        <sys:String x:Key="Cap_Lbl_TotalSampleSizeN">Total Sample Size (N)</sys:String>
+        <sys:String x:Key="Cap_Lbl_NumberOfSubgroupsK">Number of Subgroups (k)</sys:String>
+        <sys:String x:Key="Cap_Lbl_WithinEstimationMethod">Within Estimation Method</sys:String>
+        <sys:String x:Key="Cap_Lbl_ProcessMeanSymbol">Process Mean (μ)</sys:String>
+        <sys:String x:Key="Cap_Lbl_StdDevWithinSymbol">Std Dev (Within σ)</sys:String>
+        <sys:String x:Key="Cap_Lbl_StdDevOverallSymbol">Std Dev (Overall σ)</sys:String>
+        <sys:String x:Key="Cap_Lbl_Q1Pct">Q1 (25th Pct)</sys:String>
+        <sys:String x:Key="Cap_Lbl_MedianPct">Median (50th Pct)</sys:String>
+        <sys:String x:Key="Cap_Lbl_Q3Pct">Q3 (75th Pct)</sys:String>
+
+        <sys:String x:Key="Rep_Title_CapVisualizations">Process Capability Visualizations</sys:String>
+        <sys:String x:Key="Rep_Plot_CapHistogramFit">Histogram &amp; Capability Distribution Fit</sys:String>
+        <sys:String x:Key="Rep_Plot_SubgroupControlCharts">Subgroup Control Charts (X-Bar / R)</sys:String>
+        <sys:String x:Key="Rep_Plot_CapVsPerfScale">Capability vs Performance Index Scale</sys:String>
+        <sys:String x:Key="Rep_Fmt_CapabilityChart">Capability Chart {0}</sys:String>
+
+
+    <!--=========================-->
+    <!-- RQS translations -->
+    <!--=========================-->
+
+    <sys:String x:Key="Rqs_ViewTitle">RQSView</sys:String>
+    <sys:String x:Key="Rqs_Title">Relative Quality Score (RQS) Analysis</sys:String>
+    <sys:String x:Key="Rqs_BtnReport">Report</sys:String>
+    <sys:String x:Key="Rqs_BtnConfiguration">Configuration</sys:String>
+    <sys:String x:Key="Rqs_ReferenceDataset">Reference Dataset</sys:String>
+    <sys:String x:Key="Rqs_ComparisonDataset">Comparison Dataset</sys:String>
+    <sys:String x:Key="Rqs_BtnLoad">Load</sys:String>
+    <sys:String x:Key="Rqs_BtnSave">Save</sys:String>
+    <sys:String x:Key="Rqs_BtnGenerate">Generate</sys:String>
+    <sys:String x:Key="Rqs_BtnImportData">Import Data</sys:String>
+    <sys:String x:Key="Rqs_GridIndex">Index</sys:String>
+    <sys:String x:Key="Rqs_GridValue">Value</sys:String>
+    <sys:String x:Key="Rqs_BtnRunAnalysis">Run Analysis</sys:String>
+    <sys:String x:Key="Rqs_Score">Relative Quality Score</sys:String>
+    <sys:String x:Key="Rqs_ScoreTooltip">Quantifies the structural similarity between reference and comparison sample distributions.</sys:String>
+    <sys:String x:Key="Rqs_AdditionalInfo">Additional Metrics</sys:String>
+    <sys:String x:Key="Rqs_LargestContributor">Largest Contributor</sys:String>
+    <sys:String x:Key="Rqs_MaxQuantileError">Max Quantile Error</sys:String>
+    <sys:String x:Key="Rqs_MedianShift">Median Shift</sys:String>
+    <sys:String x:Key="Rqs_ChkReference">Reference Distribution</sys:String>
+    <sys:String x:Key="Rqs_ChkSample">Comparison Distribution</sys:String>
+    <sys:String x:Key="Rqs_ChkDiscrepancy">Distribution Discrepancy</sys:String>
+    <sys:String x:Key="Rqs_Recommendations">Recommendations</sys:String>
+
+        <!--RQS configuration-->
+        <sys:String x:Key="Rqs_ConfigTitle">RQS Configuration Settings</sys:String>
+        <sys:String x:Key="Rqs_ConfigBtnAdd">Add Quantile</sys:String>
+        <sys:String x:Key="Rqs_ConfigBtnRemove">Remove</sys:String>
+        <sys:String x:Key="Rqs_ConfigBtnClear">Clear All</sys:String>
+        <sys:String x:Key="Rqs_ConfigGammaValue">Gamma Value (γ):</sys:String>
+        <sys:String x:Key="Rqs_ConfigDefaultRuleTitle">Default Weighting Rule</sys:String>
+        <sys:String x:Key="Rqs_ConfigDefaultRuleFormula">w = p × (1 - p)</sys:String>
+        <sys:String x:Key="Rqs_ConfigDefaultRuleDesc">Quantile weights are dynamically computed based on variance weighting. You can customize weights manually in the table below.</sys:String>
+        <sys:String x:Key="Rqs_ConfigGridQuantile">Quantile (p)</sys:String>
+        <sys:String x:Key="Rqs_ConfigGridWeight">Weight (w)</sys:String>
+        <sys:String x:Key="Rqs_ConfigBtnRestore">Restore Defaults</sys:String>
+        <sys:String x:Key="Rqs_ConfigBtnOk">OK</sys:String>
+
+        <sys:String x:Key="Rep_Rqs_DefaultStudyName">Relative Quantile System (RQS) Analysis</sys:String>
+        <sys:String x:Key="Rep_Msg_RqsNoWarnings">[INFO] RQS evaluation completed with no active performance warnings.</sys:String>
+        <sys:String x:Key="Rep_Title_RqsRefRawData">Reference Raw Data Records</sys:String>
+        <sys:String x:Key="Rep_Title_RqsRefObservations">Reference Dataset Observations</sys:String>
+        <sys:String x:Key="Rep_Title_RqsCompRawData">Comparison Raw Data Records</sys:String>
+        <sys:String x:Key="Rep_Title_RqsCompObservations">Comparison Dataset Observations</sys:String>
+
+        <sys:String x:Key="Rep_Title_RqsCoreMetrics">RQS Core Metrics</sys:String>
+        <sys:String x:Key="Rqs_Lbl_RqsValue">RQS Value</sys:String>
+        <sys:String x:Key="Rqs_Lbl_CbiValue">CBI Value</sys:String>
+        <sys:String x:Key="Rqs_Lbl_ScaleReference">Scale Reference</sys:String>
+        <sys:String x:Key="Rqs_Lbl_GammaSymbol">Gamma (γ)</sys:String>
+
+        <sys:String x:Key="Rep_Title_RqsQuantileDef">Quantile System Definition</sys:String>
+        <sys:String x:Key="Rqs_Lbl_QuantileLevels">Quantile Levels</sys:String>
+        <sys:String x:Key="Rqs_Lbl_QuantileWeights">Quantile Weights</sys:String>
+
+        <sys:String x:Key="Rep_Title_RqsQuantileContrib">Quantile Contributions</sys:String>
+        <sys:String x:Key="Rqs_Lbl_MaxContribution">Max Contribution</sys:String>
+        <sys:String x:Key="Rqs_Lbl_AtLevel">At Level</sys:String>
+        <sys:String x:Key="Rqs_Lbl_ContributionPct">Contribution %</sys:String>
+
+        <sys:String x:Key="Rep_Title_RqsVisualizations">Relative Quantile System Visualizations</sys:String>
+        <sys:String x:Key="Rep_Plot_RqsQuantileComparison">Quantile Comparison Plot</sys:String>
+        <sys:String x:Key="Rep_Plot_RqsQuantileContribution">Quantile Contribution Plot</sys:String>
+        <sys:String x:Key="Rep_Fmt_RqsChart">RQS Chart {0}</sys:String>
+
+    <!--=========================-->
+    <!-- Trend translations -->
+    <!--=========================-->
+
+    <!--Trend analysis-->
+    <sys:String x:Key="Rqs_TrendMonitoringViewTitle">TrendMonitoringView</sys:String>
+    <sys:String x:Key="Rqs_TrendTitle">Trend Analysis &amp; Monitoring</sys:String>
+    <sys:String x:Key="Rqs_TrendPredictionHorizon">Prediction Horizon (Days):</sys:String>
+    <sys:String x:Key="Rqs_TrendBtnRunAnalysis">Run Analysis</sys:String>
+    <sys:String x:Key="Rqs_TrendCapRecsTitle">Capability Trend Recommendations</sys:String>
+    <sys:String x:Key="Rqs_TrendRqsRecsTitle">RQS Trend Recommendations</sys:String>
+    <sys:String x:Key="Rqs_TrendCapSectionTitle">Process Capability Trend Analysis</sys:String>
+    <sys:String x:Key="Rqs_TrendSpecLimits">Specification Limits</sys:String>
+    <sys:String x:Key="Rqs_TrendLsl">LSL</sys:String>
+    <sys:String x:Key="Rqs_TrendTarget">Target</sys:String>
+    <sys:String x:Key="Rqs_TrendUsl">USL</sys:String>
+    <sys:String x:Key="Rqs_TrendDataSourceTitle">Data Source Settings</sys:String>
+    <sys:String x:Key="Rqs_TrendBtnImportData">Import Data</sys:String>
+    <sys:String x:Key="Rqs_TrendBtnGenerate">Generate</sys:String>
+    <sys:String x:Key="Rqs_TrendGridHeaderDate">Date</sys:String>
+    <sys:String x:Key="Rqs_TrendGridHeaderMean">Mean (X̄)</sys:String>
+    <sys:String x:Key="Rqs_TrendGridHeaderStDev">StDev (s)</sys:String>
+    <sys:String x:Key="Rqs_TrendGridHeaderN">N</sys:String>
+    <sys:String x:Key="Rqs_TrendProcParams">Process Parameters (X̄ &amp; s)</sys:String>
+    <sys:String x:Key="Rqs_TrendMeanTrend">Mean Trend (X̄)</sys:String>
+    <sys:String x:Key="Rqs_TrendPredictedMean">Predicted Mean</sys:String>
+    <sys:String x:Key="Rqs_TrendAlpha">Alpha (α)</sys:String>
+    <sys:String x:Key="Rqs_TrendSlope">Slope (β)</sys:String>
+    <sys:String x:Key="Rqs_TrendRSquared">R-Squared</sys:String>
+    <sys:String x:Key="Rqs_TrendStDevTrend">StDev Trend (s)</sys:String>
+    <sys:String x:Key="Rqs_TrendPredictedStDev">Predicted StDev</sys:String>
+    <sys:String x:Key="Rqs_TrendAlphaLnS">Alpha ln(s)</sys:String>
+    <sys:String x:Key="Rqs_TrendSlopeLnS">Slope ln(s)</sys:String>
+    <sys:String x:Key="Rqs_TrendCapPredictions">Capability Predictions</sys:String>
+    <sys:String x:Key="Rqs_TrendPredictedIndexes">Predicted Indexes</sys:String>
+    <sys:String x:Key="Rqs_TrendPredictedPp">Predicted Pp</sys:String>
+    <sys:String x:Key="Rqs_TrendPredictedPpk">Predicted Ppk</sys:String>
+    <sys:String x:Key="Rqs_TrendPpkLowerBand">Ppk Lower Band</sys:String>
+    <sys:String x:Key="Rqs_TrendPpkUpperBand">Ppk Upper Band</sys:String>
+    <sys:String x:Key="Rqs_TrendPpkVariance">Ppk Variance</sys:String>
+    <sys:String x:Key="Rqs_TrendChkCpTrend">Cp Trend</sys:String>
+    <sys:String x:Key="Rqs_TrendChkCpkTrend">Cpk Trend</sys:String>
+    <sys:String x:Key="Rqs_TrendChkLimitsFill">Prediction Band</sys:String>
+    <sys:String x:Key="Rqs_TrendChkRegression">Regression Line</sys:String>
+    <sys:String x:Key="Rqs_TrendChkRecords">Historical Data</sys:String>
+    <sys:String x:Key="Rqs_TrendChkPrediction">Horizon Projection</sys:String>
+    <sys:String x:Key="Rqs_TrendChkProcessMean">Process Mean (X̄)</sys:String>
+    <sys:String x:Key="Rqs_TrendChkControlLimits">Control Limits (±3σ)</sys:String>
+    <sys:String x:Key="Rqs_TrendChkSpecLimits">Spec Limits (USL/LSL)</sys:String>
+    <sys:String x:Key="Rqs_TrendChkTargetLine">Target Line</sys:String>
+    <sys:String x:Key="Rqs_TrendRqsSectionTitle">Relative Quality Score (RQS) Trend Analysis</sys:String>
+    <sys:String x:Key="Rqs_TrendGridHeaderRqs">RQS Score</sys:String>
+    <sys:String x:Key="Rqs_TrendRqsStatsTitle">Statistical Summary &amp; Forecasting</sys:String>
+    <sys:String x:Key="Rqs_TrendSubGroupPrediction">Point Prediction</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelPredValue">Predicted RQS</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelPredVariance">Prediction Variance</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelPredLower">Lower Bound (95%)</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelPredUpper">Upper Bound (95%)</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelSlope">Slope Sensitivity</sys:String>
+    <sys:String x:Key="Rqs_TrendSubGroupModel">Linear Trend Model</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelSampleSize">Effective Sample Size</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelAlpha">Intercept (α)</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelBeta">Slope (β)</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelRSquared">R-Squared (R²)</sys:String>
+    <sys:String x:Key="Rqs_TrendSubGroupVariance">Variance Model</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelResidualVar">Residual Variance</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelVarAlpha">Variance Intercept</sys:String>
+    <sys:String x:Key="Rqs_TrendLabelVarBeta">Variance Slope</sys:String>
+
+        <!--Trend Configuration-->
+        <sys:String x:Key="TrendConfig_Title">Trend Analysis Configuration</sys:String>
+        <sys:String x:Key="TrendConfig_GrpGeneral">General Configuration</sys:String>
+        <sys:String x:Key="TrendConfig_LblHalfLife">Half-Life (Days)</sys:String>
+        <sys:String x:Key="TrendConfig_LblConfMultiplier">Confidence Multiplier (k)</sys:String>
+        <sys:String x:Key="TrendConfig_GrpThresholds">Statistical Thresholds Grid</sys:String>
+        <sys:String x:Key="TrendConfig_HdrCapability">Capability</sys:String>
+        <sys:String x:Key="TrendConfig_HdrRqs">RQS</sys:String>
+        <sys:String x:Key="TrendConfig_LblHighVariance">High Variance Limit</sys:String>
+        <sys:String x:Key="TrendConfig_LblHighSlope">High Slope Decay Limit</sys:String>
+        <sys:String x:Key="TrendConfig_LblMinEffSize">Minimum Effective Sample Size</sys:String>
+        <sys:String x:Key="TrendConfig_LblMinAcceptableThreshold">Minimum Acceptable Threshold</sys:String>
+        <sys:String x:Key="TrendConfig_LblTargetBenchmarkThreshold">Target Benchmark Threshold</sys:String>
+        <sys:String x:Key="TrendConfig_GrpDefaults">Reference Defaults</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultHalfLife">• Half-Life = 15 Days</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultConfMultiplier">• Confidence Multiplier (k) = 2.0</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultCapMinTarget">• Capability Min / Target = 1.33 / 1.67</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultRqsMinTarget">• RQS Min / Target = 0.70 / 0.90</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultMinEffSize">• Min. Eff. Sample Size = 10 (Strictly &gt; 3)</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultHighVarLimit">• High Variance Limit = 0.015</sys:String>
+        <sys:String x:Key="TrendConfig_TxtDefaultHighSlopeLimit">• High Slope Limit = 0.002 / day</sys:String>
+        <sys:String x:Key="TrendConfig_DescThresholds">Statistical thresholds define critical parameters for detecting high variance, significant slope degradation, and out-of-control conditions across monitoring periods.</sys:String>
+        <sys:String x:Key="TrendConfig_BtnRestore">Restore Defaults</sys:String>
+        <sys:String x:Key="TrendConfig_BtnOk">OK</sys:String>
+
+    <sys:String x:Key="Rep_Trend_DefaultStudyName">Trend &amp; Predictive Analysis</sys:String>
+    <sys:String x:Key="Rep_Msg_TrendNoWarnings">[INFO] Trend evaluation completed with no active performance warnings.</sys:String>
+    <sys:String x:Key="Rep_Title_TrendProcRecordsRef">Process Records Reference (Mean / StDev)</sys:String>
+    <sys:String x:Key="Rep_Title_TrendProcObservations">Process Observations</sys:String>
+    <sys:String x:Key="Rep_Title_TrendRqsRecordsRef">RQS Records Reference</sys:String>
+    <sys:String x:Key="Rep_Title_TrendRqsObservations">RQS Observations</sys:String>
+
+    <sys:String x:Key="Rep_Title_TrendMeanMetrics">Process Mean Trend Metrics (X̄)</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictedVariance">Predicted Variance</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictionLower">Prediction Lower</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictionUpper">Prediction Upper</sys:String>
+    <sys:String x:Key="Trend_Lbl_Beta">Beta (β)</sys:String>
+    <sys:String x:Key="Trend_Lbl_VarAlpha">Var Alpha</sys:String>
+    <sys:String x:Key="Trend_Lbl_VarBeta">Var Beta</sys:String>
+
+    <sys:String x:Key="Rep_Title_TrendCapDispersionMetrics">Process Capability &amp; Dispersion Metrics (Pp / Ppk)</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictedStDevSymbol">Predicted StDev (s)</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictedPpkVariance">Predicted Ppk Variance</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictedPpkLower">Predicted Ppk Lower</sys:String>
+    <sys:String x:Key="Trend_Lbl_PredictedPpkUpper">Predicted Ppk Upper</sys:String>
+    <sys:String x:Key="Trend_Lbl_LogStDevAlpha">Log-StDev Alpha (α)</sys:String>
+    <sys:String x:Key="Trend_Lbl_LogStDevBeta">Log-StDev Beta (β)</sys:String>
+    <sys:String x:Key="Trend_Lbl_LogStDevRSquared">Log-StDev R-Squared (R²)</sys:String>
+
+    <sys:String x:Key="Rep_Title_TrendRqsMetrics">RQS (Reference Quality Score) Trend Metrics</sys:String>
+
+    <sys:String x:Key="Rep_Title_TrendVisualizations">Trend Visualizations</sys:String>
+    <sys:String x:Key="Rep_Plot_TrendCapBehavior">Process Performance (Pp/Ppk) &amp; Behavior Trend</sys:String>
+    <sys:String x:Key="Rep_Plot_TrendRqs">RQS (Reference Quality Score) Trend</sys:String>
+    <sys:String x:Key="Rep_Fmt_TrendChart">Trend Chart {0}</sys:String>
+
+    <!--=========================-->
+    <!-- Suite translations -->
+    <!--=========================-->
+
+    <sys:String x:Key="Rqs_SuiteViewTitle">SuiteView</sys:String>
+    <sys:String x:Key="Rqs_SuiteTitle">Suite Analysis</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnReport">Report</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnConfig">Configuration</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnRun">Run Analysis</sys:String>
+    <sys:String x:Key="Rqs_SuiteModulesTitle">Active Study Modules</sys:String>
+    <sys:String x:Key="Rqs_SuiteModBasicStats">Basic Statistics</sys:String>
+    <sys:String x:Key="Rqs_SuiteModCapability">Capability Analysis</sys:String>
+    <sys:String x:Key="Rqs_SuiteModRqs">RQS Analysis</sys:String>
+    <sys:String x:Key="Rqs_SuiteModTrend">Trend Analysis</sys:String>
+    <sys:String x:Key="Rqs_SuiteParamsTitle">Global Parameters</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelLsl">LSL</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelUsl">USL</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelGageRR">Gage R&amp;R (%)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelLoggingDate">Logging Date</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredDay">Prediction Horizon (Days)</sys:String>
+    <sys:String x:Key="Rqs_SuiteInputsTitle">Dataset Inputs</sys:String>
+    <sys:String x:Key="Rqs_SuiteSampleDataTitle">Capability Sample Dataset</sys:String>
+    <sys:String x:Key="Rqs_SuiteToolTipSubgroupsK">Subgroups (k)</sys:String>
+    <sys:String x:Key="Rqs_SuiteToolTipSubgroupSizeN">Subgroup Size (n)</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnImportData">Import Data</sys:String>
+    <sys:String x:Key="Rqs_SuiteRqsRefTitle">RQS Reference Dataset</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnSetRows">Set Rows</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderIndex">Index</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderValue">Value</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnLoad">Load</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnSave">Save</sys:String>
+    <sys:String x:Key="Rqs_SuiteHistTrendTitle">Unified Trend History</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderDate">Date</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderMean">Mean</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderStDev">StDev</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderSize">Size</sys:String>
+    <sys:String x:Key="Rqs_SuiteGridHeaderRqs">RQS</sys:String>
+    <sys:String x:Key="Rqs_SuiteBtnDelete">Delete</sys:String>
+    <sys:String x:Key="Rqs_SuiteToolTipDeleteRecord">Delete Record</sys:String>
+    <sys:String x:Key="Rqs_SuiteSummaryTitle">Suite Summary Metrics</sys:String>
+    <sys:String x:Key="Rqs_SuiteSectionBasicStats">Basic Statistics</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardSampleInfo">Sample Information</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelSize">Sample Size</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelMinimum">Minimum</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelMaximum">Maximum</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardCentralTendency">Central Tendency</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelMean">Mean</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelMedian">Median</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardDistShape">Distribution Shape</sys:String>
+    <sys:String x:Key="Rqs_SuiteToolTipDistShapeHelp">Watch tutorial video</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelSkewness">Skewness</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelKurtosis">Kurtosis</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardDispersion">Dispersion &amp; Variation</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelVariance">Variance</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelStdDev">StDev</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelRange">Range</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardPercentiles">Percentiles</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelP10">P10</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelP50">P50</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelP90">P90</sys:String>
+    <sys:String x:Key="Rqs_SuiteSectionProcessCap">Process Capability</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardProcStats">Process Statistics</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelSampleSize">Sample Size</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelStDevWithin">StDev (Within)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelStDevOverall">StDev (Overall)</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardDefects">Defect Rates</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelObsDefects">Observed Defects</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPpmWithin">PPM (Within)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPpmOverall">PPM (Overall)</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardCapIndices">Capability Indices</sys:String>
+    <sys:String x:Key="Rqs_SuiteToolTipCapIndicesHelp">Watch Capability Indices tutorial</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelCp">Cp</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelCpk">Cpk</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPp">Pp</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPpk">Ppk</sys:String>
+    <sys:String x:Key="Rqs_SuiteSectionRqs">Relative Quality Score (RQS)</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardAnalysisStatus">Analysis Status</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelResult">Result</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelMedianShift">Median Shift</sys:String>
+    <sys:String x:Key="Rqs_SuiteCardQuantileDiagnostics">Quantile Diagnostics</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelTopContributor">Top Contributor</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelMaxError">Max Error</sys:String>
+    <sys:String x:Key="Rqs_SuiteSectionTrendForecasting">Trend Forecasting &amp; Process Behavior</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictionHorizonPrefix">Prediction Horizon: </sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictionHorizonSuffix"> Days</sys:String>
+    <sys:String x:Key="Rqs_SuiteHeaderProcessPerfTrend">Process Performance Trend (Pp / Ppk)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictedPp">Predicted Pp</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictedPpk">Predicted Ppk</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPpkBand">Ppk Band [Lower, Upper]</sys:String>
+    <sys:String x:Key="Rqs_SuiteHeaderMeanModel">Mean Model (X̄)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictedMean">Predicted Mean</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelAlpha">Alpha (α)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelSlope">Slope (β)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelRSquared">R-Squared</sys:String>
+    <sys:String x:Key="Rqs_SuiteHeaderStDevModel">StDev Model ln(s)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictedStDev">Predicted StDev</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelAlphaLnS">Alpha ln(s)</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelSlopeLnS">Slope ln(s)</sys:String>
+    <sys:String x:Key="Rqs_SuiteHeaderRqsQualityIndexTrend">RQS Quality Index Trend</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelPredictedRqs">Predicted RQS</sys:String>
+    <sys:String x:Key="Rqs_SuiteLabelRqsBand">RQS Band [Lower, Upper]</sys:String>
+    <sys:String x:Key="Rqs_SuiteHeaderRqsModel">RQS Model</sys:String>
+    <sys:String x:Key="Rqs_SuiteSystemRecsTitle">System Recommendations</sys:String>
+    <sys:String x:Key="Rqs_SuiteChartsMainTitle">Visual Analytics &amp; Charts</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkMean">Mean</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkMedian">Median</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkLsl">LSL</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkUsl">USL</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkKde">KDE</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkNormalDist">Normal Fit</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkShowQ1">Q1</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkShowMean">Mean</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkShowMedian">Median</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkShowQ3">Q3</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkRefDist">Reference</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkCompDist">Comparison</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkDiscrepancies">Discrepancy</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkViewCp">Pp</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkViewCpk">Ppk</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkLimitsFill">Intervals</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkHistRecords">History</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkRegLine">Regression</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkFutureProj">Prediction</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkControlLimits">Control Limits (±3σ)</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkProcessMean">Process Mean</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkSpecLimits">Spec Limits</sys:String>
+    <sys:String x:Key="Rqs_SuiteChkTarget">Target</sys:String>
+
+        <!-- Configuration -->
+        <sys:String x:Key="Rqs_SuiteConfigTabCapability">Capability Settings</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigGrpCapBenchmarks">Capability Benchmarks &amp; Tolerances</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigLblMinCapThreshold">Minimum Capability Threshold (Cpk)</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigLblTargetCapThreshold">Target Capability Threshold (Cpk)</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigLblMaxAllowedPpm">Maximum Allowed PPM</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigGrpNormalitySettings">Normality Verification Settings</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigLblAutoNormalityCheck">Automatic Normality Check</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigLblNormalityTestEngine">Normality Test Engine</sys:String>
+        <sys:String x:Key="Rqs_SuiteConfigLblSignificanceLevel">Significance Level (Alpha α)</sys:String>
+
+        <!-- Tab 2: Quantile Settings -->
+        <sys:String x:Key="Rqs_SuiteConfigTabQuantileSettings">Quantile Settings (RQS)</sys:String>
+
+    <sys:String x:Key="Rep_Suite_DefaultStudyName">Statistical Suite Analysis</sys:String>
+    <sys:String x:Key="Rep_Msg_SuiteNoWarnings">[INFO] Comprehensive suite evaluation completed with no active performance warnings.</sys:String>
+
+    <sys:String x:Key="Rep_Title_SuiteBasicCoreMetrics">Basic Statistics Core Metrics</sys:String>
+    <sys:String x:Key="Suite_Lbl_StdDeviationSymbol">Std Deviation (σ)</sys:String>
+    <sys:String x:Key="Suite_Lbl_VarianceSymbol">Variance (σ²)</sys:String>
+    <sys:String x:Key="Suite_Lbl_Percentile5">Percentile 5 (P5)</sys:String>
+    <sys:String x:Key="Suite_Lbl_Percentile95">Percentile 95 (P95)</sys:String>
+    <sys:String x:Key="Rep_Title_SuiteBasicInputRecords">Basic Statistics Input Records</sys:String>
+    <sys:String x:Key="Rep_Title_SuiteBasicObservations">Basic Statistics Observations</sys:String>
+    <sys:String x:Key="Rep_Title_SuiteBasicVisualizations">Basic Statistics Visualizations</sys:String>
+    <sys:String x:Key="Rep_Plot_BoxPlot">Box Plot</sys:String>
+
+    <sys:String x:Key="Rep_Title_SuiteCapRawData">Capability Raw Data Records</sys:String>
+
+    <sys:String x:Key="Rep_Title_SuiteRqsCoreMetrics">RQS Core Metrics &amp; Contributions</sys:String>
+    <sys:String x:Key="Rep_Title_SuiteRqsRefRawData">RQS Reference Raw Data Records</sys:String>
+    <sys:String x:Key="Rep_Title_SuiteRqsCompRawData">RQS Comparison Raw Data Records</sys:String>
+
+    <sys:String x:Key="Rep_Title_SuiteTrendProcConfig">Process Trend Configuration &amp; Specification Limits</sys:String>
+    <sys:String x:Key="Suite_Lbl_PredictionHorizon">Prediction Horizon</sys:String>
+    <sys:String x:Key="Rep_Fmt_Days">{0} Days</sys:String>
+    <sys:String x:Key="Suite_Lbl_BaseDate">Base Date</sys:String>
+    <sys:String x:Key="Suite_Lbl_PredictionDate">Prediction Date</sys:String>
+    <sys:String x:Key="Suite_Lbl_TargetValue">Target Value</sys:String>
+
+    <sys:String x:Key="Rep_Fmt_PlotFallback">Plot {0}</sys:String>
+
+
+    <!--=========================-->
+    <!-- Study translations -->
+    <!--=========================-->
+
+    <sys:String x:Key="StudyInfo_ExpanderHeader">Study Information</sys:String>
+    <sys:String x:Key="StudyInfo_SecGeneral">General Details</sys:String>
+    <sys:String x:Key="StudyInfo_LblOrgName">Organization Name</sys:String>
+    <sys:String x:Key="StudyInfo_LblDeptName">Department / Area</sys:String>
+    <sys:String x:Key="StudyInfo_LblStudyName">Study Name</sys:String>
+    <sys:String x:Key="StudyInfo_LblAnalysisDate">Analysis Date</sys:String>
+    <sys:String x:Key="StudyInfo_LblResponsible">Responsible</sys:String>
+    <sys:String x:Key="StudyInfo_LblProject">Project / Process</sys:String>
+
+    <sys:String x:Key="StudyInfo_SecTechnical">Technical Parameters</sys:String>
+    <sys:String x:Key="StudyInfo_LblCharacteristic">Characteristic</sys:String>
+    <sys:String x:Key="StudyInfo_LblUnits">Units</sys:String>
+    <sys:String x:Key="StudyInfo_LblInstrument">Instrument Used</sys:String>
+    <sys:String x:Key="StudyInfo_LblResolution">Resolution</sys:String>
+
+    <sys:String x:Key="StudyInfo_LblNotes">Study Notes</sys:String>
+
+    <sys:String x:Key="StudyInfo_BtnSaveGen">Save General</sys:String>
+    <sys:String x:Key="StudyInfo_BtnLoadGen">Load General</sys:String>
+    <sys:String x:Key="StudyInfo_BtnLoadTech">Load Tech</sys:String>
+    <sys:String x:Key="StudyInfo_BtnSaveTech">Save Tech</sys:String>
+
+    <!--=========================-->
+    <!-- Auditor Mode -->
+    <!--=========================-->
+
+    <sys:String x:Key="Auditor_Title">Auditor Mode</sys:String>
+    <sys:String x:Key="Auditor_LabelNormLanguage">Norm Language</sys:String>
+    <sys:String x:Key="Auditor_BtnAddNorm">Add norm</sys:String>
+    <sys:String x:Key="Auditor_TitleExtractedContent">Extracted Content</sys:String>
+    <sys:String x:Key="Auditor_TxtDropPdf">Drop PDF</sys:String>
+    <sys:String x:Key="Auditor_TxtDropPdfSub">or click 'Add norm' to browse</sys:String>
+    <sys:String x:Key="Auditor_TxtNoActivePoint">No active inspection point</sys:String>
+    <sys:String x:Key="Auditor_BtnPrevReview">◀ Prev Review</sys:String>
+    <sys:String x:Key="Auditor_BtnNextReview">Next Review ▶</sys:String>
+    <sys:String x:Key="Auditor_HeaderExtractedClause">Extracted Clause View</sys:String>
+    <sys:String x:Key="Auditor_HeaderOriginalPdf">Original PDF Document</sys:String>
+    <sys:String x:Key="Auditor_TitleNormsSaved">Norms Saved</sys:String>
+    <sys:String x:Key="Auditor_LabelSelectExtractionType">Select extraction type</sys:String>
+    <sys:String x:Key="Auditor_RadioIsoStyle">ISO Style</sys:String>
+    <sys:String x:Key="Auditor_RadioSop">SOP</sys:String>
+    <sys:String x:Key="Auditor_RadioComingSoon">(coming soon)</sys:String>
+    <sys:String x:Key="Auditor_TitleRegisterExtraction">Register Extraction</sys:String>
+    <sys:String x:Key="Auditor_LabelApproverName">Approver Name</sys:String>
+    <sys:String x:Key="Auditor_LabelSignatureImage">Signature Image</sys:String>
+    <sys:String x:Key="Auditor_TxtNoImageAttached">No image attached...</sys:String>
+    <sys:String x:Key="Auditor_BtnUpload">Upload</sys:String>
+    <sys:String x:Key="Auditor_BtnExtract">Extract</sys:String>
+    <sys:String x:Key="Auditor_BtnSave">Save</sys:String>
+
+
+    <!--=========================================-->
+    <!-- Equipment & Methods Catalog Window      -->
+    <!--=========================================-->
+
+    <sys:String x:Key="Catalog_WindowTitle">Equipment &amp; Methods Catalog</sys:String>
+    <sys:String x:Key="Catalog_LblResolution">Resolution: </sys:String>
+    <sys:String x:Key="Catalog_LblNextCal">Next Cal: </sys:String>
+    <sys:String x:Key="Catalog_LblCert">Certificate: </sys:String>
+    <sys:String x:Key="Catalog_LblBody">Accreditation: </sys:String>
+    <sys:String x:Key="Catalog_LblMethodology">Methodology: </sys:String>
+    <sys:String x:Key="Catalog_TabInstruments">Instruments &amp; Equipment</sys:String>
+    <sys:String x:Key="Catalog_TabCorrectiveActions">Corrective Actions (CAPA)</sys:String>
+    <sys:String x:Key="Catalog_BtnAddNew">+ Add New</sys:String>
+    <sys:String x:Key="Catalog_FormEquipmentId">Equipment / Asset ID</sys:String>
+    <sys:String x:Key="Catalog_FormInstrumentName">Instrument Name / Description</sys:String>
+    <sys:String x:Key="Catalog_FormInstrumentType">Instrument Type</sys:String>
+    <sys:String x:Key="Catalog_TypeCaliper">Caliper / Micrometer</sys:String>
+    <sys:String x:Key="Catalog_TypeManometer">Pressure Gauge / Manometer</sys:String>
+    <sys:String x:Key="Catalog_TypeBalance">Scale / Balance</sys:String>
+    <sys:String x:Key="Catalog_TypeThermometer">Thermometer / Temperature Sensor</sys:String>
+    <sys:String x:Key="Catalog_TypeMultimeter">Multimeter / Electrical Meter</sys:String>
+    <sys:String x:Key="Catalog_TypeOtherCustom">Other / Custom Instrument</sys:String>
+    <sys:String x:Key="Catalog_FormResolution">Resolution</sys:String>
+    <sys:String x:Key="Catalog_FormUnits">Measurement Units</sys:String>
+    <sys:String x:Key="Catalog_FormCalibrationCertificate">Calibration Certificate No.</sys:String>
+    <sys:String x:Key="Catalog_FormCalibrationStatus">Calibration Status</sys:String>
+    <sys:String x:Key="Catalog_StatusValid">Valid</sys:String>
+    <sys:String x:Key="Catalog_StatusDueSoon">Due Soon</sys:String>
+    <sys:String x:Key="Catalog_StatusExpired">Expired</sys:String>
+    <sys:String x:Key="Catalog_StatusMaintenance">In Maintenance</sys:String>
+    <sys:String x:Key="Catalog_FormAccreditationBody">Accreditation Body / Lab</sys:String>
+    <sys:String x:Key="Catalog_FormNextCalibrationDate">Next Calibration Date</sys:String>
+    <sys:String x:Key="Catalog_FormCapaId">CAPA / Record ID</sys:String>
+    <sys:String x:Key="Catalog_FormActionName">Action Title / Name</sys:String>
+    <sys:String x:Key="Catalog_FormTargetCategory">Target Category</sys:String>
+    <sys:String x:Key="Catalog_FormRootCauseMethodology">Root Cause Methodology</sys:String>
+    <sys:String x:Key="Catalog_FormDescription">Description / Non-Conformity</sys:String>
+    <sys:String x:Key="Catalog_FormStandardActionTemplate">Standard Action Template</sys:String>
+    <sys:String x:Key="Catalog_BtnDelete">Delete</sys:String>
+    <sys:String x:Key="Catalog_BtnCancel">Cancel</sys:String>
+    <sys:String x:Key="Catalog_BtnSaveItem">Save Item</sys:String>
+    <!-- Catalog Search & Filter Labels -->
+    <sys:String x:Key="Catalog_WatermarkSearch">Search by ID, name, type, or category...</sys:String>
+    <sys:String x:Key="Catalog_LblTargetCategory">Target Category</sys:String>
+    <sys:String x:Key="Catalog_LblMethodologyFilter">Root Cause Methodology</sys:String>
+
+    <!--=========================-->
+    <!-- Instrument Selection window -->
+    <!--=========================-->
+
+    <!-- Window & Headers -->
+    <sys:String x:Key="Title_InstrumentSelection">Select Instrument from Catalog</sys:String>
+    <sys:String x:Key="Header_SelectCatalogInstrument">Select Catalog Instrument</sys:String>
+
+    <!-- Search & Filters -->
+    <sys:String x:Key="Watermark_SearchInstruments">Search by Equipment ID or Name...</sys:String>
+    <sys:String x:Key="Btn_Reset">🔄 Reset</sys:String>
+    <sys:String x:Key="ToolTip_ClearFilters">Clear all filters</sys:String>
+    <sys:String x:Key="Btn_ManageCatalog">Manage Catalog...</sys:String>
+    <sys:String x:Key="Lbl_Type">Type</sys:String>
+    <sys:String x:Key="Lbl_CalibrationStatus">Calibration Status</sys:String>
+    <sys:String x:Key="Lbl_Units">Units</sys:String>
+
+    <!-- DataGrid Column Headers -->
+    <sys:String x:Key="Col_EquipmentId">Equipment ID</sys:String>
+    <sys:String x:Key="Col_InstrumentName">Instrument Name</sys:String>
+    <sys:String x:Key="Col_Type">Type</sys:String>
+    <sys:String x:Key="Col_Resolution">Resolution</sys:String>
+    <sys:String x:Key="Col_Units">Units</sys:String>
+    <sys:String x:Key="Col_Status">Status</sys:String>
+
+    <!-- Action Buttons -->
+    <sys:String x:Key="Btn_SelectInstrument">Select Instrument</sys:String>
+
+    <!-- Filter Options & Dialog Messages -->
+    <sys:String x:Key="Filter_All">All</sys:String>
+    <sys:String x:Key="Title_NoSelection">No Selection</sys:String>
+    <sys:String x:Key="Msg_NoInstrumentSelected">Please select an instrument from the list.</sys:String>
+
+    <!--=========================-->
+    <!-- R&R Study -->
+    <!--=========================-->
+
+    <sys:String x:Key="RR_ViewTitle">GageRRView</sys:String>
+    <sys:String x:Key="RR_Title">Gage R&amp;R Study (ANOVA)</sys:String>
+    <sys:String x:Key="RR_ToolTip_Configuration">Configure Gage R&amp;R Parameters</sys:String>
+    <sys:String x:Key="RR_StudySpecs">Study Specifications</sys:String>
+    <sys:String x:Key="RR_GageType">Gage Type</sys:String>
+    <sys:String x:Key="RR_LSL">LSL</sys:String>
+    <sys:String x:Key="RR_USL">USL</sys:String>
+    <sys:String x:Key="RR_DataMatrixSetup">Data Matrix Setup</sys:String>
+    <sys:String x:Key="RR_Operators">Operators</sys:String>
+    <sys:String x:Key="RR_Parts">Parts</sys:String>
+    <sys:String x:Key="RR_Replicates">Replicates</sys:String>
+    <sys:String x:Key="RR_BtnGenerateSheets">Generate Sheets</sys:String>
+    <sys:String x:Key="RR_OperatorDataSheet">Operator Data Sheet</sys:String>
+    <sys:String x:Key="RR_SelectOperator">Select Operator</sys:String>
+    <sys:String x:Key="RR_RenameOperator">Rename Operator</sys:String>
+    <sys:String x:Key="RR_BtnImportData">Import Data</sys:String>
+    <sys:String x:Key="RR_BtnRunAnalysis">Run Analysis</sys:String>
+    <sys:String x:Key="RR_SummaryMetrics">Summary Metrics</sys:String>
+    <sys:String x:Key="RR_GageRR">Gage R&amp;R (%GRR)</sys:String>
+    <sys:String x:Key="RR_PercentTotalVar">% Total Var</sys:String>
+    <sys:String x:Key="RR_PercentTolerance">% Tolerance</sys:String>
+    <sys:String x:Key="RR_Repeatability">Repeatability (%EV)</sys:String>
+    <sys:String x:Key="RR_Reproducibility">Reproducibility (%AV)</sys:String>
+    <sys:String x:Key="RR_PartToPart">Part-to-Part (%PV)</sys:String>
+    <sys:String x:Key="RR_Ndc">Distinct Categories (ndc)</sys:String>
+    <sys:String x:Key="RR_NdcTotalVar">ndc (Total Var)</sys:String>
+    <sys:String x:Key="RR_NdcTolerance">ndc (Tolerance)</sys:String>
+    <sys:String x:Key="RR_TotalSdInteraction">Total SD &amp; Interaction</sys:String>
+    <sys:String x:Key="RR_TotalSd">Total SD</sys:String>
+    <sys:String x:Key="RR_Interaction">Interaction</sys:String>
+    <sys:String x:Key="RR_VarianceComponents">Variance Components</sys:String>
+    <sys:String x:Key="RR_ColSource">Source</sys:String>
+    <sys:String x:Key="RR_ColVarComp">VarComp</sys:String>
+    <sys:String x:Key="RR_ColPercentContribution">% Contribution</sys:String>
+    <sys:String x:Key="RR_ColStdDev">StdDev</sys:String>
+    <sys:String x:Key="RR_ColStudyVar">StudyVar</sys:String>
+    <sys:String x:Key="RR_ColPercentStudyVar">% StudyVar</sys:String>
+    <sys:String x:Key="RR_ColPercentTolerance">% Tolerance</sys:String>
+    <sys:String x:Key="RR_AnovaTable">Two-Way ANOVA Table</sys:String>
+    <sys:String x:Key="RR_ColDF">DF</sys:String>
+    <sys:String x:Key="RR_ColSS">SS</sys:String>
+    <sys:String x:Key="RR_ColMS">MS</sys:String>
+    <sys:String x:Key="RR_ColFValue">F-Value</sys:String>
+    <sys:String x:Key="RR_ColPValue">P-Value</sys:String>
+    <sys:String x:Key="RR_VisibleOperators">Visible Operators:</sys:String>
+    <sys:String x:Key="RR_ChartComponentsVariation">Components of Variation</sys:String>
+    <sys:String x:Key="RR_ChartControlCharts">Control Charts (R &amp; X-Bar)</sys:String>
+    <sys:String x:Key="RR_ChartInteraction">Operator * Part Interaction</sys:String>
+    <sys:String x:Key="RR_ChartPartBoxplots">Part Measurement Boxplots (by Operator)</sys:String>
+    <sys:String x:Key="RR_Recommendations">Recommendations</sys:String>
+
+        <!-- Configuration -->
+        <sys:String x:Key="Title_GageRRConfiguration">Gage R&amp;R Configuration</sys:String>
+        <sys:String x:Key="Header_GageRRConfiguration">Gage R&amp;R Study Configurations</sys:String>
+        <sys:String x:Key="Lbl_InteractionPolicy">Interaction Pooling Policy</sys:String>
+        <sys:String x:Key="Lbl_AlphaPooling">Alpha Level for Pooling (α)</sys:String>
+        <sys:String x:Key="Lbl_Multiplier">Study Variation Multiplier (k)</sys:String>
+        <sys:String x:Key="Lbl_TargetThreshold">Target %GRR Threshold</sys:String>
+        <sys:String x:Key="Lbl_MinimumThreshold">Maximum Acceptable %GRR Threshold</sys:String>
+        <sys:String x:Key="Btn_RestoreDefaults">Restore Defaults</sys:String>
+        <sys:String x:Key="Btn_OK">OK</sys:String>
+
+    <sys:String x:Key="Rep_RR_DefaultStudyName">Gage Repeatability &amp; Reproducibility Analysis</sys:String>
+    <sys:String x:Key="Rep_Msg_RRNoWarnings">[INFO] Gage R&amp;R evaluation completed successfully with no active measurement system warnings.</sys:String>
+
+    <sys:String x:Key="RR_ColPart">Part</sys:String>
+    <sys:String x:Key="Rep_Fmt_RRTrial">Trial {0}</sys:String>
+    <sys:String x:Key="Rep_Fmt_RROperatorTitle">Operator: {0}</sys:String>
+    <sys:String x:Key="Rep_Title_RRMeasurementRecords">Measurement Records by Operator &amp; Repetitions</sys:String>
+
+    <sys:String x:Key="Rep_Title_RRSummaryDiscrimination">Gage R&amp;R Summary &amp; Process Discrimination</sys:String>
+    <sys:String x:Key="RR_Lbl_StudyModelType">Study Model Type</sys:String>
+    <sys:String x:Key="RR_Lbl_AcceptanceStatus">Acceptance Status</sys:String>
+    <sys:String x:Key="RR_Lbl_PercentGrrStudyVar">%GRR (Study Var)</sys:String>
+    <sys:String x:Key="RR_Lbl_PercentGrr95Ci">%GRR (95% CI)</sys:String>
+    <sys:String x:Key="RR_Lbl_TotalGageRrStdDev">Total Gage R&amp;R StdDev</sys:String>
+    <sys:String x:Key="RR_Lbl_PartToPartStdDev">Part-to-Part StdDev</sys:String>
+    <sys:String x:Key="RR_Lbl_TotalStdDev">Total StdDev</sys:String>
+    <sys:String x:Key="RR_Lbl_NdcTotalVar">NDC (Total Var)</sys:String>
+    <sys:String x:Key="RR_Lbl_NdcTolerance">NDC (Tolerance)</sys:String>
+    <sys:String x:Key="RR_Lbl_TargetThresholdGrr">Target Threshold (%GRR)</sys:String>
+    <sys:String x:Key="RR_Lbl_MinimumThresholdGrr">Minimum Threshold (%GRR)</sys:String>
+    <sys:String x:Key="RR_Lbl_SigmaMultiplier">Sigma Multiplier (k)</sys:String>
+
+    <sys:String x:Key="Rep_Title_RRVarianceComponents">Variance Components &amp; Study Variation Breakdown</sys:String>
+    <sys:String x:Key="Rep_Title_RRAiagMsaVarComp">AIAG MSA Variation Components</sys:String>
+    <sys:String x:Key="RR_ColPercentContribShort">%Contrib</sys:String>
+
+    <sys:String x:Key="Rep_Title_RRAnovaPooled">Two-Way ANOVA Table (Pooled Interaction)</sys:String>
+    <sys:String x:Key="Rep_Title_RRAnovaUnpooled">Two-Way ANOVA Table (Unpooled Model)</sys:String>
+    <sys:String x:Key="Rep_Title_RRAnovaResults">Analysis of Variance Results</sys:String>
+
+    <sys:String x:Key="Rep_Title_RRGraphicalAnalysis">Gage R&amp;R Graphical Analysis</sys:String>
+    <sys:String x:Key="Rep_Plot_RRRangeChart">Subgroup Range Chart (R Chart by Operator)</sys:String>
+    <sys:String x:Key="Rep_Plot_RRInteractionPlot">Operator × Part Interaction Plot</sys:String>
+    <sys:String x:Key="Rep_Plot_RRMeanChart">Subgroup Mean Chart (X-Bar Chart by Operator)</sys:String>
+    <sys:String x:Key="Rep_Plot_RRPartBoxplots">Part Distribution &amp; Boxplots</sys:String>
+    <sys:String x:Key="Rep_Fmt_RRChart">Gage R&amp;R Chart {0}</sys:String>
+
+
+    <!--=========================-->
+    <!-- Data Import -->
+    <!--=========================-->
+
+    <sys:String x:Key="DataImport_Title">Data Extractor</sys:String>
+    <sys:String x:Key="DataImport_HeaderTitle">Data Extractor</sys:String>
+    <sys:String x:Key="DataImport_BtnImportData">Import Data</sys:String>
+    <sys:String x:Key="DataImport_TitleExtractedData">Extracted data</sys:String>
+    <sys:String x:Key="DataImport_TxtDropFileHere">Drop Data File Here</sys:String>
+    <sys:String x:Key="DataImport_TxtBrowsePrompt">or click 'Import Data' to browse</sys:String>
+    <sys:String x:Key="DataImport_TxtDatasetInfo">Drop CSV/XLSX file here or click 'Import Data' to select.</sys:String>
+    <sys:String x:Key="DataImport_TitleExtractionOptions">Extraction options</sys:String>
+    <sys:String x:Key="DataImport_LabelTableConfig">Table Configuration</sys:String>
+    <sys:String x:Key="DataImport_ChkHasHeaders">First row as Headers</sys:String>
+    <sys:String x:Key="DataImport_ChkTranspose">Transpose data</sys:String>
+    <sys:String x:Key="DataImport_LabelFactorMapping">Factor Column Mapping</sys:String>
+    <sys:String x:Key="DataImport_BtnAccept">Accept</sys:String>
+    <sys:String x:Key="DataImport_BtnCancel">Cancel</sys:String>
+
+    <!--=========================-->
+    <!-- Auditor Mode -->
+    <!--=========================-->
+
+    <sys:String x:Key="Defense_Title">Defense Redactor</sys:String>
+    <sys:String x:Key="Defense_HeaderTitle">Defense Redactor</sys:String>
+    <sys:String x:Key="Defense_LabelNormLanguage">Norm Language</sys:String>
+    <sys:String x:Key="Defense_BtnAuditorMode">🔍 Auditor Mode</sys:String>
+    <sys:String x:Key="Defense_TitleRedactor">Defense Document Redactor</sys:String>
+    <sys:String x:Key="Defense_TitleNormSelection">Norm Selection</sys:String>
+    <sys:String x:Key="Defense_LabelRelevantSentences">Relevant Sentences</sys:String>
+    <sys:String x:Key="Defense_BtnLoadTemplate">Load Template (coming soon)</sys:String>
+    <sys:String x:Key="Defense_LabelApproverName">Approver Name</sys:String>
+    <sys:String x:Key="Defense_LabelSignatureImage">Signature Image</sys:String>
+    <sys:String x:Key="Defense_TxtNoImageAttached">No image attached...</sys:String>
+    <sys:String x:Key="Defense_BtnUpload">Upload</sys:String>
+    <sys:String x:Key="Defense_BtnInclude">Include</sys:String>
+
+
+
+    <!-- Report Window CAPA Trigger -->
+    <sys:String x:Key="RepWin_BtnCreateCapa">Generate Corrective Action</sys:String>
+    <sys:String x:Key="Rep_CapaCreatedTitle">Corrective Action Generated</sys:String>
+    <sys:String x:Key="Rep_CapaCreatedMsg">Corrective action {0} has been registered and linked to this study.</sys:String>
+
+    <!-- Corrective Action Card & Filter Labels -->
+    <sys:String x:Key="Catalog_StatusOpen">Open</sys:String>
+    <sys:String x:Key="Catalog_StatusCompleted">Completed</sys:String>
+    <sys:String x:Key="Catalog_LblCapaStatusFilter">Status</sys:String>
+    <sys:String x:Key="Catalog_LblInstrumentId">Instrument:</sys:String>
+    <sys:String x:Key="Catalog_LblActivationDate">Activated:</sys:String>
+    <sys:String x:Key="Catalog_LblCutOffDate">Cut-Off:</sys:String>
+
+    <!-- Corrective Action Flyout Form Labels -->
+    <sys:String x:Key="Catalog_FormFixedId">Internal ID</sys:String>
+    <sys:String x:Key="Catalog_FormExternalId">External ID (Optional)</sys:String>
+    <sys:String x:Key="Catalog_FormStudyOriginId">Study Origin ID</sys:String>
+    <sys:String x:Key="Catalog_FormInstrumentId">Instrument ID</sys:String>
+    <sys:String x:Key="Catalog_FormActivationDate">Activation Date</sys:String>
+    <sys:String x:Key="Catalog_FormCutOffDate">Cut-Off Date</sys:String>
+    <sys:String x:Key="Catalog_FormTriggerEvent">Trigger Event</sys:String>
+    <sys:String x:Key="Catalog_FormActionTaken">Action Taken</sys:String>
+    <sys:String x:Key="Catalog_FormEffectivenessVerification">Effectiveness Verification</sys:String>
+
+    <sys:String x:Key="Catalog_LblActionTypeFilter">Action Type</sys:String>
+    <sys:String x:Key="Catalog_FormActionType">Action Type</sys:String>
+    <sys:String x:Key="Catalog_ActionType_Corrective">Corrective</sys:String>
+    <sys:String x:Key="Catalog_ActionType_Preventive">Preventive</sys:String>
+
+    <!-- Report Window Actions Panel -->
+    <sys:String x:Key="RepWin_ActionsSection">Actions</sys:String>
+    <sys:String x:Key="RepWin_BtnCreateCorrective">Corrective Action</sys:String>
+    <sys:String x:Key="RepWin_BtnCreatePreventive">Preventive Action</sys:String>
+
+    <!-- Report Window Action Notifications -->
+    <sys:String x:Key="Rep_CorrectiveCreatedTitle">Corrective Action Created</sys:String>
+    <sys:String x:Key="Rep_CorrectiveCreatedMsg">Corrective action {0} has been registered and linked to this study.</sys:String>
+    <sys:String x:Key="Rep_PreventiveCreatedTitle">Preventive Action Created</sys:String>
+    <sys:String x:Key="Rep_PreventiveCreatedMsg">Preventive action {0} has been registered and linked to this study.</sys:String>
+    <sys:String x:Key="Rep_ActionExistsTitle">Action Already Registered</sys:String>
+    <sys:String x:Key="Rep_ActionExistsMsg">An action ({0}) of this type is already linked to this study.</sys:String>
+
+    <!-- Defense Window Payload Categories -->
+    <sys:String x:Key="Defense_PayloadCategoriesHeader">Payload Categories</sys:String>
+    <sys:String x:Key="Defense_CatStatistical">Statistical Analysis (Included)</sys:String>
+    <sys:String x:Key="Defense_CatSoftware">Software Status (Included)</sys:String>
+    <sys:String x:Key="Defense_CatMeasurement">Measurement Context</sys:String>
+    <sys:String x:Key="Defense_CatCorrective">Corrective / Preventive Action</sys:String>
+    <sys:String x:Key="Defense_BtnSelectCapa">Select Action...</sys:String>
+    <sys:String x:Key="Defense_TipClearCapa">Clear selected action</sys:String>
+
+    <!-- Corrective Action Selection Modal -->
+    <sys:String x:Key="Title_CapaSelection">Select Corrective / Preventive Action</sys:String>
+    <sys:String x:Key="Header_SelectCatalogCapa">Select Action from Catalog</sys:String>
+    <sys:String x:Key="Watermark_SearchCapas">Search by CAPA ID, Origin Study, Instrument, Methodology...</sys:String>
+    <sys:String x:Key="Col_CapaId">CAPA ID</sys:String>
+    <sys:String x:Key="Col_ActionType">Type</sys:String>
+    <sys:String x:Key="Col_OriginStudy">Origin Study</sys:String>
+    <sys:String x:Key="Col_Instrument">Instrument</sys:String>
+    <sys:String x:Key="Col_Methodology">Methodology</sys:String>
+    <sys:String x:Key="Col_CutOffDate">Cut-Off Date</sys:String>
+    <sys:String x:Key="Btn_SelectCapa">Select Action</sys:String>
+    <sys:String x:Key="Msg_NoCapaSelected">Please select an action from the list.</sys:String>
+    <sys:String x:Key="Catalog_Methodology_Other">Other</sys:String>
+    <sys:String x:Key="Catalog_FormCustomMethodology">Specify Methodology</sys:String>
+    <sys:String x:Key="Catalog_FormMeasurementProcedure">Measurement Procedure</sys:String>
+
+    <sys:String x:Key="Lic_WindowTitle">License Activation - RQS</sys:String>
+    <sys:String x:Key="Lic_Title">License Activation</sys:String>
+    <sys:String x:Key="Lic_Subtitle">Enter your license key to activate this device and sync your 30-day offline pass.</sys:String>
+    <sys:String x:Key="Lic_StateRequired">Current status: License required.</sys:String>
+    <sys:String x:Key="Lic_KeyLabel">License Key</sys:String>
+    <sys:String x:Key="Lic_MachineIdLabel">Machine ID (Hardware Fingerprint)</sys:String>
+    <sys:String x:Key="Lic_BtnCopy">Copy</sys:String>
+    <sys:String x:Key="Lic_BtnExit">Exit Application</sys:String>
+    <sys:String x:Key="Lic_BtnActivate">Activate License</sys:String>
+
+    <!-- General Configuration - Information Tab -->
+    <sys:String x:Key="Config_Tab_Information">Information</sys:String>
+    <sys:String x:Key="Config_Info_AppTitle">RQS (Reference Quality Score)</sys:String>
+    <sys:String x:Key="Config_Info_Version">Version 1.0.0 — Initial Release</sys:String>
+
+    <sys:String x:Key="Config_Info_TutorialsTitle">Video Tutorials</sys:String>
+    <sys:String x:Key="Config_Info_Tut_BasicStats">▶ Basic Statistics</sys:String>
+    <sys:String x:Key="Config_Info_Tut_Capability">▶ Capability</sys:String>
+    <sys:String x:Key="Config_Info_Tut_RQS">▶ RQS</sys:String>
+    <sys:String x:Key="Config_Info_Tut_GageRR">▶ Gage R&amp;R</sys:String>
+
+    <sys:String x:Key="Config_Info_SupportTitle">Support &amp; Feedback</sys:String>
+    <sys:String x:Key="Config_Info_SupportMsg">Found a bug or have an idea to improve the app? Write to us including screenshots or steps to reproduce it—your feedback helps a ton in this first version! :D</sys:String>
+    <sys:String x:Key="Config_Info_BtnCopyEmail">Copy Email</sys:String>
+    <sys:String x:Key="Config_Info_BtnCopied">Copied!</sys:String>
+
+    <sys:String x:Key="Config_Info_DiagTitle">System Diagnostics</sys:String>
+    <sys:String x:Key="Config_Info_BtnCopySysInfo">Copy System Info</sys:String>
+
+    <sys:String x:Key="Config_Info_OssTitle">Open-Source Acknowledgments</sys:String>
+    <sys:String x:Key="Config_Info_Oss_ScottPlot">• ScottPlot (MIT License) — Interactive statistical charts and histograms.</sys:String>
+    <sys:String x:Key="Config_Info_Oss_LiveCharts">• LiveCharts2 &amp; SkiaSharp (MIT License) — Data visualization components.</sys:String>
+    <sys:String x:Key="Config_Info_Oss_MathNet">• Math.NET Numerics (MIT License) — Statistical distributions and numerical calculations.</sys:String>
+    <sys:String x:Key="Config_Info_Oss_Mvvm">• CommunityToolkit.Mvvm (MIT License) — MVVM commands and observable architecture.</sys:String>
+    <sys:String x:Key="Config_Info_Oss_PdfJs">• Mozilla PDF.js (Apache-2.0 License) — Built-in PDF report viewer.</sys:String>
+
+    <sys:String x:Key="Config_Info_Copyright">© 2026 RQS. All rights reserved.</sys:String>
+    
+
+    <!-- Help Video Window Titles -->
+    <sys:String x:Key="HelpVid_Title_BasicStats">Basic Statistics</sys:String>
+    <sys:String x:Key="HelpVid_Title_Capability">Capability</sys:String>
+    <sys:String x:Key="HelpVid_Title_RQS">RQS</sys:String>
+    <sys:String x:Key="HelpVid_Title_GageRR">Gage R&amp;R</sys:String>
+</ResourceDictionary>

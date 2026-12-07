@@ -1,0 +1,55 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackground" Color="#F9F8F3"/>
+    <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="InnerCardBackground" Color="#EAE7DF"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="AccentColor" Color="#1B4D4F"/>
+    <SolidColorBrush x:Key="AccentHoverColor" Color="#2C7376"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#77756F"/>
+    <SolidColorBrush x:Key="WarningColor" Color="#D97706"/>
+
+    <SolidColorBrush x:Key="DeleteActionColor" Color="#B91C1C"/>
+    <SolidColorBrush x:Key="DeleteActionHoverColor" Color="#991B1B"/>
+
+    <SolidColorBrush x:Key="InfoIconColor" Color="#1B4D4F"/>
+
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="12" ShadowDepth="1" Color="#CCCCCC" Opacity="0.4"/>
+
+    <!-- Recommendations Color -->
+    <SolidColorBrush x:Key="SuggestionColor" Color="#1B4D4F"/>
+    <SolidColorBrush x:Key="RequiredColor" Color="#B45309"/>
+
+    
+    <!-- ========================================================= -->
+    <!-- STATISTICAL PLOTS PALETTE (LIGHT MODE: EDITORIAL/ACADEMIC)-->
+    <!-- ========================================================= -->
+    <!-- Solid Dark Green for Bars & Crisp Off-Black Border -->
+    <SolidColorBrush x:Key="PlotBarFill" Color="#1B4D4F"/>
+    <SolidColorBrush x:Key="PlotBarBorder" Color="#0B2021"/>
+    <!-- Dark Outline for Sharp Bin Separation -->
+
+    <!-- Plot Inner Canvas -> Smooth Off-White Cream -->
+    <SolidColorBrush x:Key="PlotDataBackground" Color="#F4F1EA"/>
+
+    <!-- Overlays & Lines (Rich Deep Tones) -->
+    <SolidColorBrush x:Key="PlotKdeLine" Color="#0284C7"/>
+    <!-- Royal Azure -->
+    <SolidColorBrush x:Key="PlotNormalLine" Color="#15803D"/>
+    <!-- Deep Forest Green -->
+    <SolidColorBrush x:Key="PlotMeanLine" Color="#B91C1C"/>
+    <!-- Deep Crimson -->
+    <SolidColorBrush x:Key="PlotMedianLine" Color="#D97706"/>
+    <!-- Warm Amber -->
+    <SolidColorBrush x:Key="PlotPercentileLine" Color="#6B21A8"/>
+    <!-- Deep Plum -->
+    <SolidColorBrush x:Key="PlotQuartileLine" Color="#3730A3"/>
+    <!-- Deep Indigo -->
+    <SolidColorBrush x:Key="PlotSpecLimit" Color="#991B1B"/>
+    <!-- Dark Maroon -->
+
+    <!-- Quantile Contribution Bar Colors (Deep Crimson/Rose for Cream Canvas) -->
+    <SolidColorBrush x:Key="PlotContributionColor" Color="#DC2626"/>
+    <SolidColorBrush x:Key="PlotContributionBorder" Color="#991B1B"/>
+</ResourceDictionary>

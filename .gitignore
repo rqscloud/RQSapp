@@ -1,0 +1,29 @@
+## Visual Studio & .NET Build Artifacts
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+## Preserve required native folder in RQSapp.Core
+!RQSapp.Core/x64/
+
+## NuGet & Test Results
+*.nupkg
+*.snupkg
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Local Secrets, Databases & Temporary Files
+*.tmp
+*.bak

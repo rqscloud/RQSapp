@@ -1,0 +1,54 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackground" Color="#121212"/>
+    <SolidColorBrush x:Key="CardBackground" Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="InnerCardBackground" Color="#2D2D2D"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#3F3F46"/>
+    <SolidColorBrush x:Key="AccentColor" Color="#2C7376"/>
+    <SolidColorBrush x:Key="AccentHoverColor" Color="#369498"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#A1A1AA"/>
+    <SolidColorBrush x:Key="WarningColor" Color="#D97706"/>
+
+    <SolidColorBrush x:Key="DeleteActionColor" Color="#B91C1C"/>
+    <SolidColorBrush x:Key="DeleteActionHoverColor" Color="#991B1B"/>
+
+    <SolidColorBrush x:Key="InfoIconColor" Color="#1B4D4F"/>
+
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="12" ShadowDepth="1" Color="#000000" Opacity="0.6"/>
+
+    <!-- Recommendations Color -->
+    <SolidColorBrush x:Key="SuggestionColor" Color="#369498"/>
+    <SolidColorBrush x:Key="RequiredColor" Color="#D97706"/>
+
+    <!-- ========================================================= -->
+    <!-- STATISTICAL PLOTS PALETTE (DARK MODE: NEON SCIENTIFIC)    -->
+    <!-- ========================================================= -->
+    <!-- Solid Dark Green Accent for Bars & High-Contrast Outline -->
+    <SolidColorBrush x:Key="PlotBarFill" Color="#1B4D4F"/>
+    <SolidColorBrush x:Key="PlotBarBorder" Color="#4ADE80"/>
+    <!-- Bright Lime Outline for Sharp Bin Separation -->
+
+    <!-- Plot Inner Canvas -->
+    <SolidColorBrush x:Key="PlotDataBackground" Color="#18181B"/>
+
+    <!-- Overlays & Lines (Vibrant High-Luminance Tones) -->
+    <SolidColorBrush x:Key="PlotKdeLine" Color="#38BDF8"/>
+    <!-- Electric Cyan -->
+    <SolidColorBrush x:Key="PlotNormalLine" Color="#22C55E"/>
+    <!-- Neon Green -->
+    <SolidColorBrush x:Key="PlotMeanLine" Color="#FF5555"/>
+    <!-- Coral Red -->
+    <SolidColorBrush x:Key="PlotMedianLine" Color="#FACC15"/>
+    <!-- Bright Gold -->
+    <SolidColorBrush x:Key="PlotPercentileLine" Color="#E081FF"/>
+    <!-- Neon Pink/Purple -->
+    <SolidColorBrush x:Key="PlotQuartileLine" Color="#818CF8"/>
+    <!-- Bright Indigo -->
+    <SolidColorBrush x:Key="PlotSpecLimit" Color="#FF3366"/>
+    <!-- Hot Magenta/Red -->
+
+    <!-- Quantile Contribution Bar Colors (Vibrant Coral Pink) -->
+    <SolidColorBrush x:Key="PlotContributionColor" Color="#FF5555"/>
+    <SolidColorBrush x:Key="PlotContributionBorder" Color="#FF7777"/>
+</ResourceDictionary>
